@@ -79,6 +79,12 @@
       "title": "라면을 끓여요",
       "description": "라면 끓이기 9개 장면을 보고 낱말을 배열하며 생활 순서와 문장 만들기를 연습하는 일상생활적응 학습 앱",
       "status": "published"
+    },
+    {
+      "slug": "test-game",
+      "title": "글자 하나 ㅣ 시험용 게임",
+      "description": "화면 가운데 한글 한 글자를 크게 표시하는 시험용 게임입니다.",
+      "status": "published"
     }
   ]
 }

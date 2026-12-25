@@ -1,0 +1,16 @@
+{
+  "slug": "test-game",
+  "title": "글자 하나 ㅣ 시험용 게임",
+  "description": "화면 가운데 한글 한 글자를 크게 표시하는 시험용 게임입니다.",
+  "status": "published",
+  "build": "20261226-043909",
+  "wordpress": {
+    "createDraft": false,
+    "excerpt": "한글 한 글자가 표시되는 간단한 시험용 게임으로, 게임 파일 전달 절차를 점검합니다.",
+    "keywords": [
+      "더자람",
+      "한글",
+      "시험용게임"
+    ]
+  }
+}
