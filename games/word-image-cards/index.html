@@ -1,0 +1,90 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1"><title>그림과 글자 연결하기</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f7f5;font-family:-apple-system,"Apple SD Gothic Neo",sans-serif;color:#203b37;min-height:100dvh;display:flex;flex-direction:column}
+header{padding:9px 24px;display:flex;justify-content:space-between;align-items:center}h1{font-size:clamp(21px,3vw,30px);margin:0}.status{font-size:19px;font-weight:800}
+main{flex:1;min-height:0;padding:5px 3vw;display:grid;grid-template-columns:1fr 1fr;gap:2.5vw}
+.panel{background:white;border:3px solid #d7e6e0;border-radius:28px;min-height:260px;display:flex;align-items:center;justify-content:center;overflow:hidden;padding:16px}
+.panel.active{border-color:#4a8f7c;box-shadow:0 0 0 4px #d5eee5}
+.panel img{max-width:94%;max-height:66vh;width:100%;height:100%;object-fit:contain}
+.word{white-space:nowrap;text-align:center;font-size:clamp(62px,min(15vw,18vh),220px);font-weight:900;letter-spacing:.04em}
+.missing{font-size:clamp(20px,3vw,32px);color:#7b8e88;font-weight:700;text-align:center}.placeholder{color:#ccd7d3;font-size:clamp(36px,7vw,80px)}
+footer{display:flex;justify-content:center;gap:16px;padding:9px 24px 13px}
+button{border:0;border-radius:17px;padding:15px 25px;font-size:clamp(18px,2.2vw,25px);font-weight:800;background:#e1ece8;color:#21453b;cursor:pointer}
+button.primary{background:#337763;color:white;min-width:180px}button:disabled{opacity:.35}
+@media(max-width:650px){main{gap:10px;padding:8px}.panel{border-radius:16px;padding:6px;min-height:200px}.panel img{max-height:53vh}footer{gap:8px;padding:10px}button{padding:12px;font-size:16px}}
+.word.phrase{font-size:clamp(62px,min(15vw,18vh),220px);line-height:1.15;text-align:center;white-space:pre-line;letter-spacing:0;padding:0 6px;max-width:100%}
+.word.phrase{white-space:pre-line}
+.metronome{margin:8px auto 0;width:min(94%,1100px);display:flex;align-items:center;justify-content:space-around;gap:10px;padding:9px 16px;background:#f1ead8;border:2px solid #c9aa7e;border-radius:48px;box-shadow:0 2px 7px #ad98732e;flex-shrink:0}
+.beats{display:flex;gap:clamp(5px,1vw,13px);align-items:center;flex:1;justify-content:center}
+.beat{width:clamp(17px,2.7vw,34px);aspect-ratio:1;border:2px solid #9ab0bd;border-radius:50%;background:#fff;transition:background .08s,transform .08s;flex-shrink:0}
+.beat.on{background:#337763;border-color:#337763;transform:scale(1.12)}
+.metronome button{min-width:38px;padding:6px 9px;border-radius:12px;font-size:clamp(17px,2vw,24px);background:transparent;color:#24516b}
+.metronome button[aria-pressed=true]{background:#fff1ce;outline:2px solid #98714b}
+.metronome .bpm{min-width:46px;text-align:center;font-weight:900;font-size:clamp(19px,2.3vw,27px);font-variant-numeric:tabular-nums}
+@media(max-width:650px){.metronome{gap:2px;padding:6px}.beats{gap:3px}.metronome button{min-width:25px;padding:5px;font-size:16px}.metronome .bpm{min-width:32px;font-size:17px}}
+</style></head><body>
+<div class="metronome" aria-label="8박자 메트로놈"><div class="beats" id="beats" aria-label="8박자 진행"></div><button id="metroPlay" type="button" aria-label="메트로놈 재생">▶</button><button id="metroSound" type="button" aria-label="메트로놈 소리 끄기" aria-pressed="true">🔊</button><button id="bpmDown" type="button" aria-label="속도 낮추기">−</button><span class="bpm" id="bpm">60</span><button id="bpmUp" type="button" aria-label="속도 높이기">+</button></div>
+<header><h1>그림과 글자 연결하기</h1><div class="status" id="status">1 / 18 · 해</div></header>
+<main><section class="panel" id="imagePanel"><img id="picture" alt="학습 그림"><div id="missingImage" class="missing" hidden>이미지 준비 중</div></section><section class="panel" id="wordPanel"><div class="placeholder" id="placeholder">가나다</div><div class="word" id="word" hidden></div></section></main>
+<footer><button id="back">← 이전</button><button id="repeat">🔊 다시 듣기</button><button class="primary" id="next">시작하기 →</button></footer>
+<script>
+const WORDS=[{"w":"해","type":"sun"},{"w":"달","type":"moon"},{"w":"별","type":"star"},{"w":"물","type":"water"},{"w":"불","type":"fire"},{"w":"나무","type":"tree"},{"w":"꽃","type":"flower"},{"w":"나비","type":"butterfly"},{"w":"차","type":"car"},{"w":"콜라","type":"cola"},{"w":"초코송이","type":"chocosongi"},{"w":"성다온 멋져요","type":"seong_great"},{"w":"성다온 최고야","type":"seong_best"},{"w":"성다온 사랑해","type":"seong_love"},{"w":"성다온 좋아요","type":"seong_like"}];
+const CARD_IMAGES={'sun':'assets/1bcb259f41f0.webp','moon':'assets/aec864822235.webp','star':'assets/c3304db7ca85.webp','water':'assets/9904a468348c.webp','fire':'assets/7ad741f17d7b.webp','tree':'assets/1a1ce81928fb.webp','flower':'assets/d69c694def51.webp','butterfly':'assets/0951b5efb1ab.webp','car':'assets/19c38f11d300.webp',"chocosongi":"assets/8e843ea6fc97.webp","seong_great":"assets/988d2657a75c.webp","seong_best":'assets/a5b53b8ef160.webp',"seong_love":"assets/54d83fbf1eb4.webp","seong_like":"assets/b00de1706715.webp","cola":"assets/ca3ee9351c9d.webp"};
+const PLAYLIST=[];
+for(let i=0;i<11;i++){
+ PLAYLIST.push(i);
+ if((i+1)%3===0) PLAYLIST.push(11+(Math.floor(i/3)%4));
+}
+let index=0,phase=-1,running=false,timer=null,token=0;
+const currentItem=()=>WORDS[PLAYLIST[index]];
+const $=id=>document.getElementById(id);
+function clearPlayback(){token++;clearTimeout(timer);speechSynthesis.cancel()}
+function render(){
+const item=currentItem();$('status').textContent=`${index+1} / ${PLAYLIST.length} · ${item.w}`;
+const url=CARD_IMAGES[item.type],pic=$('picture');
+pic.hidden=!url;$('missingImage').hidden=!!url;
+if(url)pic.src=url;else pic.removeAttribute('src');
+pic.alt=item.w;
+const isPraise=item.w.startsWith('성다온 ');
+$('word').textContent=item.w==='초코송이'?'초코\n송이':isPraise?item.w.replace('성다온 ','성다온\n'):item.w;
+$('word').classList.toggle('phrase',isPraise||item.w==='초코송이');
+$('word').hidden=phase!==1;$('placeholder').hidden=phase===1;
+$('imagePanel').classList.toggle('active',phase===0);
+$('wordPanel').classList.toggle('active',phase===1);
+$('back').disabled=running||phase<0;
+$('repeat').disabled=phase<0;
+$('next').textContent=running?'일시정지 ⏸':phase===-1?'자동 재생 시작 ▶':'자동 재생 ▶';
+}
+function speakAndContinue(){
+const my=++token;clearTimeout(timer);speechSynthesis.cancel();
+const u=new SpeechSynthesisUtterance(currentItem().w);u.lang='ko-KR';u.rate=.78;
+let finished=false;
+function done(){if(finished||my!==token||!running)return;finished=true;clearTimeout(timer);timer=setTimeout(()=>{if(my!==token||!running)return;if(phase===0)phase=1;else{phase=0;index=(index+1)%PLAYLIST.length}render();speakAndContinue()},1600)}
+u.onend=done;u.onerror=done;
+timer=setTimeout(done,5500);
+speechSynthesis.speak(u);
+}
+function start(){if(phase<0)phase=0;running=true;render();speakAndContinue()}
+function pause(){running=false;clearPlayback();render()}
+$('next').onclick=()=>running?pause():start();
+$('repeat').onclick=()=>{clearPlayback();const u=new SpeechSynthesisUtterance(currentItem().w);u.lang='ko-KR';u.rate=.78;if(running){u.onend=()=>{timer=setTimeout(()=>{if(!running)return;if(phase===0)phase=1;else{phase=0;index=(index+1)%PLAYLIST.length}render();speakAndContinue()},1600)}}speechSynthesis.speak(u)};
+$('back').onclick=()=>{if(running)return;clearPlayback();if(phase===1)phase=0;else if(index>0){index--;phase=1}render()};
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&running)pause()});
+render();
+
+// 독립형 8박자 메트로놈: 카드 타이머 및 speechSynthesis와 별도 작동
+(()=>{
+ const beats=$('beats'),circles=[];
+ for(let i=0;i<8;i++){const c=document.createElement('span');c.className='beat';beats.appendChild(c);circles.push(c)}
+ let bpm=60,playing=false,sound=true,step=0,clock=null,ctx=null,nextBeatTime=0;
+ const paint=()=>{circles.forEach((c,i)=>c.classList.toggle('on',playing&&i===step));};
+ function click(time,first){if(!sound||!ctx)return;const osc=ctx.createOscillator(),gain=ctx.createGain();osc.type='sine';osc.frequency.setValueAtTime(first?950:720,time);gain.gain.setValueAtTime(.0001,time);gain.gain.exponentialRampToValueAtTime(.055,time+.008);gain.gain.exponentialRampToValueAtTime(.0001,time+.065);osc.connect(gain).connect(ctx.destination);osc.start(time);osc.stop(time+.07)}
+ function tick(){if(!playing)return;const now=performance.now();step=(step+1)%8;paint();if(ctx){if(ctx.state==='suspended')ctx.resume().catch(()=>{});click(ctx.currentTime,step===0)}const interval=60000/bpm;nextBeatTime+=interval;clock=setTimeout(tick,Math.max(0,nextBeatTime-performance.now()));}
+ function stop(){playing=false;clearTimeout(clock);clock=null;step=0;paint();$('metroPlay').textContent='▶';$('metroPlay').setAttribute('aria-label','메트로놈 재생')}
+ $('metroPlay').onclick=()=>{if(playing){stop();return;}playing=true;step=7;try{const AudioCtx=window.AudioContext||window.webkitAudioContext;if(AudioCtx){ctx=ctx||new AudioCtx();ctx.resume().catch(()=>{});}}catch(e){}$('metroPlay').textContent='⏸';$('metroPlay').setAttribute('aria-label','메트로놈 일시정지');nextBeatTime=performance.now();tick()};
+ $('metroSound').onclick=()=>{sound=!sound;$('metroSound').textContent=sound?'🔊':'🔇';$('metroSound').setAttribute('aria-pressed',String(sound));$('metroSound').setAttribute('aria-label',sound?'메트로놈 소리 끄기':'메트로놈 소리 켜기')};
+ function change(d){bpm=Math.max(40,Math.min(180,bpm+d));$('bpm').textContent=bpm;if(playing){clearTimeout(clock);nextBeatTime=performance.now()+60000/bpm;clock=setTimeout(tick,60000/bpm)}}
+ $('bpmDown').onclick=()=>change(-5);$('bpmUp').onclick=()=>change(5);
+ document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()});
+})();
+</script></body></html>

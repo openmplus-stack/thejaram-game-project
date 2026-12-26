@@ -1,0 +1,12 @@
+{
+  "slug": "car-emblem-hunt",
+  "title": "자동차 앰블럼 찾기",
+  "description": "자동차 앰블럼을 찾으며 관찰력과 집중력을 기르는 학습 앱",
+  "status": "published",
+  "build": "20261226-022605",
+  "source": {
+    "wordpressPost": 5667,
+    "file": "2026/11/자동차-앰블럼-숨바꼭질-.html",
+    "sha256": "6ab8d7a37073dcb3e9b019466b22c0c84291139d43d7cc103e1ca2afa982139c"
+  }
+}

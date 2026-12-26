@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>자동차 엠블럼 숨바꼭질</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@700;900&display=swap');
+
+        .touch-none { touch-action: none; }
+        body { font-family: 'Noto Sans KR', sans-serif; }
+
+        /* 글자 카드 스타일 */
+        .bubbly-letter {
+            font-family: 'Noto Sans KR', sans-serif;
+            font-weight: 900; 
+            color: #ffe033; 
+            -webkit-text-stroke: 0.04em #000000;
+            paint-order: stroke fill;
+            text-shadow:
+                0.02em 0.02em 0px #000000,
+                0.04em 0.04em 0px #000000,
+                0.06em 0.06em 0px #000000,
+                0.08em 0.08em 0px #000000;
+            line-height: 1.2;
+            white-space: nowrap; 
+        }
+
+        .card-content {
+            transition: color 0.2s, transform 0.2s, filter 0.2s;
+        }
+
+        /* 선택된 카드의 시각적 피드백 */
+        .selected-card .card-content {
+            transform: scale(1.1) translateY(-10px);
+            filter: drop-shadow(0 0 25px rgba(59, 130, 246, 0.9));
+            z-index: 9999 !important;
+        }
+        .selected-card .bubbly-letter {
+            color: #3b82f6; 
+        }
+
+        @keyframes pop-out {
+            0% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.3); opacity: 1; filter: brightness(1.2); }
+            100% { transform: scale(0); opacity: 0; }
+        }
+        .animate-pop-out {
+            animation: pop-out 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+        }
+        
+        .letter-wrapper {
+            position: absolute;
+            cursor: grab;
+            user-select: none;
+            padding: 8px; 
+            max-width: 95vw;
+        }
+        .letter-wrapper:active { cursor: grabbing; }
+    </style>
+</head>
+<body class="min-h-screen bg-slate-50 flex flex-col items-center py-4 px-2 sm:px-4 selection:bg-transparent overflow-hidden">
+
+    <div class="w-full max-w-6xl flex flex-col mb-4 gap-3 z-10 relative">
+        <div class="flex flex-col sm:flex-row justify-between items-center gap-2">
+            <h1 class="text-2xl sm:text-3xl font-black text-slate-800 tracking-tight flex items-center gap-3">
+                🚗 자동차 엠블럼 숨바꼭질
+                <span id="counter-display" class="text-lg sm:text-xl bg-white text-blue-700 px-4 py-1.5 rounded-full border-2 border-blue-200 font-bold shadow-sm whitespace-nowrap">
+                    맞춘 짝: 0 / 12
+                </span>
+            </h1>
+            <div class="flex flex-wrap items-center gap-2">
+                <!-- 식사류 / 간식류 선택 버튼 (토글형) -->
+                <!-- 다시 섞기 버튼 -->
+                <button onclick="initGame()" class="bg-white hover:bg-slate-50 text-blue-700 px-5 py-2.5 rounded-full border-2 border-blue-200 font-bold active:scale-95 flex items-center gap-2 shadow-sm text-lg">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+                    다시 섞기
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 게임 보드 -->
+    <div 
+        id="game-board"
+        class="relative w-full max-w-6xl flex-grow border-4 border-dashed border-blue-400 rounded-[2rem] shadow-inner mb-4 overflow-hidden touch-none bg-white" 
+        style="min-height: 80vh; background-image: radial-gradient(rgba(59, 130, 246, 0.1) 4px, transparent 4px); background-size: 40px 40px;"
+    ></div>
+
+    <!-- 완료 모달 -->
+    <div id="win-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm hidden items-center justify-center z-50">
+        <div class="bg-white rounded-3xl p-10 text-center shadow-2xl max-w-sm mx-4 border-4 border-blue-200">
+            <div class="text-[5rem] mb-4 bubbly-letter inline-block" style="text-shadow: 4px 4px 0px #000000;">최고예요!</div>
+            <p class="text-3xl text-blue-800 mb-8 font-black leading-tight">자동차 엠블럼과 이름을<br/>모두 바르게 찾았어요.</p>
+            <button onclick="initGame()" class="w-full bg-blue-500 hover:bg-blue-600 text-white text-2xl font-black py-5 rounded-2xl shadow-md active:scale-95 transition-all mb-3">
+                한 번 더 하기
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // 식사류와 간식류 데이터를 나누어 저장합니다.
+        const wordCategories = { all: [
+{ text: '아우디', img: 'assets/eb55ee779c0c.webp', type: 'image', fallback: '🚗', sizeCat: 'medium' },
+{ text: '현대', img: 'assets/e55f276f43d7.webp', type: 'image', fallback: '🚗', sizeCat: 'medium' },
+{ text: '볼보', img: 'assets/58cbb0f05cb6.webp', type: 'image', fallback: '🚗', sizeCat: 'medium' },
+{ text: '람보르기니', img: 'assets/ce2e4e5f77bb.webp', type: 'image', fallback: '🚗', sizeCat: 'medium' },
+{ text: '페라리', img: 'assets/b938df8db4d0.webp', type: 'image', fallback: '🚗', sizeCat: 'medium' },
+{ text: '포르쉐', img: 'assets/97e3f45b75eb.webp', type: 'image', fallback: '🚗', sizeCat: 'medium' },
+{ text: '벤츠', img: 'assets/6e285fab468b.webp', type: 'image', fallback: '🚗', sizeCat: 'medium' },
+{ text: '도요타', img: 'assets/5f75fed16485.webp', type: 'image', fallback: '🚗', sizeCat: 'medium' },
+{ text: '폭스바겐', img: 'assets/87f24b0474a6.webp', type: 'image', fallback: '🚗', sizeCat: 'medium' },
+{ text: '테슬라', img: 'assets/5f83535f66d7.webp', type: 'image', fallback: '🚗', sizeCat: 'medium' },
+{ text: '포드', img: 'assets/a5c78a16883b.webp', type: 'image', fallback: '🚗', sizeCat: 'medium' },
+{ text: '기아', img: 'assets/b7ab5a4eb509.webp', type: 'image', fallback: '🚗', sizeCat: 'medium' }
+] };
+
+        const rotations = ['-rotate-12', '-rotate-6', '-rotate-3', 'rotate-0', 'rotate-3', 'rotate-6', 'rotate-12'];
+
+        let currentCategory = 'all'; // 현재 선택된 카테고리 상태 저장
+        let matchedPairs = 0;
+        let selectedCards = [];
+        let isProcessing = false;
+        let topZIndex = 100;
+        let currentTargetPairs = 10; 
+        
+        let activeCard = null;
+        let dragInfo = null;
+
+        const board = document.getElementById('game-board');
+        const counterDisplay = document.getElementById('counter-display');
+        const winModal = document.getElementById('win-modal');
+
+        // 카드의 이름을 한국어로 읽습니다. 이미지와 글자 모두 동일한 이름을 사용합니다.
+        function speakCardName(name) {
+            if (!('speechSynthesis' in window)) return;
+            window.speechSynthesis.cancel();
+            const utterance = new SpeechSynthesisUtterance(name);
+            utterance.lang = 'ko-KR';
+            utterance.rate = 0.85;
+            utterance.pitch = 1;
+            const voices = window.speechSynthesis.getVoices();
+            const koreanVoice = voices.find(v => v.lang.toLowerCase().startsWith('ko'));
+            if (koreanVoice) utterance.voice = koreanVoice;
+            window.speechSynthesis.speak(utterance);
+        }
+
+        function playSuccessSound() {
+            try {
+                const ctx = new (window.AudioContext || window.webkitAudioContext)();
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+                osc.connect(gain);
+                gain.connect(ctx.destination);
+                osc.type = 'sine'; 
+                osc.frequency.setValueAtTime(659.25, ctx.currentTime); 
+                osc.frequency.exponentialRampToValueAtTime(1046.50, ctx.currentTime + 0.2); 
+                gain.gain.setValueAtTime(0.3, ctx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + 0.3);
+                osc.start();
+                osc.stop(ctx.currentTime + 0.3);
+            } catch(e) {}
+        }
+
+        function shuffleArray(array) {
+            const newArray = [...array];
+            for (let i = newArray.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [newArray[i], newArray[j]] = [newArray[j], newArray[i]];
+            }
+            return newArray;
+        }
+
+        function getSizeClasses(type, sizeCategory, textLength = 0) {
+            if (type === 'image') return 'w-[18.9rem] h-[18.9rem] sm:w-[23.1rem] sm:h-[23.1rem]';
+            if (type === 'text') {
+                if (textLength >= 6) return 'text-[4.41rem] sm:text-[5.67rem]';
+                if (textLength >= 4) return 'text-[4.62rem] sm:text-[5.88rem]';
+                return 'text-[5.25rem] sm:text-[6.72rem]';
+            }
+            return '';
+        }
+
+        // 카테고리 변경 함수
+        function setCategory(category) {
+            if (currentCategory === category) return;
+            currentCategory = category;
+
+            const btn1 = document.getElementById('btn-food1');
+            const btn2 = document.getElementById('btn-food2');
+
+            // 버튼 시각적 상태 업데이트
+            if (category === 'food1') {
+                btn1.className = 'px-5 py-2 rounded-full font-bold text-lg transition-colors bg-blue-500 text-white shadow-md';
+                btn2.className = 'px-5 py-2 rounded-full font-bold text-lg transition-colors text-blue-700 hover:bg-white/60';
+            } else {
+                btn2.className = 'px-5 py-2 rounded-full font-bold text-lg transition-colors bg-blue-500 text-white shadow-md';
+                btn1.className = 'px-5 py-2 rounded-full font-bold text-lg transition-colors text-blue-700 hover:bg-white/60';
+            }
+
+            // 게임 재시작
+            initGame();
+        }
+
+        function initGame() {
+            board.innerHTML = '';
+            matchedPairs = 0;
+            selectedCards = [];
+            isProcessing = false;
+            topZIndex = 100;
+            winModal.classList.add('hidden');
+            winModal.classList.remove('flex');
+
+            const selectedWords = shuffleArray(wordCategories.all);
+            currentTargetPairs = selectedWords.length;
+            updateCounter();
+
+            let initialCards = [];
+            
+            selectedWords.forEach((item, index) => {
+                const sizeCat = item.sizeCat;
+
+                // 글자 카드 
+                initialCards.push({
+                    content: item.text,
+                    type: 'text',
+                    pairId: index,
+                    sizeClass: getSizeClasses('text', sizeCat, item.text.length),
+                    speakName: item.text,
+                    uniqueId: `card_${index}_text`
+                });
+
+                // 이미지 카드
+                initialCards.push({
+                    content: item.img,
+                    type: item.type,
+                    pairId: index,
+                    sizeClass: getSizeClasses('image', sizeCat),
+                    fallback: item.fallback,
+                    speakName: item.text,
+                    uniqueId: `card_${index}_img`
+                });
+            });
+
+            const shuffledCards = shuffleArray(initialCards);
+            
+            shuffledCards.forEach((cardData, i) => {
+                cardData.top = Math.floor(Math.random() * 75) + 2; 
+                cardData.left = Math.floor(Math.random() * 76) + 2; 
+                cardData.zIndex = i + 10; 
+                cardData.rotation = rotations[Math.floor(Math.random() * rotations.length)];
+                createCardDOM(cardData);
+            });
+        }
+
+        function updateCounter() {
+            counterDisplay.textContent = `맞춘 짝: ${matchedPairs} / ${currentTargetPairs}`;
+        }
+
+        function createCardDOM(data) {
+            const cardEl = document.createElement('div');
+            cardEl.className = `letter-wrapper transition-transform duration-200 ease-out ${data.rotation}`;
+            cardEl.style.top = `${data.top}%`;
+            cardEl.style.left = `${data.left}%`;
+            cardEl.style.zIndex = data.zIndex;
+            cardEl.style.touchAction = 'none';
+            cardEl.dataset.pairId = data.pairId;
+            cardEl.dataset.speakName = data.speakName;
+            cardEl.dataset.matched = 'false';
+
+            const contentWrapper = document.createElement('span');
+            
+            if (data.type === 'text') {
+                contentWrapper.className = `card-content block text-center bubbly-letter ${data.sizeClass}`;
+                contentWrapper.textContent = data.content;
+            } else if (data.type === 'image') {
+                contentWrapper.className = `card-content flex items-center justify-center ${data.sizeClass}`;
+                const img = document.createElement('img');
+                img.src = data.content;
+                img.alt = "자동차 엠블럼";
+                img.className = 'w-full h-full object-contain pointer-events-none drop-shadow-2xl';
+                
+                // 이미지 로드 실패시 대비
+                img.onerror = function() {
+                    this.onerror = null;
+                    this.outerHTML = `<span class="emoji-card text-[6rem]">${data.fallback || '📦'}</span>`;
+                };
+                
+                contentWrapper.appendChild(img);
+            }
+            
+            cardEl.appendChild(contentWrapper);
+            cardEl.addEventListener('pointerdown', handlePointerDown);
+            board.appendChild(cardEl);
+        }
+
+        function handlePointerDown(e) {
+            const card = e.currentTarget;
+            if (isProcessing || card.dataset.matched === 'true') return;
+            
+            card.setPointerCapture(e.pointerId);
+            activeCard = card;
+
+            topZIndex++;
+            card.style.zIndex = topZIndex;
+
+            const rect = board.getBoundingClientRect();
+            
+            dragInfo = {
+                startX: e.clientX,
+                startY: e.clientY,
+                startCardX: parseFloat(card.style.left),
+                startCardY: parseFloat(card.style.top),
+                containerWidth: rect.width,
+                containerHeight: rect.height,
+                hasMoved: false
+            };
+        }
+
+        board.addEventListener('pointermove', (e) => {
+            if (!activeCard || !dragInfo) return;
+
+            const dx = e.clientX - dragInfo.startX;
+            const dy = e.clientY - dragInfo.startY;
+            
+            if (Math.abs(dx) > 5 || Math.abs(dy) > 5) {
+                dragInfo.hasMoved = true;
+            }
+
+            const deltaLeft = (dx / dragInfo.containerWidth) * 100;
+            const deltaTop = (dy / dragInfo.containerHeight) * 100;
+
+            const newLeft = Math.max(-40, Math.min(120, dragInfo.startCardX + deltaLeft));
+            const newTop = Math.max(-30, Math.min(100, dragInfo.startCardY + deltaTop));
+
+            activeCard.style.left = `${newLeft}%`;
+            activeCard.style.top = `${newTop}%`;
+        });
+
+        function handlePointerUp(e) {
+            if (!activeCard || !dragInfo) return;
+            activeCard.releasePointerCapture(e.pointerId);
+            
+            if (!dragInfo.hasMoved) {
+                processCardClick(activeCard);
+            }
+            activeCard = null;
+            dragInfo = null;
+        }
+
+        board.addEventListener('pointerup', handlePointerUp);
+        board.addEventListener('pointercancel', handlePointerUp);
+
+        function processCardClick(card) {
+            if (isProcessing || card.dataset.matched === 'true') return;
+            
+            speakCardName(card.dataset.speakName);
+
+            if (selectedCards.includes(card)) {
+                card.classList.remove('selected-card');
+                selectedCards = selectedCards.filter(c => c !== card);
+                return;
+            }
+
+            selectedCards.push(card);
+            card.classList.add('selected-card'); 
+
+            topZIndex++;
+            card.style.zIndex = topZIndex;
+
+            if (selectedCards.length === 2) {
+                isProcessing = true;
+                const [firstCard, secondCard] = selectedCards;
+
+                if (firstCard.dataset.pairId === secondCard.dataset.pairId) {
+                    playSuccessSound();
+                    
+                    firstCard.classList.add('animate-pop-out');
+                    secondCard.classList.add('animate-pop-out');
+
+                    setTimeout(() => {
+                        firstCard.style.display = 'none';
+                        secondCard.style.display = 'none';
+                        
+                        firstCard.dataset.matched = 'true';
+                        secondCard.dataset.matched = 'true'; 
+                        
+                        firstCard.classList.remove('selected-card');
+                        secondCard.classList.remove('selected-card');
+
+                        matchedPairs++;
+                        updateCounter();
+                        selectedCards = [];
+
+                        if (matchedPairs === currentTargetPairs) {
+                            winModal.classList.remove('hidden');
+                            winModal.classList.add('flex');
+                        }
+                        isProcessing = false;
+                    }, 400); 
+                } else {
+                    setTimeout(() => {
+                        firstCard.classList.remove('selected-card');
+                        secondCard.classList.remove('selected-card');
+                        selectedCards = [];
+                        isProcessing = false;
+                    }, 500); 
+                }
+            }
+        }
+
+        window.addEventListener('DOMContentLoaded', initGame);
+    </script>
+</body>
+</html>
+
+

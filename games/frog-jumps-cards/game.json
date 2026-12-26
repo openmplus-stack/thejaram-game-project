@@ -1,0 +1,12 @@
+{
+  "slug": "frog-jumps-cards",
+  "title": "개구리가 뛰어요 ㅣ 주어+서술어",
+  "description": "움직이는 단어카드로 주어와 서술어를 익히는 독서인지 학습 앱",
+  "status": "published",
+  "build": "20261226-022605",
+  "source": {
+    "wordpressPost": 5300,
+    "file": "2026/10/moving_word_cards_v8_auto3s.html",
+    "sha256": "955b0e40e7ae0313520a8e7c4287d17a4a75da79f37f306719197e1a7b6a6f0c"
+  }
+}
