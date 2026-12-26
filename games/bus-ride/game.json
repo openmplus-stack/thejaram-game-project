@@ -1,0 +1,12 @@
+{
+  "slug": "bus-ride",
+  "title": "버스를 타요",
+  "description": "버스 타는 순서를 그림과 문장으로 익히는 생활적응 학습 앱",
+  "status": "published",
+  "build": "20261226-022605",
+  "source": {
+    "wordpressPost": 5644,
+    "file": "2026/10/버스를-타요_이건-3.html",
+    "sha256": "3f66acfae86e24f055b7575986b15375482a42145014076d40796e7c92555f35"
+  }
+}

@@ -1,0 +1,1771 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>독서인지 | 파리바게트에 갔어요</title>
+<meta name="description" content="느린학습자와 장애 아동을 위한 가로형 독서인지 생활적응 앱입니다. 파리바게트에서 준비물 고르기, 빵과 음료 선택, 포인트 적립, 봉투, 결제, 결과 분석까지 단계적으로 연습합니다.">
+<style>
+:root{
+  --bg:#f6f7fb; --card:#ffffff; --ink:#1f2937; --muted:#667085; --line:#d8e0ef;
+  --blue:#2f60ff; --green:#1d9a5b; --red:#d94d52; --yellow:#fff5cf; --soft:#eef4ff;
+  --shadow:0 12px 34px rgba(43,56,87,.08);
+}
+*{box-sizing:border-box}
+body{margin:0;background:linear-gradient(180deg,#f8fbff,#f6f7fb);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;overflow-x:auto}
+button,input{font:inherit}
+.app{width:1440px;max-width:none;margin:0 auto;padding:20px 24px 60px}
+header{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:16px}
+h1{margin:0;font-size:38px;line-height:1.2}
+.sub{margin-top:6px;color:var(--muted);font-size:18px;font-weight:700}
+.nav{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.nav button,.pill{border:1px solid var(--line);background:#fff;border-radius:16px;padding:12px 18px;font-weight:900;font-size:18px}
+.progress{height:12px;background:#e4e9f4;border-radius:999px;overflow:hidden;margin:10px 0 22px}
+.progress > div{height:100%;background:linear-gradient(90deg,#4b7dff,#7aa6ff)}
+.screen{display:none} .screen.active{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:28px;padding:30px;box-shadow:var(--shadow)}
+.center{max-width:1220px;margin:0 auto}
+h2{margin:0 0 12px;font-size:34px}
+.guide{background:var(--soft);border:1px solid #cfe0ff;border-radius:18px;padding:18px 20px;line-height:1.65;font-size:20px;font-weight:700;margin-bottom:18px}
+.btn{border:0;border-radius:16px;padding:14px 22px;font-weight:900;cursor:pointer;font-size:20px}
+.primary{background:var(--blue);color:#fff} .soft{background:#eef2f8} .outline{background:#fff;border:1px solid var(--line)} .green{background:var(--green);color:#fff}
+.heroWrap{position:relative;border-radius:28px;overflow:hidden;box-shadow:var(--shadow);background:#d9ecff}
+.heroWrap img{display:block;width:100%;height:auto}
+.heroOverlay{position:absolute;left:0;right:0;bottom:24px;display:flex;justify-content:center}
+.heroOverlay button{font-size:30px;padding:18px 34px;border-radius:20px;box-shadow:0 8px 22px rgba(0,0,0,.16)}
+.mission{background:linear-gradient(135deg,#fff8dc,#fffef8);border:2px solid #f1d77f;border-radius:24px;padding:24px 28px;font-size:26px;line-height:1.8}
+.mission strong{color:#7d5200} .mission ol{margin:10px 0 0 26px;padding:0}
+.landscapeNote{font-size:16px;color:var(--muted);text-align:right;margin-top:6px;font-weight:700}
+.interactiveTwoCol{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:22px;align-items:start}
+.imagePanel{background:#fbfcff;border:1px solid var(--line);border-radius:24px;padding:18px}
+.imageStage{position:relative;width:100%;border-radius:22px;overflow:hidden;background:#f3f6fb;border:1px solid #dbe2ee}
+.imageStage img{display:block;width:100%;height:auto}
+.hotspot{position:absolute;border-radius:24px;border:4px solid rgba(255,255,255,0);background:rgba(255,255,255,0);cursor:pointer;transition:.15s}
+.hotspot:hover{background:rgba(255,255,255,.12)}
+.hotspot.selected{border-color:#2f60ff;background:rgba(47,96,255,.12)}
+.hotspot.correct{border-color:#20a05d;background:rgba(32,160,93,.14)}
+.hotspot.wrong{border-color:#d94d52;background:rgba(217,77,82,.14)}
+.badge{position:absolute;right:8px;top:8px;min-width:42px;height:42px;border-radius:999px;background:#2f60ff;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:24px;box-shadow:0 4px 10px rgba(0,0,0,.16)}
+.checkmark{position:absolute;right:8px;bottom:8px;width:42px;height:42px;border-radius:999px;background:#20a05d;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:26px;box-shadow:0 4px 10px rgba(0,0,0,.16)}
+.pageNav{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:14px 0 0}
+.pageNav .mini{font-size:18px;padding:10px 16px;border-radius:14px}
+.pageInfo{font-size:20px;font-weight:900}
+.sideList{border:1px solid var(--line);border-radius:22px;padding:18px;background:#fbfcfe;position:sticky;top:10px}
+.sideList h3{margin:0 0 12px;font-size:26px}
+.sideList p{margin:10px 0;color:var(--muted);font-size:17px;line-height:1.55}
+.cartLine{display:flex;justify-content:space-between;gap:10px;padding:12px 0;border-bottom:1px solid #e8edf4;font-size:18px}
+.total{font-size:28px;font-weight:950;margin-top:16px}
+.over{color:var(--red)}
+.helperBtns{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.feedback{min-height:36px;font-size:22px;font-weight:900;margin:16px 0}
+.good{color:var(--green)} .bad{color:var(--red)}
+.dialogue{background:#fff7dc;border:1px solid #efd885;border-radius:18px;padding:20px;margin:14px 0;font-size:24px;font-weight:850}
+.checkoutBlock{padding:20px 0;border-bottom:1px solid var(--line)}
+.yesno{display:flex;gap:14px;flex-wrap:wrap} .yesno button{min-width:160px}
+.field{margin-top:14px} .field label{display:block;font-weight:900;margin-bottom:8px;font-size:20px} .field input{width:100%;padding:15px;border:2px solid var(--line);border-radius:14px;font-size:22px}
+.moneyGrid{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-top:14px}
+.money{border:2px solid var(--line);background:#fff;border-radius:18px;padding:10px;cursor:pointer;text-align:center}
+.note{height:92px;border-radius:12px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;font-weight:950;border:1px solid rgba(0,0,0,.16);box-shadow:inset 0 0 18px rgba(255,255,255,.45)}
+.note:before,.note:after{content:"";position:absolute;border:1px solid rgba(0,0,0,.18);border-radius:50%}
+.note:before{width:38px;height:38px;left:14px} .note:after{width:24px;height:24px;right:18px}
+.note small{position:absolute;left:8px;top:6px;font-size:10px;opacity:.65}
+.note1000{background:linear-gradient(135deg,#d8e9ff,#9fc4f0);color:#17385e}
+.note5000{background:linear-gradient(135deg,#f2dfb4,#d7b86f);color:#594018}
+.note10000{background:linear-gradient(135deg,#d4ead8,#8ec19a);color:#214c2b}
+.coin{width:78px;height:78px;border-radius:50%;margin:auto;display:flex;align-items:center;justify-content:center;border:4px double #777;font-weight:950;background:radial-gradient(circle at 35% 30%,#fff,#a8a8a8)}
+.coin500{background:radial-gradient(circle at 35% 30%,#fff4c7,#b99c45)}
+.cashTotal{font-size:28px;font-weight:950;margin:16px 0}
+.finalGoods{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin:18px 0}
+.finalItem{border:1px solid var(--line);border-radius:18px;padding:18px;background:#fffdf7}
+.finalItem .thumb{width:100%;border-radius:14px;border:1px solid #e6e8ef;background:#fff;overflow:hidden} .finalItem .thumb img{width:100%;display:block}
+.receipt{background:#fff;border:1px dashed #aeb7c5;border-radius:12px;padding:16px;line-height:1.7;max-width:500px;font-size:18px} .receipt h3{text-align:center;margin-top:0}
+.reportGrid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px} .metric{background:#f0f3f8;border-radius:16px;padding:18px} .metric b{display:block;margin-bottom:6px;font-size:18px} .metric strong{font-size:30px}
+.analysis,.nextPlan{margin-top:16px;border-radius:16px;padding:18px;line-height:1.7;font-size:18px} .analysis{background:#f2f5ff;border-left:5px solid var(--blue)} .nextPlan{background:#effaf3;border-left:5px solid var(--green)}
+table{width:100%;border-collapse:collapse;margin-top:20px;font-size:16px} th,td{padding:11px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.shake{animation:shake .32s} @keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.flash{animation:flash .6s} @keyframes flash{0%{box-shadow:0 0 0 0 rgba(35,133,80,.45)}100%{box-shadow:0 0 0 20px rgba(35,133,80,0)}}
+@media print{header,.progress,.reportBtns{display:none!important} .screen{display:none!important} #report.screen{display:block!important} .card{border:0;box-shadow:none} body{background:#fff}}
+
+.heroWrap{cursor:pointer}.missionLayout{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(360px,.75fr);gap:24px;align-items:stretch}.missionVisual{border-radius:24px;overflow:hidden;background:#fff8e8;border:1px solid var(--line);display:flex;align-items:center;justify-content:center}.missionVisual img{width:100%;height:100%;object-fit:contain;background:#fff}.toolPanel{width:70%;margin:0 auto}.checkoutScene,.receiveLayout{display:grid;grid-template-columns:52% 48%;gap:24px;align-items:start}.sceneVisual,.receiveVisual{border-radius:24px;overflow:hidden;border:1px solid var(--line);background:#fff}.sceneVisual img,.receiveVisual img{width:100%;max-height:520px;object-fit:contain;display:block;background:#fff}.sceneAnswer{padding:6px 4px}.stepPill{display:inline-block;background:#0d4a9a;color:#fff;border-radius:999px;padding:9px 16px;font-weight:900;font-size:18px;margin-bottom:12px}.speech{background:#fff7dc;border:2px solid #efd885;border-radius:24px;padding:22px;font-size:26px;font-weight:900;line-height:1.5;margin-bottom:18px;position:relative}.choiceGrid{display:grid;grid-template-columns:1fr;gap:12px}.choiceBtn{border:2px solid #d7dfec;background:#fff;border-radius:18px;padding:17px 20px;text-align:left;font-size:21px;font-weight:850;cursor:pointer}.choiceBtn:hover{border-color:#2f60ff;background:#f3f7ff}.choiceBtn.correct{border-color:#1d9a5b;background:#eefaf3}.choiceBtn.wrong{border-color:#d94d52;background:#fff1f1}.singlePoint{margin-top:14px;background:#f5f8ff;border-radius:18px;padding:16px}.singlePoint label{display:block;font-size:19px;font-weight:900;margin-bottom:8px}.singlePoint input{width:120px;padding:14px;border:2px solid var(--line);border-radius:14px;font-size:28px;text-align:center;margin-right:10px}.receiveLayout .receipt{max-width:none;margin-bottom:16px}.staffSpeech{margin-top:14px}.answerTitle{font-size:24px;margin:10px 0 14px}@media(max-width:1000px){.missionLayout,.checkoutScene,.receiveLayout{grid-template-columns:1fr}.toolPanel{width:85%}}
+</style>
+
+<style>
+.missionVisual,.sceneVisual,.receiveVisual{overflow:hidden;background:#fff;display:flex;align-items:center;justify-content:center}
+.missionVisual img,.sceneVisual img,.receiveVisual img{width:100%;height:100%;object-fit:contain!important;object-position:center!important;display:block}
+</style>
+
+<style>
+/* v7: 계산/돌발은 그림 자체가 문제 화면 */
+.checkoutScene.v7-image-question{grid-template-columns:1fr!important;max-width:1000px;margin:0 auto}
+.v7-image-question .sceneVisual{position:relative;width:100%;height:auto;aspect-ratio:512/280;background:#fff}
+.v7-image-question .sceneVisual img{width:100%;height:100%;object-fit:contain!important}
+.v7-image-question .questionBox{display:none!important}
+.v7-hotspot{position:absolute;left:55%;width:41%;height:13%;border:0;background:transparent;cursor:pointer;border-radius:16px}
+.v7-hotspot:focus{outline:5px solid #2563eb;outline-offset:-5px}
+.v7-hotspot.correct{outline:6px solid #22c55e;outline-offset:-6px;background:rgba(34,197,94,.10)}
+.v7-hotspot.wrong{outline:6px solid #ef4444;outline-offset:-6px;background:rgba(239,68,68,.10)}
+.v7-hotspot:nth-of-type(1){top:38%}.v7-hotspot:nth-of-type(2){top:52%}.v7-hotspot:nth-of-type(3){top:66%}.v7-hotspot:nth-of-type(4){top:80%}
+.missionVisual img{object-fit:cover!important;object-position:center!important}
+</style>
+<style id="v8-layout">
+.checkoutScene,.checkoutScene.v7-image-question{display:grid!important;grid-template-columns:minmax(0,46%) minmax(0,54%)!important;gap:28px!important;align-items:center!important;max-width:1180px!important;margin:0 auto!important}
+.checkoutScene .sceneVisual{width:100%!important;height:430px!important;aspect-ratio:auto!important;border-radius:24px!important;overflow:hidden!important;background:#fff!important;box-shadow:0 8px 24px rgba(30,64,175,.10)!important}
+.checkoutScene .sceneVisual img{width:100%!important;height:100%!important;object-fit:cover!important;object-position:center!important;display:block!important}
+.checkoutScene .questionBox{display:block!important}.checkoutScene .v7-hotspot{display:none!important;pointer-events:none!important}
+.missionVisual{height:420px!important;border-radius:24px!important;overflow:hidden!important}.missionVisual img{width:100%!important;height:100%!important;object-fit:cover!important;object-position:center!important}
+.receiveVisual{height:430px!important;border-radius:24px!important;overflow:hidden!important}.receiveVisual img{width:100%!important;height:100%!important;object-fit:cover!important;object-position:center!important}
+</style>
+<style id="v9-precise-layout">
+.toolTwoCol{display:grid;grid-template-columns:38% 62%;gap:28px;align-items:center;margin-top:24px}
+.toolSceneOnly{height:430px;border-radius:24px;overflow:hidden;background:#fff;border:1px solid var(--line)}
+.toolSceneOnly img{width:100%;height:100%;object-fit:contain;display:block}
+.toolTwoCol .toolPanel{width:100%!important;margin:0!important}
+.checkoutScene .sceneVisual img,.receiveVisual img,.missionVisual img{object-fit:contain!important;background:#fff!important}
+.completeLayout{display:grid;grid-template-columns:52% 48%;gap:32px;align-items:center}
+.completeVisual{height:520px;border-radius:28px;overflow:hidden;background:#fff}
+.completeVisual img{width:100%;height:100%;object-fit:contain}
+.completeText h2{font-size:44px;margin:0 0 18px}
+.bigPraise{font-size:58px;font-weight:950;color:#2f60ff;margin:18px 0 34px}
+.confetti{position:absolute;top:-25px;width:14px;height:24px;background:hsl(calc(var(--n,1)*47),85%,58%);animation:confettiFall 2.2s ease-in forwards;z-index:30}
+.confetti:nth-of-type(3n){background:#ffca28} .confetti:nth-of-type(3n+1){background:#ff5c8a} .confetti:nth-of-type(3n+2){background:#35b8ff}
+#complete{position:relative;overflow:hidden}
+@keyframes confettiFall{0%{transform:translateY(-20px) rotate(0)}100%{transform:translateY(900px) rotate(720deg)}}
+@media(max-width:900px){.toolTwoCol,.completeLayout{grid-template-columns:1fr}}
+</style>
+
+<style id="v10-image-fit">
+.missionVisual,.toolSceneOnly,.checkoutScene .sceneVisual,.receiveVisual,.completeVisual{
+  background:#fff!important;display:flex!important;align-items:center!important;justify-content:center!important;
+  overflow:hidden!important;padding:12px!important
+}
+.missionVisual img,.toolSceneOnly img,.checkoutScene .sceneVisual img,.receiveVisual img,.completeVisual img{
+  width:100%!important;height:100%!important;max-width:100%!important;max-height:100%!important;
+  object-fit:contain!important;object-position:50% 50%!important;display:block!important;border-radius:18px!important
+}
+.checkoutScene .sceneVisual{height:420px!important}
+.missionVisual{height:410px!important}
+.receiveVisual{height:430px!important}
+</style>
+
+<style id="v11-clean-crops">
+.checkoutScene .sceneVisual{
+  height:420px!important;
+  padding:16px!important;
+  background:#fff!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  overflow:hidden!important;
+}
+.checkoutScene .sceneVisual img{
+  width:100%!important;
+  height:100%!important;
+  object-fit:contain!important;
+  object-position:center center!important;
+  display:block!important;
+  border-radius:20px!important;
+}
+</style>
+
+<style id="cash-payment-ui">
+.cashPayLayout{display:grid;grid-template-columns:minmax(0,68%) minmax(300px,32%);gap:30px;align-items:stretch;margin-top:26px}
+.cashMoneyArea{min-width:0}
+.cashTargetBox,.cashSumBox{border-radius:24px;padding:20px 26px;background:#eef4ff;border:2px solid #d9e5ff;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.cashTargetBox span,.cashSumBox span{font-size:22px;font-weight:850}
+.cashTargetBox strong,.cashSumBox strong{font-size:38px;color:#235cf4}
+.moneyGrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin-top:20px}
+.moneyCard{background:#fff;border:2px solid #e1e7f2;border-radius:22px;padding:12px;box-shadow:0 7px 20px rgba(30,64,175,.07)}
+.moneyPick{width:100%;border:0;background:transparent;padding:0;cursor:pointer}
+.moneyArt{height:150px;display:flex;flex-direction:column;align-items:center;justify-content:center;border:3px solid #c9d3e5;background:#fff;font-weight:950;box-shadow:inset 0 0 0 5px rgba(255,255,255,.65)}
+.moneyArt.coin{border-radius:50%;aspect-ratio:1/1;width:145px;max-width:100%;margin:auto;background:linear-gradient(145deg,#f7e7a2,#d5b45d)}
+.moneyArt.bill{border-radius:15px;background:linear-gradient(145deg,#eef7ef,#dceee0)}
+.moneyValue{font-size:23px;white-space:nowrap}.moneyMark{font-size:35px;opacity:.38;margin-top:8px}
+.money-500{background:linear-gradient(145deg,#e8e8e8,#bfc4c8)!important}
+.money-1000{background:linear-gradient(145deg,#e8f3ff,#cce2f6)!important}
+.money-5000{background:linear-gradient(145deg,#fff2dc,#f0d7ae)!important}
+.money-10000{background:linear-gradient(145deg,#e9f3df,#cfe2c0)!important}
+.moneyCounter{display:grid;grid-template-columns:42px 1fr 42px;gap:6px;align-items:center;margin-top:12px}
+.moneyCounter button{height:42px;border-radius:12px;border:1px solid #cfd8e8;background:#f5f8ff;font-size:26px;font-weight:900;color:#2462ef}
+.moneyCounter strong{text-align:center;font-size:27px}
+.cashSummary{border-radius:26px;background:#fbfcff;border:2px solid #e0e6f0;padding:22px;display:flex;flex-direction:column;justify-content:center}
+.cashDifference{font-size:25px;font-weight:900;padding:24px 8px;text-align:center}.cashExact{color:#15803d}.cashOver{color:#c2410c}
+.cashActions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+@media(max-width:1050px){.cashPayLayout{grid-template-columns:1fr}.moneyGrid{grid-template-columns:repeat(3,1fr)}}
+</style>
+
+<style id="cash-restore-visible">
+#cashPay .moneyGrid{
+  display:grid!important;
+  grid-template-columns:repeat(3,minmax(190px,1fr))!important;
+  gap:22px!important;
+}
+#cashPay .moneyCard{min-height:235px!important}
+#cashPay .moneyArt.bill{height:125px!important;min-height:125px!important}
+#cashPay .moneyArt.coin{width:125px!important;height:125px!important;min-height:125px!important}
+#cashPay .moneyValue{font-size:25px!important}
+#cashPay .cashPayLayout{grid-template-columns:minmax(0,70%) minmax(300px,30%)!important}
+@media(max-width:1050px){
+ #cashPay .cashPayLayout{grid-template-columns:1fr!important}
+ #cashPay .moneyGrid{grid-template-columns:repeat(3,minmax(170px,1fr))!important}
+}
+</style>
+
+<style id="v14-visible-korean-money">
+#cashPay .moneyGrid{
+ display:grid!important;grid-template-columns:repeat(5,minmax(150px,1fr))!important;
+ gap:18px!important;margin-top:22px!important
+}
+#cashPay .moneyCard{display:flex!important;flex-direction:column!important;justify-content:space-between!important;min-height:240px!important;padding:14px!important}
+#cashPay .moneyPick{display:flex!important;align-items:center!important;justify-content:center!important;min-height:160px!important}
+.krCoin{width:145px;height:145px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;border:7px double #9a7a38;box-shadow:inset 0 0 0 4px rgba(255,255,255,.45),0 7px 16px rgba(0,0,0,.12);background:radial-gradient(circle at 35% 30%,#fff4b6,#d2ad52)}
+.coin-500{border-color:#858b91;background:radial-gradient(circle at 35% 30%,#fafafa,#b8bdc2)}
+.coinCountry{font-size:14px;font-weight:800}.coinNumber{font-size:45px;font-weight:950;line-height:1}.coinWon{font-size:20px;font-weight:900}
+.krBill{width:100%;height:125px;border-radius:10px;border:4px double #557b66;position:relative;display:flex;align-items:center;justify-content:center;box-shadow:0 7px 16px rgba(0,0,0,.10);background:#e7f1e5}
+.bill-1000{background:#dcecf8;border-color:#5d8cac}.bill-5000{background:#f4e3c2;border-color:#a98552}.bill-10000{background:#dcebd7;border-color:#64865f}
+.billTop{position:absolute;top:9px;left:12px;font-size:12px;font-weight:850}.billPortrait{font-size:42px;opacity:.23}.billNumber{position:absolute;right:12px;bottom:12px;font-size:27px;font-weight:950}.billWon{position:absolute;right:12px;top:10px;font-size:14px;font-weight:850}
+#cashPay .moneyCounter{display:grid!important}
+@media(max-width:1200px){#cashPay .moneyGrid{grid-template-columns:repeat(3,minmax(170px,1fr))!important}}
+</style>
+
+<style id="v15-money-and-receive-layout">
+/* 학습용 화폐: 실제 지폐처럼 구조·색·테두리·초상 메달리온을 표현하되 복제 이미지는 사용하지 않음 */
+#cashPay .moneyPick{padding:8px}
+.realCoin{width:138px;height:138px;border-radius:50%;padding:7px;box-shadow:0 8px 18px rgba(31,42,55,.18),inset 0 0 0 2px rgba(255,255,255,.65)}
+.realCoin.bronze{background:linear-gradient(145deg,#e3b26f,#9d642d)}
+.realCoin.silver{background:linear-gradient(145deg,#f3f4f4,#aeb6bc)}
+.coinRim{width:100%;height:100%;border-radius:50%;border:3px dotted rgba(63,63,63,.42);display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(circle at 35% 28%,rgba(255,255,255,.72),rgba(255,255,255,.08) 44%,rgba(0,0,0,.08))}
+.coinRim strong{font-size:43px;line-height:1;font-weight:950;letter-spacing:-2px}
+.coinBank{font-size:13px;font-weight:850;margin-bottom:5px}.coinUnit{font-size:18px;font-weight:900;margin-top:3px}
+
+.realBill{width:100%;max-width:260px;height:132px;margin:auto;position:relative;overflow:hidden;border-radius:8px;border:2px solid;box-shadow:0 8px 18px rgba(31,42,55,.16);font-family:Arial,"Noto Sans KR",sans-serif}
+.realBill:before,.realBill:after{content:"";position:absolute;inset:6px;border:1px solid currentColor;border-radius:5px;opacity:.48;pointer-events:none}
+.realBill:after{inset:11px;border-style:dotted;opacity:.34}
+.won1000{color:#315f8c;border-color:#4c78a0;background:linear-gradient(105deg,#d7e9f7 0%,#f3f9fd 46%,#c6deef 100%)}
+.won5000{color:#8b6230;border-color:#a77c42;background:linear-gradient(105deg,#f1dfb8 0%,#fff8e9 46%,#e8c98d 100%)}
+.won10000{color:#3e7152;border-color:#5d8969;background:linear-gradient(105deg,#d8ead7 0%,#f6fbf2 46%,#c8dfc6 100%)}
+.billPattern{position:absolute;inset:-28px;background:repeating-radial-gradient(ellipse at 72% 48%,transparent 0 7px,currentColor 8px 9px,transparent 10px 16px);opacity:.08;transform:rotate(-8deg)}
+.billLeft{position:absolute;left:15px;top:12px;bottom:10px;width:48%;z-index:2}
+.bankName{display:block;font-size:12px;font-weight:900;letter-spacing:1px}
+.serial{display:block;margin-top:5px;font-size:7px;font-weight:800;opacity:.7;letter-spacing:.7px}
+.bigWon{display:block;margin-top:13px;font-size:31px;line-height:1;font-weight:950;letter-spacing:-1px}
+.korWon{display:block;font-size:12px;font-weight:900;margin-top:2px}
+.portraitMedallion{position:absolute;left:53%;top:20px;width:72px;height:92px;border:2px solid currentColor;border-radius:48% 48% 45% 45%;opacity:.55;z-index:2;background:rgba(255,255,255,.26)}
+.portraitHead{position:absolute;width:30px;height:34px;border-radius:50%;border:2px solid currentColor;left:19px;top:12px;background:rgba(255,255,255,.22)}
+.portraitBody{position:absolute;width:48px;height:34px;border-radius:50% 50% 12px 12px;border:2px solid currentColor;border-bottom:0;left:10px;bottom:10px}
+.watermark{position:absolute;right:34px;top:29px;width:48px;height:65px;border-radius:50%;border:1px dashed currentColor;display:flex;align-items:center;justify-content:center;opacity:.25;font-size:25px;font-weight:900}
+.billRight{position:absolute;right:13px;top:10px;bottom:10px;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-end;z-index:3}
+.smallWon{font-size:14px;font-weight:950}.unitWon{font-size:11px;font-weight:900}
+
+/* '상품을 받아요' : 왼쪽은 장면+영수증, 오른쪽은 질문+보기 */
+.receiveLayout{
+  display:grid!important;
+  grid-template-columns:minmax(0,52%) minmax(0,48%)!important;
+  grid-template-areas:"scene answer" "receipt answer"!important;
+  gap:18px 26px!important;
+  align-items:start!important;
+}
+.receiveLayout>.receiveVisual{grid-area:scene!important;align-self:start}
+.receiveLayout>div:nth-child(2){display:contents!important}
+.receiveLayout #receiptBox{
+  grid-area:receipt!important;
+  width:100%!important;
+  max-width:none!important;
+  margin:0!important;
+  box-sizing:border-box!important;
+  align-self:start!important;
+}
+.receiveLayout .staffSpeech,
+.receiveLayout .answerTitle,
+.receiveLayout #receiveChoices,
+.receiveLayout #receiveFb{
+  grid-column:2!important;
+}
+.receiveLayout .staffSpeech{grid-row:1!important;margin:0 0 14px!important;align-self:start}
+.receiveLayout .answerTitle{grid-row:1!important;margin:128px 0 10px!important;align-self:start}
+.receiveLayout #receiveChoices{grid-row:1!important;margin-top:178px!important;align-self:start}
+.receiveLayout #receiveFb{grid-row:1!important;margin-top:470px!important;align-self:start}
+.receiveLayout .receiveVisual img{width:100%!important;height:410px!important;max-height:none!important;object-fit:contain!important;object-position:center!important;background:#fff!important}
+.receiveLayout #receiptBox:before{content:"구매한 상품";display:block;text-align:center;font-size:13px;font-weight:850;color:#667085;margin-bottom:4px}
+@media(max-width:1000px){
+  .receiveLayout{grid-template-columns:1fr!important;grid-template-areas:"scene" "answer" "receipt"!important}
+  .receiveLayout .staffSpeech,.receiveLayout .answerTitle,.receiveLayout #receiveChoices,.receiveLayout #receiveFb{grid-column:1!important;grid-row:auto!important;margin-top:0!important}
+}
+</style>
+
+
+<style id="v16-reference-money">
+/* 사용자가 제시한 이전 화폐 이미지의 시각적 구성에 맞춘 학습용 화폐 */
+#cashPay .moneyGrid{grid-template-columns:repeat(5,minmax(155px,1fr))!important;gap:16px!important}
+#cashPay .moneyCard{min-height:250px!important;padding:12px!important}
+#cashPay .moneyPick{min-height:168px!important;display:flex;align-items:center;justify-content:center}
+.money-photo{position:relative;box-sizing:border-box}
+.coin-photo{width:142px;height:142px;border-radius:50%;padding:7px;box-shadow:0 7px 15px rgba(0,0,0,.18)}
+.coin100{background:linear-gradient(145deg,#d7dadd,#8d959c)}
+.coin500{background:linear-gradient(145deg,#eceff1,#929ba2)}
+.coin-face{width:100%;height:100%;border-radius:50%;border:3px solid rgba(75,82,87,.55);box-shadow:inset 0 0 0 4px rgba(255,255,255,.45),inset 0 0 18px rgba(50,55,60,.18);display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(circle at 35% 25%,rgba(255,255,255,.78),rgba(255,255,255,.08) 45%,rgba(0,0,0,.09))}
+.coin-year{font-size:13px;font-weight:800;letter-spacing:1px}.coin-face strong{font-family:Georgia,serif;font-size:46px;line-height:1;color:#687078;text-shadow:0 1px #fff}.coin-korea{font-size:12px;font-weight:850;margin-top:3px;color:#646b70}
+
+.banknote{width:100%;max-width:270px;height:132px;border-radius:4px;overflow:hidden;border:1px solid;box-shadow:0 7px 15px rgba(0,0,0,.14)}
+.note1000{background:linear-gradient(100deg,#d8e9f6,#eef6fb 45%,#b9d6ea);border-color:#6c98b9;color:#174e78}
+.note5000{background:linear-gradient(100deg,#f3dfc7,#fff3e2 45%,#e5b991);border-color:#b27748;color:#81451f}
+.note10000{background:linear-gradient(100deg,#d9e8d5,#edf5e9 45%,#b9d4b7);border-color:#67906a;color:#35683e}
+.note-frame{position:absolute;inset:5px;border:1px solid currentColor;opacity:.55}
+.note-frame:after{content:"";position:absolute;inset:5px;border:1px dotted currentColor;opacity:.45}
+.note-bank{position:absolute;top:10px;left:13px;font-size:11px;font-weight:900;letter-spacing:.6px}
+.note-serial{position:absolute;top:27px;left:13px;font-size:7px;font-weight:800;letter-spacing:.7px;opacity:.75}
+.note-number{position:absolute;font-family:Georgia,serif;font-weight:950}
+.note-number-left{left:12px;bottom:10px;font-size:26px}
+.note-number-right{right:9px;top:9px;font-size:15px;writing-mode:vertical-rl}
+.note-kor{position:absolute;left:14px;bottom:39px;font-size:10px;font-weight:900}
+.note-landscape{position:absolute;left:66px;bottom:13px;width:83px;height:48px;opacity:.45;border-bottom:3px solid currentColor}
+.note-landscape i{display:inline-block;width:12px;margin:0 1px;background:currentColor;vertical-align:bottom;clip-path:polygon(50% 0,100% 100%,0 100%)}
+.note-landscape i:nth-child(1){height:21px}.note-landscape i:nth-child(2){height:35px}.note-landscape i:nth-child(3){height:27px}.note-landscape i:nth-child(4){height:42px}.note-landscape i:nth-child(5){height:24px}
+.note-portrait{position:absolute;right:38px;bottom:10px;width:68px;height:100px;opacity:.78}
+.note-portrait .face{position:absolute;top:23px;left:20px;width:31px;height:38px;border:2px solid currentColor;border-radius:44% 44% 48% 48%;background:rgba(255,255,255,.22)}
+.note-portrait .hat{position:absolute;top:11px;left:13px;width:46px;height:19px;border:3px solid currentColor;border-bottom:0;border-radius:50% 50% 0 0}
+.note-portrait .robe{position:absolute;left:7px;bottom:0;width:58px;height:42px;border:3px solid currentColor;border-bottom:0;border-radius:50% 50% 5px 5px;background:rgba(255,255,255,.15)}
+.note-name{position:absolute;right:46px;bottom:8px;font-size:8px;font-weight:900}
+
+/* 마지막 '감사합니다' 페이지: 장면과 영수증 사이를 약 1cm(38px) 더 가깝게 */
+.receiveLayout{row-gap:0!important}
+.receiveLayout>.receiveVisual{margin-bottom:-20px!important}
+.receiveLayout #receiptBox{margin-top:-18px!important}
+.receiveLayout .receiveVisual img{height:390px!important}
+</style>
+
+
+<style id="v17-actual-money-images">
+#cashPay .cashPayLayout{
+  grid-template-columns:minmax(0,72%) minmax(300px,28%)!important;
+}
+#cashPay .moneyGrid{
+  display:grid!important;
+  grid-template-columns:repeat(6,minmax(0,1fr))!important;
+  gap:18px 20px!important;
+  align-items:stretch!important;
+}
+#cashPay .moneyCard{
+  grid-column:span 2!important;
+  min-height:238px!important;
+  padding:14px!important;
+}
+#cashPay .moneyCard:nth-child(4){grid-column:2 / span 2!important}
+#cashPay .moneyCard:nth-child(5){grid-column:4 / span 2!important}
+#cashPay .moneyPick{
+  width:100%!important;
+  height:158px!important;
+  min-height:158px!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  padding:4px!important;
+}
+.actualMoneyWrap{
+  width:100%!important;height:100%!important;
+  display:flex!important;align-items:center!important;justify-content:center!important;
+}
+.actualMoneyWrap img{
+  display:block!important;
+  object-fit:contain!important;
+  object-position:center!important;
+  max-width:100%!important;
+  max-height:150px!important;
+  filter:drop-shadow(0 5px 6px rgba(0,0,0,.12));
+}
+.coinMoneyImage img{max-width:145px!important;max-height:145px!important}
+.billMoneyImage img{width:100%!important;max-width:260px!important;height:auto!important}
+#cashPay .moneyCounter{margin-top:10px!important}
+@media(max-width:1100px){
+ #cashPay .cashPayLayout{grid-template-columns:1fr!important}
+}
+</style>
+
+
+<style id="v18-money-fit-reset-receipt">
+#cashPay .moneyPick{
+  overflow:hidden!important;
+  background:#fff!important;
+  border-radius:16px!important;
+}
+.actualMoneyWrap{
+  overflow:hidden!important;
+  position:relative!important;
+}
+.actualMoneyWrap img{
+  object-fit:contain!important;
+  object-position:center!important;
+  clip-path:none!important;
+  margin:0!important;
+}
+.coinMoneyImage img{
+  width:132px!important;height:132px!important;
+  max-width:132px!important;max-height:132px!important;
+  object-fit:contain!important;
+}
+.billMoneyImage img{
+  width:96%!important;height:132px!important;
+  max-width:280px!important;max-height:132px!important;
+  object-fit:contain!important;
+}
+
+/* 감사합니다 페이지: 영수증을 이미지 쪽으로 약 5mm(19px) 올림 */
+.receiveLayout #receiptBox{
+  transform:translateY(-19px)!important;
+}
+</style>
+
+
+<style id="v19-exact-money-crop">
+#cashPay .moneyPick{
+  background:#fff!important;
+  overflow:visible!important;
+  padding:8px!important;
+}
+.actualMoneyWrap{
+  width:100%!important;
+  height:150px!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  overflow:visible!important;
+}
+.actualMoneyWrap img{
+  display:block!important;
+  object-fit:contain!important;
+  object-position:50% 50%!important;
+  margin:0!important;
+  padding:0!important;
+  border:0!important;
+  clip-path:none!important;
+}
+.coinMoneyImage img{
+  width:138px!important;
+  height:138px!important;
+  max-width:138px!important;
+  max-height:138px!important;
+  aspect-ratio:1/1!important;
+}
+.billMoneyImage img{
+  width:auto!important;
+  height:auto!important;
+  max-width:100%!important;
+  max-height:130px!important;
+  aspect-ratio:auto!important;
+}
+</style>
+
+<style id="v20-money-sizing">
+#cashPay .moneyGrid{display:grid!important;grid-template-columns:repeat(6,minmax(0,1fr))!important;gap:20px!important;align-items:stretch!important}
+#cashPay .moneyCard:nth-child(1){grid-column:1/span 2!important}
+#cashPay .moneyCard:nth-child(2){grid-column:3/span 2!important}
+#cashPay .moneyCard:nth-child(3){grid-column:5/span 2!important}
+#cashPay .moneyCard:nth-child(4){grid-column:1/span 3!important}
+#cashPay .moneyCard:nth-child(5){grid-column:4/span 3!important}
+#cashPay .moneyCard{min-height:248px!important;padding:14px 16px!important;border-radius:18px!important}
+#cashPay .moneyPick{width:100%!important;height:158px!important;min-height:158px!important;padding:4px!important;overflow:hidden!important;border-radius:14px!important;background:#fff!important}
+.actualMoneyWrap{width:100%!important;height:100%!important;display:flex!important;align-items:center!important;justify-content:center!important;overflow:hidden!important}
+.coinMoneyImage img{width:131px!important;height:131px!important;max-width:131px!important;max-height:131px!important;object-fit:contain!important;object-position:center!important}
+.billMoneyImage{width:100%!important;height:150px!important}
+.billMoneyImage img{width:98%!important;height:145px!important;max-width:none!important;max-height:145px!important;object-fit:contain!important;object-position:center!important}
+#cashPay .moneyCard:nth-child(4) .billMoneyImage img,#cashPay .moneyCard:nth-child(5) .billMoneyImage img{width:99%!important;height:150px!important;max-height:150px!important}
+@media(max-width:1150px){#cashPay .moneyGrid{grid-template-columns:repeat(2,minmax(0,1fr))!important}#cashPay .moneyCard:nth-child(n){grid-column:auto!important}}
+</style>
+<style id="v21-hotspot-sequence">
+#breadStage .hotspot{
+  border-radius:22px!important;
+  box-sizing:border-box!important;
+}
+#breadStage .hotspot.selected{
+  border:4px solid #2f60ff!important;
+  outline:none!important;
+  background:rgba(47,96,255,.035)!important;
+}
+#breadStage .hotspot .badge{
+  top:8px!important;right:8px!important;
+}
+.sequenceBoard{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:20px;
+  margin-top:24px;
+}
+.sequenceCard{
+  background:#fff;
+  border:2px solid #dbe3f0;
+  border-radius:22px;
+  padding:12px;
+  cursor:grab;
+  user-select:none;
+  touch-action:none;
+  box-shadow:0 6px 18px rgba(31,55,90,.07);
+  transition:transform .15s,border-color .15s,box-shadow .15s;
+}
+.sequenceCard.dragging{opacity:.72;transform:scale(.98);border-color:#2f60ff;box-shadow:0 10px 28px rgba(47,96,255,.18)}
+.sequenceCard.sequenceCorrect{border-color:#20a464;background:#f2fbf6}
+.sequenceDrag{text-align:center;font-size:14px;font-weight:850;color:#6d7890;margin:1px 0 8px}
+.sequencePic{height:190px;border-radius:16px;overflow:hidden;background:#f7f9fc;display:flex;align-items:center;justify-content:center}
+.sequencePic img{width:100%;height:100%;object-fit:contain;object-position:center;display:block}
+.sequenceText{display:flex;align-items:center;gap:10px;font-size:21px;font-weight:900;line-height:1.35;margin-top:10px}
+.sequenceNumber{width:34px;height:34px;border-radius:50%;background:#eaf0ff;color:#2f60ff;display:inline-flex;align-items:center;justify-content:center;flex:none}
+@media(max-width:1050px){.sequenceBoard{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<style id="v22-mode-sentence">.modeNav{display:inline-flex;gap:7px;margin-right:12px}.modeBtn{height:48px;min-width:70px;padding:0 16px;border:1.5px solid #d7dfec;border-radius:14px;background:#fff;color:#42506a;font-size:17px;font-weight:850}.modeBtn.active{background:#2f60ff;color:#fff;border-color:#2f60ff}.sentenceProgress{display:inline-block;margin-top:18px;padding:8px 17px;border-radius:999px;background:#1557a6;color:#fff;font-size:18px;font-weight:900}.sentencePicture{height:220px;margin:16px 0;border:2px solid #e1e7f0;border-radius:20px;overflow:hidden;background:#f8fafc}.sentencePicture img{width:100%;height:100%;object-fit:contain}.wordBoard{min-height:145px;padding:22px;border:2px dashed #bdc9db;border-radius:22px;background:#f8faff;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:15px}.wordTile{padding:17px 24px;border:2px solid #d2dceb;border-radius:16px;background:#fff;font-size:27px;font-weight:900;box-shadow:0 4px 12px rgba(38,62,95,.08);cursor:grab;user-select:none;touch-action:none}.wordTile.dragging{opacity:.65;border-color:#2f60ff}.wordTile.wordCorrect{border-color:#24a768;background:#f0fbf5}.sentenceFeedback{min-height:70px;margin-top:16px;padding:13px 18px;border-radius:18px;font-size:21px;display:flex;align-items:center;justify-content:center;gap:12px}.correctSentence{background:#eefaf3;color:#17784a}.wrongSentence{background:#fff4f1;color:#b74631}.answerCircle{width:48px;height:48px;border:5px solid #21a263;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:0;flex:none}</style>
+<style id="v23-sentence-structure">
+#sentence .sentencePicture{display:none!important}
+
+.sentenceWorkspace{
+  display:grid!important;
+  grid-template-columns:minmax(360px,.9fr) 64px minmax(620px,1.6fr)!important;
+  gap:18px!important;
+  align-items:stretch!important;
+  margin-top:22px!important;
+}
+.sentenceColumn{
+  border:2px solid #dce4f0!important;
+  border-radius:22px!important;
+  padding:20px!important;
+  background:#f8faff!important;
+  min-height:300px!important;
+}
+.sentenceColumn h3{
+  margin:0 0 15px!important;
+  font-size:23px!important;
+  color:#26354d!important;
+}
+.answerColumn{background:#fffdf7!important;border-color:#eadcae!important}
+.sentenceArrow{
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  font-size:44px!important;
+  font-weight:900!important;
+  color:#6f86b5!important;
+}
+.wordBank{
+  min-height:215px!important;
+  display:flex!important;
+  flex-wrap:wrap!important;
+  align-content:flex-start!important;
+  gap:14px!important;
+}
+.sentenceSlots{
+  min-height:215px!important;
+  display:flex!important;
+  align-items:center!important;
+  flex-wrap:wrap!important;
+  gap:12px!important;
+}
+.sentenceSlot{
+  min-width:135px!important;
+  height:78px!important;
+  padding:6px!important;
+  border:3px dashed #c8b36e!important;
+  border-radius:17px!important;
+  background:#fff!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  box-sizing:border-box!important;
+}
+.sentenceSlot.filled{border-style:solid!important;border-color:#9db5e5!important}
+.sentenceSlot.slotCorrect{border-color:#24a768!important;background:#f0fbf5!important}
+.slotHint{font-size:18px!important;color:#aaa!important;font-weight:800!important}
+#sentence .wordTile{
+  min-height:62px!important;
+  padding:14px 20px!important;
+  border:2px solid #cfd9e8!important;
+  border-radius:15px!important;
+  background:#fff!important;
+  font-size:25px!important;
+  font-weight:900!important;
+  color:#1d2a3e!important;
+  box-shadow:0 4px 10px rgba(38,62,95,.08)!important;
+  touch-action:none!important;
+}
+#sentence .bankWord{cursor:grab!important}
+#sentence .answerWord{
+  width:100%!important;
+  height:100%!important;
+  padding:8px 10px!important;
+  border:0!important;
+  box-shadow:none!important;
+  background:#eef4ff!important;
+}
+@media(max-width:1150px){
+  .sentenceWorkspace{grid-template-columns:minmax(280px,.8fr) 44px minmax(500px,1.5fr)!important}
+  .sentenceSlot{min-width:115px!important}
+  #sentence .wordTile{font-size:22px!important}
+}
+</style>
+
+</head>
+<body>
+<div class="app">
+<header>
+  <div>
+    <h1>독서인지 · 파리바게트에 갔어요</h1>
+    <div class="sub">가로형 큰 화면으로 빵집 이용 순서를 차근차근 연습해요.</div>
+  </div>
+  <div class="nav">
+    <div class="modeNav"><button class="modeBtn" id="modeProcess" onclick="goMode('process')">과정</button><button class="modeBtn" id="modeSequence" onclick="goMode('sequence')">순서</button><button class="modeBtn" id="modeSentence" onclick="goMode('sentence')">문장</button></div>
+    <button id="prev" onclick="goPrev()">← 이전</button>
+    <span class="pill" id="pageNo">1 / 8</span>
+    <button id="nextTop" onclick="goNext()">다음 →</button>
+  </div>
+</header>
+<div class="progress"><div id="prog"></div></div>
+
+<section id="start" class="screen active">
+  <div class="card center">
+    <div class="heroWrap" onclick="startApp()" role="button" tabindex="0" aria-label="빵을 사러 가요 시작">
+      <img src="assets/e9ec7cc508ee.webp" alt="파리바게트에 갔어요 시작 화면">
+    </div>
+    <div class="landscapeNote">※ 글자가 작아지지 않도록 가로형 넓은 화면으로 설계했습니다.</div>
+  </div>
+</section>
+
+<section id="mission" class="screen">
+  <div class="card center">
+    <h2>오늘의 미션</h2>
+    <div class="missionLayout"><div><div class="mission" id="missionBox"></div><div class="guide" style="margin-top:18px">미션을 잘 보고 기억한 뒤 하나씩 수행해 보세요.</div><button class="btn primary" onclick="goNext()">미션 시작 →</button></div><div class="missionVisual"><img src="assets/757bd2b9a34a.webp" alt="빵을 고르는 장면"></div></div>
+  </div>
+</section>
+
+<section id="tools" class="screen">
+  <div class="card center">
+    <h2>1. 쟁반과 집게를 준비하세요.</h2>
+    <div class="guide">그림을 보고 빵을 담는 데 필요한 <b>두 가지</b>를 선택한 뒤 확인하세요.</div><div class="toolTwoCol">
+      <div class="toolSceneOnly"><img src="assets/c1bc349a1f56.webp" alt="아이가 집게를 고르는 장면"></div>
+      <div>
+    <div class="imagePanel toolPanel">
+      <div class="imageStage" id="toolStage">
+        <img src="assets/691fb21325e0.webp" alt="쟁반과 집게 준비물 카드">
+      </div>
+    </div>
+    </div></div><div class="feedback" id="toolFb"></div>
+    <div class="helperBtns"><button class="btn soft" onclick="resetTools()">선택 지우기</button><button class="btn primary" onclick="checkTools()">정답 확인</button></div>
+  </div>
+</section>
+
+<section id="bread" class="screen">
+  <div class="card">
+    <h2>2. 빵을 고르세요.</h2>
+    <div class="guide" id="breadGuide"></div>
+    <div class="interactiveTwoCol">
+      <div>
+        <div class="imagePanel">
+          <div class="imageStage" id="breadStage"><img id="breadBoardImg" alt="빵 고르기 메뉴판"></div>
+          <div class="pageNav"><button class="btn outline mini" onclick="changeBreadPage(-1)">← 이전 메뉴</button><div class="pageInfo" id="breadPageInfo"></div><button class="btn outline mini" onclick="changeBreadPage(1)">다음 메뉴 →</button></div>
+        </div>
+        <div class="feedback" id="breadFb"></div>
+        <div class="helperBtns"><button class="btn soft" onclick="clearBread()">↻ 다시 선택</button><button class="btn primary" onclick="checkBread()">선택 확인</button></div>
+      </div>
+      <aside class="sideList">
+        <h3>선택한 빵</h3>
+        <div id="breadCart"></div>
+        <div class="total" id="breadTotal">총 0원</div>
+        <p id="breadTip"></p>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section id="drink" class="screen">
+  <div class="card">
+    <h2>3. 음료를 고르세요.</h2>
+    <div class="guide" id="drinkGuide"></div>
+    <div class="interactiveTwoCol">
+      <div>
+        <div class="imagePanel">
+          <div class="imageStage" id="drinkStage"><img src="assets/7b8460ee5d07.webp" alt="음료 고르기 선택 보드"></div>
+        </div>
+        <div class="feedback" id="drinkFb"></div>
+        <div class="helperBtns"><button class="btn soft" onclick="clearDrink()">↻ 다시 선택</button><button class="btn primary" onclick="checkDrink()">선택 확인</button></div>
+      </div>
+      <aside class="sideList">
+        <h3>선택한 음료</h3>
+        <div id="drinkCart"></div>
+        <div class="total" id="drinkTotal">총 0원</div>
+        <p id="drinkTip"></p>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section id="checkout" class="screen">
+  <div class="card center">
+    <h2>4. 계산을 해요.</h2>
+    <div class="guide">직원의 말을 듣고 알맞은 대답을 골라보세요. 질문은 한 화면에 하나씩 나옵니다.</div>
+    <div class="checkoutScene">
+      <div class="sceneVisual"><img id="checkoutImg" src="assets/4fb7ce3f3f74.webp" alt="아이와 점원이 계산하는 장면"></div>
+      <div class="sceneAnswer"><div class="stepPill" id="checkoutStepLabel">질문 1 / 4</div><div class="speech" id="checkoutSpeech"></div><div class="choiceGrid" id="checkoutChoices"></div><div id="pointSingleWrap" class="singlePoint" style="display:none"><label>포인트 번호 한 자리</label><input id="pointInput" maxlength="1" inputmode="numeric" pattern="[0-9]" placeholder="0~9"><button class="btn primary" onclick="checkSinglePoint()">확인</button></div><div class="feedback" id="checkoutFb"></div><div class="helperBtns"><button class="btn soft" id="checkoutPrevBtn" onclick="checkoutPrev()">← 이전 질문</button><button class="btn primary" id="checkoutNextBtn" onclick="checkoutNext()">다음 질문 →</button></div></div>
+    </div>
+  </div>
+</section>
+
+
+<section id="cashPay" class="screen">
+  <div class="card">
+    <h2>현금으로 계산해요.</h2>
+    <div class="guide">내야 할 금액을 보고 돈의 개수를 조정해 보세요.</div>
+    <div class="cashPayLayout">
+      <div class="cashMoneyArea">
+        <div class="cashTargetBox">
+          <span>내야 할 금액</span>
+          <strong id="cashTarget">0원</strong>
+        </div>
+        <div class="moneyGrid" id="moneyGrid"></div>
+      </div>
+      <div class="cashSummary">
+        <div class="cashSumBox">
+          <span>내가 고른 돈</span>
+          <strong id="cashSelectedTotal">0원</strong>
+        </div>
+        <div id="cashDifference" class="cashDifference">돈을 골라 보세요.</div>
+        <div class="cashActions">
+          <button class="btn ghost" type="button" onclick="resetCashMoney()">다시 고르기</button>
+          <button class="btn primary" id="cashDoneBtn" type="button" onclick="finishCashPayment()">계산했어요 →</button>
+        </div>
+        <div class="feedback" id="cashFb"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="surprise" class="screen">
+  <div class="card center">
+    <h2>5. 돌발 상황에 대처해요.</h2>
+    <div class="guide">예상하지 못한 일이 생겼을 때 알맞은 방법을 골라보세요. 기본은 1문제입니다.</div>
+    <div class="checkoutScene"><div class="sceneVisual"><img src="assets/2498a962e629.webp" alt="빵집 돌발 상황 장면"></div><div class="sceneAnswer"><div class="stepPill" id="surpriseCount">돌발 문제 1</div><div class="speech" id="surpriseQuestion"></div><div class="choiceGrid" id="surpriseChoices"></div><div class="feedback" id="surpriseFb"></div><div class="helperBtns"><button class="btn primary" id="finishSurpriseBtn" onclick="finishSurprise()">상품 받으러 가기 →</button><button class="btn soft" id="moreSurpriseBtn" onclick="moreSurprise()">추가 문제 풀기</button></div></div></div>
+  </div>
+</section>
+
+<section id="receive" class="screen">
+  <div class="card center">
+    <h2>6. 상품을 받아요.</h2>
+    <div class="receiveLayout"><div class="receiveVisual"><img src="assets/efdf79bf21c0.webp" alt="점원이 아이에게 상품을 건네는 장면"></div><div><div class="receipt" id="receiptBox"></div><div class="speech staffSpeech">직원: “여기 있습니다.”</div><h3 class="answerTitle">어떻게 대답하면 좋을까요?</h3><div class="choiceGrid" id="receiveChoices"></div><div class="feedback" id="receiveFb"></div></div></div>
+  </div>
+</section>
+
+
+<section id="complete" class="screen">
+  <div class="card center completeCard">
+    <div class="completeLayout">
+      <div class="completeVisual"><img src="assets/3651eaa79157.webp" alt="쇼핑백을 들고 기뻐하는 아이"></div>
+      <div class="completeText">
+        <h2>미션을 완료했어요.</h2>
+        <div class="bigPraise">참 잘했어요!</div>
+        <button class="btn primary" onclick="goNext()">순서 다시 보기 →</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<section id="sequence" class="screen">
+  <div class="card">
+    <h2>일의 순서를 다시 확인해요.</h2>
+    <div class="guide">그림 카드를 손가락으로 끌어서 빵을 사는 순서대로 놓아보세요.</div>
+    <div id="sequenceBoard" class="sequenceBoard"></div>
+    <div class="feedback" id="sequenceFb"></div>
+    <div class="helperBtns">
+      <button class="btn soft" onclick="shuffleSequence()">↻ 다시 섞기</button>
+      <button class="btn primary" onclick="checkSequence()">순서 확인</button>
+    </div>
+  </div>
+</section>
+
+
+<section id="sentence" class="screen">
+  <div class="card sentenceCard">
+    <h2>문장을 만들어 봐요.</h2>
+    <div class="guide">왼쪽의 단어를 오른쪽 빈칸으로 옮겨 문장을 완성해 보세요.</div>
+    <div class="sentenceProgress" id="sentenceProgress"></div>
+
+    <div class="sentenceWorkspace">
+      <div class="sentenceColumn">
+        <h3>단어</h3>
+        <div class="wordBank" id="wordBank"></div>
+      </div>
+
+      <div class="sentenceArrow" aria-hidden="true">→</div>
+
+      <div class="sentenceColumn answerColumn">
+        <h3>문장</h3>
+        <div class="sentenceSlots" id="sentenceSlots"></div>
+      </div>
+    </div>
+
+    <div class="sentenceFeedback" id="sentenceFeedback" aria-live="polite"></div>
+    <div class="helperBtns">
+      <button class="btn soft" onclick="resetCurrentSentence()">↻ 다시 하기</button>
+      <button class="btn primary" id="sentenceCheckBtn" onclick="checkSentence()">문장 확인</button>
+      <button class="btn primary" id="sentenceNextBtn" onclick="nextSentence()" style="display:none">다음 문장 →</button>
+    </div>
+  </div>
+</section>
+<section id="report" class="screen">
+  <div class="card">
+    <h2>📋 수행 결과지</h2>
+    <p>이 결과는 이번 앱 활동에서 보인 수행 과정과 도움 필요 수준을 정리한 기록입니다.</p>
+    <div class="reportGrid" id="metrics"></div>
+    <div class="analysis" id="analysis"></div>
+    <div class="nextPlan" id="nextPlan"></div>
+    <table>
+      <thead><tr><th>단계</th><th>확인 영역</th><th>정답 여부</th><th>오답 횟수</th><th>분석</th></tr></thead>
+      <tbody id="resultRows"></tbody>
+    </table>
+    <div class="reportBtns" style="margin-top:18px"><button class="btn primary" onclick="window.print()">🖨 결과표 인쇄</button> <button class="btn primary" onclick="saveReportImage()">📷 결과표 이미지 저장</button> <button class="btn soft" onclick="restartWithNewMission()">처음부터</button></div>
+  </div>
+</section>
+</div>
+
+<script>
+const startImage = `assets/e9ec7cc508ee.webp`;
+const stages = ["start","mission","tools","bread","drink","checkout","cashPay","surprise","receive","complete","sequence","sentence","report"];
+let stage = 0;
+
+const breadPages = [
+  {src:`assets/f85494a20324.webp`,label:'1 / 5',items:[
+    {name:'샌드위치',price:4800},{name:'크루아상',price:3500},{name:'소보루빵',price:2300},{name:'식빵',price:4200},{name:'도넛',price:2800},{name:'조각케이크',price:6200}
+  ]},
+  {src:`assets/40d379a98b03.webp`,label:'2 / 5',items:[
+    {name:'바게트',price:3800},{name:'모카빵',price:2700},{name:'단팥빵',price:2400},{name:'소시지빵',price:3200},{name:'카스텔라',price:4500},{name:'브라우니',price:3300}
+  ]},
+  {src:`assets/cf74763fbbc9.webp`,label:'3 / 5',items:[
+    {name:'마늘빵',price:3000},{name:'베이글',price:2900},{name:'크림빵',price:2500},{name:'샐러드빵',price:4900},{name:'롤케이크',price:5800},{name:'머핀',price:2600}
+  ]},
+  {src:`assets/2f1cb0e23441.webp`,label:'4 / 5',items:[
+    {name:'치아바타',price:3700},{name:'꽈배기',price:2200},{name:'피자빵',price:3600},{name:'햄치즈빵',price:3900},{name:'에그타르트',price:2900},{name:'치즈케이크',price:6500}
+  ]},
+  {src:`assets/ced75227df1d.webp`,label:'5 / 5',items:[
+    {name:'프레첼',price:3400},{name:'시나몬롤',price:3300},{name:'고로케',price:2700},{name:'찹쌀도넛',price:2500},{name:'생크림빵',price:3100},{name:'쿠키',price:1800}
+  ]}
+];
+const drinkOptions = [
+  {name:'흰우유',price:2200},{name:'초코우유',price:2400},{name:'오렌지주스',price:3000},{name:'생수',price:1500},{name:'아이스티',price:3500},{name:'커피',price:4000},{name:'사지 않아요',price:0,none:true}
+];
+const missions = [
+  {bread:{name:'샌드위치',qty:2},drink:{name:'흰우유',qty:1},point:true,pointNumber:'4',bag:true,receipt:false,payment:'cash'},
+  {bread:{name:'크루아상',qty:1},drink:null,point:false,pointNumber:'',bag:false,receipt:true,payment:'card'},
+  {bread:{name:'소시지빵',qty:2},drink:{name:'오렌지주스',qty:1},point:true,pointNumber:'3',bag:false,receipt:true,payment:'card'},
+  {bread:{name:'마늘빵',qty:1},drink:{name:'생수',qty:1},point:false,pointNumber:'',bag:true,receipt:false,payment:'cash'},
+  {bread:{name:'치즈케이크',qty:1},drink:{name:'커피',qty:1},point:true,pointNumber:'5',bag:true,receipt:true,payment:'card'},
+  {bread:{name:'프레첼',qty:2},drink:null,point:true,pointNumber:'6',bag:false,receipt:false,payment:'cash'},
+  {bread:{name:'샐러드빵',qty:1},drink:{name:'초코우유',qty:1},point:false,pointNumber:'',bag:true,receipt:true,payment:'cash'},
+  {bread:{name:'에그타르트',qty:2},drink:{name:'아이스티',qty:1},point:true,pointNumber:'7',bag:false,receipt:false,payment:'card'}
+];
+let lastMissionIndex=-1;
+let lastBreadName='';
+function pickNewMission(){
+  let idx;
+  do{idx=Math.floor(Math.random()*missions.length);}while(missions.length>1&&idx===lastMissionIndex);
+  lastMissionIndex=idx;
+  mission=JSON.parse(JSON.stringify(missions[idx]));
+
+  // 빵은 30종 전체에서 새로 선택. 화면에 보이는 미션과 채점 기준이 같은 mission 객체를 사용합니다.
+  const allBreads=breadPages.flatMap(p=>p.items||[]);
+  let candidates=allBreads.filter(x=>x.name!==lastBreadName);
+  if(!candidates.length) candidates=allBreads;
+  const picked=candidates[Math.floor(Math.random()*candidates.length)];
+  lastBreadName=picked.name;
+  mission.bread={name:picked.name, qty:(Math.random()<0.42 ? 2 : 1)};
+}
+let mission; pickNewMission();
+let currentBreadPage = 0;
+
+const boardHotspots = [
+  {x:8.4,y:16.2,w:27.8,h:35.7}, {x:36.4,y:16.2,w:27.8,h:35.7}, {x:64.4,y:16.2,w:27.8,h:35.7},
+  {x:8.4,y:56.4,w:27.8,h:35.7}, {x:36.4,y:56.4,w:27.8,h:35.7}, {x:64.4,y:56.4,w:27.8,h:35.7}
+];
+const toolHotspots = [
+  {x:1.5,y:18,w:30.5,h:35},{x:34,y:18,w:30.5,h:35},{x:66.5,y:18,w:30.5,h:35},
+  {x:1.5,y:57.2,w:30.5,h:35},{x:34,y:57.2,w:30.5,h:35},{x:66.5,y:57.2,w:30.5,h:35}
+];
+const drinkHotspots = [
+  {x:1.0,y:24,w:12.4,h:57},{x:15.2,y:24,w:12.4,h:57},{x:29.4,y:24,w:12.4,h:57},{x:43.6,y:24,w:12.4,h:57},{x:57.8,y:24,w:12.4,h:57},{x:72.0,y:24,w:12.4,h:57},{x:86.2,y:24,w:12.4,h:57}
+];
+const toolNames = ['쟁반','숟가락','밥그릇','컵','집게','포크'];
+let selectedTools = new Set();
+let breadCounts = Object.fromEntries(breadPages.flatMap(p=>p.items).map(x=>[x.name,0]));
+let drinkCounts = Object.fromEntries(drinkOptions.filter(x=>!x.none).map(x=>[x.name,0]));
+let noDrinkSelected = false;
+let bagChoice=null, pointChoice=null, receiptChoice=null, paymentChoice=null, cash=0, cashPaid=false;
+const log = {
+  tools:{wrong:0,correct:false}, bread:{wrong:0,correct:false}, drink:{wrong:0,correct:false},
+  bag:{wrong:0,correct:false}, point:{wrong:0,correct:false}, pointNumber:{wrong:0,correct:false},
+  payment:{wrong:0,correct:false,method:null}, receipt:{wrong:0,correct:false}, receive:{wrong:0,correct:false}
+};
+
+function render(){
+  document.querySelectorAll('.screen').forEach(x=>x.classList.remove('active'));
+  document.getElementById(stages[stage]).classList.add('active');
+  pageNo.textContent = `${stage+1} / ${stages.length}`;
+  prog.style.width = `${((stage+1)/stages.length)*100}%`;
+  prev.disabled = stage===0;
+  nextTop.disabled = stage===stages.length-1;
+  if(stages[stage]==='tools' && !window.__toolsEntered){
+    resetTools();
+    window.__toolsEntered=true;
+  }
+  if(stages[stage]==='checkout') renderCheckout();
+  if(stages[stage]==='surprise') renderSurprise();
+  if(stages[stage]==='cashPay'){
+    if(mission.payment!=='cash'){ stage=stages.indexOf('surprise'); render(); return; }
+    renderCashPayment();
+  }
+  if(stages[stage]==='receive') renderReceive();
+  if(stages[stage]==='complete') playCompleteCelebration();
+  if(stages[stage]==='sequence') renderSequence();
+  if(stages[stage]==='sentence') renderSentence();
+  updateModeNav();
+  if(stages[stage]==='report') renderReport();
+}
+function goNext(){ if(stage<stages.length-1){ stage++; render(); } }
+function goPrev(){ if(stage>0){ stage--; render(); } }
+function startApp(){ stage=1; render(); }
+function beep(ok=true){ try{const A=window.AudioContext||window.webkitAudioContext,a=new A(),o=a.createOscillator(),g=a.createGain();o.connect(g);g.connect(a.destination);o.frequency.value=ok?740:180;o.type=ok?'sine':'square';g.gain.value=.06;o.start();setTimeout(()=>{o.stop();a.close()},ok?180:260)}catch(e){} }
+function feedback(el,ok,msg){ el.innerHTML=`<span class="${ok?'good':'bad'}">${msg}</span>`; el.closest('.card')?.classList.add(ok?'flash':'shake'); setTimeout(()=>el.closest('.card')?.classList.remove('flash','shake'),650); beep(ok); }
+function nextAfterCorrect(delay=700){ setTimeout(()=>{ stage++; render(); },delay) }
+function makeCurrency(n){ return `${n.toLocaleString()}원`; }
+function escapeHtml(s){ return String(s).replace(/[&<>"']/g, m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m])); }
+
+function renderMission(){
+  const drinkLine = mission.drink ? `<li><b>${mission.drink.name} ${mission.drink.qty}개</b>를 함께 구매하세요.</li>` : `<li><b>음료는 사지 않아요.</b></li>`;
+  const pointLine = mission.point ? `<li><b>포인트를 적립</b>하세요. 포인트 번호는 <b>${mission.pointNumber}</b>입니다.</li>` : `<li><b>포인트는 적립하지 않아요.</b></li>`;
+  const bagLine = `<li><b>봉투는 ${mission.bag ? '구매하세요' : '구매하지 않아요'}.</b></li>`;
+  const payLine = `<li><b>${mission.payment==='card'?'카드':'현금'}</b>으로 계산하세요.</li>`;
+  const receiptLine = `<li><b>영수증은 ${mission.receipt ? '받아요' : '받지 않아요'}.</b></li>`;
+  missionBox.innerHTML = `<strong>미션</strong><ol><li><b>${mission.bread.name} ${mission.bread.qty}개</b>를 구매하세요.</li>${drinkLine}${pointLine}${bagLine}${payLine}${receiptLine}</ol>`;
+  breadGuide.innerHTML = `미션에서 요구한 <b>${mission.bread.name} ${mission.bread.qty}개</b>를 고르세요. 메뉴판은 <b>5장</b>으로 되어 있으니 천천히 넘겨보세요.`;
+  breadTip.textContent = `상품 이름과 개수를 정확히 찾는지 확인합니다. 필요한 빵이 다른 메뉴판에 있을 수 있어요.`;
+  drinkGuide.innerHTML = mission.drink ? `미션의 음료는 <b>${mission.drink.name} ${mission.drink.qty}개</b>입니다.` : `이번 미션에는 음료가 없습니다. <b>사지 않아요</b>를 선택해도 됩니다.`;
+  drinkTip.textContent = mission.drink ? '음료 이름과 개수를 맞게 고르는지 확인합니다.' : '필요하지 않은 물건을 사지 않는 판단도 중요한 연습입니다.';
+}
+
+function resetHotspotClasses(stageEl){ stageEl.querySelectorAll('.hotspot').forEach(x=>x.classList.remove('wrong','correct')); }
+
+function buildToolStage(){
+  const stageEl = document.getElementById('toolStage');
+  toolHotspots.forEach((spot,idx)=>{
+    const b = document.createElement('button');
+    b.className = 'hotspot';
+    b.style.left = spot.x+'%'; b.style.top=spot.y+'%'; b.style.width=spot.w+'%'; b.style.height=spot.h+'%';
+    b.title = toolNames[idx];
+    b.onclick = ()=>toggleTool(idx,b);
+    stageEl.appendChild(b);
+  });
+}
+function toggleTool(idx,btn){
+  if(selectedTools.has(idx)){ selectedTools.delete(idx); btn.classList.remove('selected'); btn.innerHTML=''; }
+  else{ selectedTools.add(idx); btn.classList.add('selected'); btn.innerHTML = '<span class="checkmark">✓</span>'; }
+}
+function resetTools(){ selectedTools.clear(); toolStage.querySelectorAll('.hotspot').forEach(b=>{ b.className='hotspot'; b.innerHTML=''; }); toolFb.textContent=''; }
+function checkTools(){
+  const ok = selectedTools.size===2 && selectedTools.has(0) && selectedTools.has(4);
+  if(ok){
+    log.tools.correct=true;
+    toolStage.querySelectorAll('.hotspot').forEach((b,i)=>{ if(i===0||i===4){ b.classList.add('correct'); b.innerHTML='<span class="checkmark">✓</span>'; } });
+    feedback(toolFb,true,'정답이에요! 쟁반과 집게를 잘 골랐어요.');
+    nextAfterCorrect();
+  }else{
+    log.tools.wrong++;
+    toolStage.querySelectorAll('.hotspot').forEach((b,i)=>{ if(selectedTools.has(i) && i!==0 && i!==4) b.classList.add('wrong'); });
+    feedback(toolFb,false,'아직 달라요. 빵을 담고 집을 때 필요한 두 가지를 다시 골라보세요.');
+    setTimeout(()=>resetHotspotClasses(toolStage),700);
+  }
+}
+
+function buildBreadStage(){
+  const stageEl = document.getElementById('breadStage');
+  boardHotspots.forEach((spot,idx)=>{
+    const b = document.createElement('button');
+    b.className='hotspot';
+    b.style.left = spot.x+'%'; b.style.top=spot.y+'%'; b.style.width=spot.w+'%'; b.style.height=spot.h+'%';
+    b.onclick = ()=>incrementBread(idx);
+    stageEl.appendChild(b);
+  });
+  renderBreadPage();
+}
+function changeBreadPage(delta){ currentBreadPage = (currentBreadPage + delta + breadPages.length) % breadPages.length; renderBreadPage(); }
+function incrementBread(localIdx){
+  const item = breadPages[currentBreadPage].items[localIdx];
+  breadCounts[item.name]++;
+  renderBreadPage();
+  renderBreadCart();
+}
+function renderBreadPage(){
+  breadBoardImg.src = breadPages[currentBreadPage].src;
+  breadPageInfo.textContent = `메뉴판 ${breadPages[currentBreadPage].label}`;
+  const buttons = breadStage.querySelectorAll('.hotspot');
+  buttons.forEach((b,idx)=>{
+    const item = breadPages[currentBreadPage].items[idx];
+    const count = breadCounts[item.name];
+    b.className = 'hotspot' + (count>0 ? ' selected':'');
+    b.innerHTML = count>0 ? `<span class="badge">${count}</span>` : '';
+  });
+}
+function breadSelectedItems(){
+  return breadPages.flatMap(p=>p.items).filter(it=>breadCounts[it.name]>0).map(it=>({name:it.name, price:it.price, qty:breadCounts[it.name]}));
+}
+function renderBreadCart(){
+  const list = breadSelectedItems();
+  breadCart.innerHTML = list.length ? list.map(x=>`<div class="cartLine"><span>${x.name} × ${x.qty}</span><b>${makeCurrency(x.price*x.qty)}</b></div>`).join('') : '선택한 빵이 없습니다.';
+  breadTotal.textContent = '총 ' + makeCurrency(list.reduce((s,x)=>s+x.price*x.qty,0));
+}
+function clearBread(){ Object.keys(breadCounts).forEach(k=>breadCounts[k]=0); breadFb.textContent=''; renderBreadPage(); renderBreadCart(); }
+function checkBread(){
+  const selected = breadSelectedItems();
+  const ok = selected.length===1 && selected[0].name===mission.bread.name && selected[0].qty===mission.bread.qty;
+  if(ok){ log.bread.correct=true; feedback(breadFb,true,'정답이에요! 미션의 빵과 개수를 정확히 골랐어요.'); nextAfterCorrect(); }
+  else{ log.bread.wrong++; feedback(breadFb,false,'미션의 빵 이름과 개수를 다시 확인하세요.'); }
+}
+
+function buildDrinkStage(){
+  const stageEl = document.getElementById('drinkStage');
+  drinkHotspots.forEach((spot,idx)=>{
+    const b = document.createElement('button');
+    b.className='hotspot';
+    b.style.left = spot.x+'%'; b.style.top=spot.y+'%'; b.style.width=spot.w+'%'; b.style.height=spot.h+'%';
+    b.onclick = ()=>clickDrink(idx);
+    stageEl.appendChild(b);
+  });
+  renderDrinkStage();
+}
+function clickDrink(idx){
+  const opt = drinkOptions[idx];
+  if(opt.none){
+    noDrinkSelected = !noDrinkSelected;
+    if(noDrinkSelected) Object.keys(drinkCounts).forEach(k=>drinkCounts[k]=0);
+  } else {
+    noDrinkSelected = false;
+    drinkCounts[opt.name]++;
+  }
+  renderDrinkStage();
+  renderDrinkCart();
+}
+function renderDrinkStage(){
+  drinkStage.querySelectorAll('.hotspot').forEach((b,idx)=>{
+    const opt = drinkOptions[idx];
+    let count = opt.none ? (noDrinkSelected?1:0) : drinkCounts[opt.name];
+    b.className = 'hotspot' + (count>0 ? ' selected':'' );
+    b.innerHTML = count>0 ? (opt.none ? '<span class="checkmark">✓</span>' : `<span class="badge">${count}</span>`) : '';
+  });
+}
+function drinkSelectedItems(){ return Object.entries(drinkCounts).filter(([,v])=>v>0).map(([name,qty])=>({name,qty,price:drinkOptions.find(x=>x.name===name).price})); }
+function renderDrinkCart(){
+  const list = drinkSelectedItems();
+  drinkCart.innerHTML = noDrinkSelected ? '음료를 사지 않아요.' : (list.length ? list.map(x=>`<div class="cartLine"><span>${x.name} × ${x.qty}</span><b>${makeCurrency(x.price*x.qty)}</b></div>`).join('') : '선택한 음료가 없습니다.');
+  drinkTotal.textContent = '총 ' + makeCurrency(list.reduce((s,x)=>s+x.price*x.qty,0));
+}
+function clearDrink(){ Object.keys(drinkCounts).forEach(k=>drinkCounts[k]=0); noDrinkSelected=false; drinkFb.textContent=''; renderDrinkStage(); renderDrinkCart(); }
+function checkDrink(){
+  let ok = false;
+  if(mission.drink){
+    const list = drinkSelectedItems();
+    ok = !noDrinkSelected && list.length===1 && list[0].name===mission.drink.name && list[0].qty===mission.drink.qty;
+  } else { ok = noDrinkSelected; }
+  if(ok){ log.drink.correct=true; feedback(drinkFb,true,'정답이에요! 음료 선택을 잘 마쳤어요.'); nextAfterCorrect(); }
+  else{ log.drink.wrong++; feedback(drinkFb,false, mission.drink ? '미션의 음료 이름과 개수를 다시 확인하세요.' : '이번 미션에는 음료가 없어요.'); }
+}
+
+function purchaseTotal(){
+  const breadSum = breadSelectedItems().reduce((s,x)=>s+x.price*x.qty,0);
+  const drinkSum = drinkSelectedItems().reduce((s,x)=>s+x.price*x.qty,0);
+  return breadSum + drinkSum + (mission.bag ? 100 : 0);
+}
+let checkoutStep=0;
+const checkoutImgs=[`assets/7ca942c4fdbd.webp`,`assets/26d2265edd21.webp`,`assets/c4acbb4d0e7b.webp`,`assets/1459c80ce83b.webp`];
+function checkoutData(){return [
+  {key:'bag',q:'직원: “봉투가 필요하세요?”',choices:['네, 주세요.','아니요, 괜찮아요.','빵을 더 주세요.','잘 모르겠어요.'],correct:mission.bag?0:1},
+  {key:'point',q:'직원: “포인트 적립하시겠어요?”',choices:['네, 적립할게요.','아니요, 괜찮아요.','현금으로 계산할게요.','영수증 주세요.'],correct:mission.point?0:1},
+  {key:'payment',q:'직원: “어떻게 결제하시겠어요?”',choices:['카드로 계산할게요.','현금으로 계산할게요.','포인트만 쓸게요.','나중에 결제할게요.'],correct:mission.payment==='card'?0:1},
+  {key:'receipt',q:'직원: “영수증 드릴까요?”',choices:['네, 주세요.','아니요, 괜찮아요.','봉투 주세요.','다시 계산해 주세요.'],correct:mission.receipt?0:1}
+]}
+function renderCheckout(){
+  const d=checkoutData()[checkoutStep]; checkoutImg.src=checkoutImgs[checkoutStep]; checkoutStepLabel.textContent=`질문 ${checkoutStep+1} / 4`; checkoutSpeech.textContent=d.q; checkoutFb.textContent='';
+  pointSingleWrap.style.display='none'; checkoutChoices.innerHTML=d.choices.map((c,i)=>`<button class="choiceBtn" onclick="answerCheckout(${i})">${i+1}. ${c}</button>`).join('');
+  checkoutPrevBtn.style.visibility=checkoutStep===0?'hidden':'visible'; checkoutNextBtn.textContent=checkoutStep===3?'계산 마치기 →':'다음 질문 →';
+}
+function answerCheckout(i){
+  const d=checkoutData()[checkoutStep], ok=i===d.correct; const obj=log[d.key];
+  if(ok){
+    obj.correct=true;
+    feedback(checkoutFb,true,'좋아요. 알맞게 대답했어요.');
+    checkoutChoices.querySelectorAll('button')[i].classList.add('correct');
+    if(d.key==='point'&&mission.point) pointSingleWrap.style.display='block';
+    if(d.key==='payment'&&mission.payment==='cash'&&!cashPaid){
+      setTimeout(()=>{ stage=stages.indexOf('cashPay'); render(); },450);
+    }
+  } else {
+    obj.wrong++;
+    feedback(checkoutFb,false,'다시 생각해 보세요.');
+    checkoutChoices.querySelectorAll('button')[i].classList.add('wrong');
+  }
+}
+function checkSinglePoint(){const v=pointInput.value.replace(/\D/g,'').slice(0,1); pointInput.value=v; const ok=v===mission.pointNumber; if(ok){log.pointNumber.correct=true;feedback(checkoutFb,true,'포인트 번호가 맞아요.');}else{log.pointNumber.wrong++;feedback(checkoutFb,false,'한 자리 숫자를 다시 확인하세요.');}}
+function checkoutPrev(){if(checkoutStep>0){checkoutStep--;renderCheckout();}}
+function checkoutNext(){const d=checkoutData()[checkoutStep]; const extra=d.key==='point'&&mission.point?!log.pointNumber.correct:false; if(!log[d.key].correct||extra){feedback(checkoutFb,false,'먼저 이 질문에 알맞게 답해 보세요.');return;} if(checkoutStep<3){
+  checkoutStep++;renderCheckout();
+}else{
+  stage=stages.indexOf('surprise');
+  render();
+}}
+const surpriseSituations=[
+ {q:'원하는 빵이 없어요. 어떻게 하면 좋을까요?',a:['다른 빵을 고르거나 직원에게 언제 나오는지 물어봐요.','화를 내요.','그냥 가요.','진열대를 만져요.'],c:0},
+ {q:'계산대에 사람이 많아요. 어떻게 하면 좋을까요?',a:['줄의 맨 뒤에서 차례를 기다려요.','앞으로 끼어들어요.','큰 소리로 빨리 해 달라고 해요.','계산을 하지 않고 나가요.'],c:0},
+ {q:'카드 결제가 안 돼요. 어떻게 하면 좋을까요?',a:['직원에게 다시 확인하고 다른 결제 방법을 생각해요.','카드를 던져요.','그냥 상품을 가져가요.','계속 같은 카드만 빠르게 찍어요.'],c:0},
+ {q:'주문한 상품과 받은 상품이 달라요. 어떻게 하면 좋을까요?',a:['영수증과 상품을 확인하고 직원에게 차분히 말해요.','그냥 먹어요.','화를 내며 소리쳐요.','상품을 두고 도망가요.'],c:0},
+ {q:'포인트 사용 방법을 모르겠어요. 어떻게 하면 좋을까요?',a:['직원에게 어떻게 사용하는지 물어봐요.','아무 번호나 눌러요.','뒤 사람에게 화를 내요.','계산을 포기해요.'],c:0},
+ {q:'알레르기가 있는 재료인지 궁금해요. 어떻게 할까요?',a:['먹기 전에 직원에게 재료를 확인해요.','일단 먹어봐요.','냄새만 맡고 결정해요.','친구에게 대신 먹어보라고 해요.'],c:0},
+ {q:'음료가 너무 뜨거워요. 어떻게 할까요?',a:['안전한 곳에 두고 식을 때까지 기다려요.','바로 크게 마셔요.','흔들어요.','뚜껑을 열고 뛰어가요.'],c:0},
+ {q:'빵이 떨어졌어요. 어떻게 할까요?',a:['직원에게 알리고 도움을 요청해요.','바닥의 빵을 다시 진열해요.','발로 밀어요.','모른 척해요.'],c:0},
+ {q:'메뉴를 잘 모르겠어요. 어떻게 할까요?',a:['메뉴를 천천히 보고 직원에게 물어봐요.','아무거나 여러 개 집어요.','뒤 사람에게 정해 달라고 소리쳐요.','계산대로 바로 가요.'],c:0},
+ {q:'계산 금액이 생각한 것과 달라요. 어떻게 할까요?',a:['영수증이나 가격표를 보고 직원에게 확인해요.','무조건 틀렸다고 화내요.','돈을 내지 않고 나가요.','상품을 숨겨요.'],c:0}
+];
+let surpriseOrder=[...Array(10).keys()].sort(()=>Math.random()-.5),surprisePos=0,surpriseAnswered=false;
+function renderSurprise(){
+  const s=surpriseSituations[surpriseOrder[surprisePos]];
+  const mixed=s.a.map((text,i)=>({text,correct:i===s.c})).sort(()=>Math.random()-.5);
+  s._mixed=mixed;
+  surpriseCount.textContent=`돌발 문제 ${surprisePos+1}`;
+  surpriseQuestion.textContent=s.q;
+  surpriseChoices.innerHTML=mixed.map((x,i)=>`<button class="choiceBtn" onclick="answerSurprise(${i})">${i+1}. ${x.text}</button>`).join('');
+  surpriseFb.textContent=''; surpriseAnswered=false;
+  moreSurpriseBtn.style.display=surprisePos<9?'inline-block':'none';
+}
+function answerSurprise(i){const s=surpriseSituations[surpriseOrder[surprisePos]],ok=!!(s._mixed&&s._mixed[i]&&s._mixed[i].correct); if(ok){surpriseAnswered=true;feedback(surpriseFb,true,'좋아요. 상황에 맞는 대응이에요.');surpriseChoices.querySelectorAll('button')[i].classList.add('correct');}else{feedback(surpriseFb,false,'다른 방법을 생각해 보세요.');surpriseChoices.querySelectorAll('button')[i].classList.add('wrong');}}
+function moreSurprise(){if(!surpriseAnswered){feedback(surpriseFb,false,'현재 문제를 먼저 풀어보세요.');return;} if(surprisePos<9){surprisePos++;renderSurprise();}}
+function finishSurprise(){if(!surpriseAnswered){feedback(surpriseFb,false,'기본 돌발 문제 1개를 먼저 풀어보세요.');return;}stage++;render();}
+
+function getItemCardImage(name){
+  // use current board images as thumbnails in final receipt
+  for(const page of breadPages){ const found = page.items.find(x=>x.name===name); if(found) return page.src; }
+  if(drinkOptions.find(x=>x.name===name)) return `assets/7b8460ee5d07.webp`;
+  return startImage;
+}
+function renderReceive(){
+  const all=[...breadSelectedItems(), ...drinkSelectedItems()];
+  receiptBox.innerHTML = `<h3>구매 영수증</h3>${all.map(x=>`${x.name} × ${x.qty} = ${makeCurrency(x.price*x.qty)}`).join('<br>')}${mission.bag ? '<br>봉투 = 100원' : ''}<hr><b>합계 ${makeCurrency(purchaseTotal())}</b>`;
+  receiveChoices.innerHTML=['감사합니다.','또 오세요.','잘 먹겠습니다.','아무 말도 하지 않아요.'].map((x,i)=>`<button class="choiceBtn" onclick="answerReceive(${i})">${i+1}. ${x}</button>`).join('');
+}
+function answerReceive(i){const ok=i===0;if(ok)window.__completePlayed=false;if(ok){log.receive.correct=true;feedback(receiveFb,true,'좋아요. 상품을 받을 때 “감사합니다.”라고 말했어요.');receiveChoices.querySelectorAll('button')[i].classList.add('correct');setTimeout(()=>{stage++;render();},700);}else{log.receive.wrong++;feedback(receiveFb,false,'직원이 상품을 건넸을 때 알맞은 인사를 다시 골라보세요.');receiveChoices.querySelectorAll('button')[i].classList.add('wrong');}}
+
+async function saveReportImage(){
+  try{
+    const rows=[...document.querySelectorAll('#resultRows tr')].map(tr=>[...tr.children].map(td=>td.innerText.trim()));
+    const metricText=[...document.querySelectorAll('#metrics .metric')].map(x=>x.innerText.replace(/\n/g,' '));
+    const analysisText=document.getElementById('analysis').innerText.trim();
+    const planText=document.getElementById('nextPlan').innerText.trim();
+    const canvas=document.createElement('canvas');
+    canvas.width=1400; canvas.height=Math.max(1500,900+rows.length*90);
+    const ctx=canvas.getContext('2d');
+    ctx.fillStyle='#fff'; ctx.fillRect(0,0,canvas.width,canvas.height);
+    ctx.fillStyle='#173f78'; ctx.font='bold 54px sans-serif'; ctx.fillText('파리바게트에 갔어요 · 수행 결과지',70,90);
+    ctx.fillStyle='#222'; ctx.font='32px sans-serif';
+    let y=160;
+    const wrap=(text,x,maxWidth,lineHeight)=>{const words=text.split(/\s+/);let line='';for(const w of words){const test=line?line+' '+w:w;if(ctx.measureText(test).width>maxWidth&&line){ctx.fillText(line,x,y);y+=lineHeight;line=w;}else line=test;}if(line){ctx.fillText(line,x,y);y+=lineHeight;}};
+    metricText.forEach(t=>{ctx.font='bold 34px sans-serif';ctx.fillStyle='#173f78';wrap(t,70,1260,48);});
+    y+=20; ctx.font='28px sans-serif'; ctx.fillStyle='#222';
+    rows.forEach((r,i)=>{ctx.fillStyle=i%2?'#f7f9fc':'#eef4fb';ctx.fillRect(60,y-34,1280,72);ctx.fillStyle='#222';ctx.font='25px sans-serif';wrap(r.join('  |  '),80,1240,34);y+=30;});
+    y+=25;ctx.font='27px sans-serif';ctx.fillStyle='#222';wrap(analysisText,70,1260,40);y+=20;wrap(planText,70,1260,40);
+    ctx.font='22px sans-serif';ctx.fillStyle='#666';ctx.fillText('독서를 위한 인지력 향상, 독서를 통한 인지력 발달',70,canvas.height-55);
+    const blob=await new Promise(res=>canvas.toBlob(res,'image/png'));
+    if(!blob) throw new Error('이미지 생성 실패');
+    const file=new File([blob],`파리바게트_수행결과_${new Date().toISOString().slice(0,10)}.png`,{type:'image/png'});
+    if(navigator.share && navigator.canShare && navigator.canShare({files:[file]})){
+      await navigator.share({files:[file],title:'파리바게트 수행 결과지'});
+    }else{
+      const url=URL.createObjectURL(blob); const a=document.createElement('a'); a.href=url; a.download=file.name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(url),3000);
+    }
+  }catch(e){alert('저장 창을 열지 못했습니다. 결과표 인쇄 버튼에서 PDF로 저장해 주세요.');}
+}
+
+function renderReport(){
+  const areas=[
+    ['준비물 선택','기능 이해·선택적 주의',log.tools],
+    ['빵 선택','품목 변별·개수 기억',log.bread],
+    ['음료 선택','음료 변별·사지 않아요 판단',log.drink],
+    ['봉투 질문','미션 기억·YES/NO 상황판단',log.bag],
+    ['포인트 적립','질문 이해·미션 연결',log.point],
+    ['포인트 번호','숫자 기억·입력 정확성',log.pointNumber],
+    ['결제','결제 방식 이해·금액 계산',log.payment],
+    ['영수증 질문','상황판단·미션 유지',log.receipt],
+    ['상품 확인·인사','결과 확인·사회적 마무리',log.receive],
+    ['일의 순서','빵 구매 과정의 순차적 조직', {correct:sequenceCompleted, wrong:sequenceWrongCount}],
+    ['문장 완성','주어·목적/장소·서술어의 문장 구조 인식', {
+      correct:sentenceCompleted.every(Boolean),
+      wrong:sentenceWrongCounts.reduce((a,b)=>a+b,0)
+    }]
+  ];
+  const applicable = areas.filter(([n])=>!(n==='포인트 번호' && !mission.point));
+  const correct = applicable.filter(x=>x[2].correct).length;
+  const wrongTotal = applicable.reduce((s,x)=>s+x[2].wrong,0);
+  const score = Math.round(correct/applicable.length*100);
+  metrics.innerHTML = [
+    ['총점', score+'점'], ['완료 영역', `${correct}/${applicable.length}`], ['총 오답', wrongTotal+'회'], ['정확도', Math.max(0,100-Math.min(100,wrongTotal*8))+'%']
+  ].map(x=>`<div class="metric"><b>${x[0]}</b><strong>${x[1]}</strong></div>`).join('');
+  const weak=[];
+  if(log.tools.wrong) weak.push('필요한 도구를 기능에 따라 선택하는 능력');
+  if(log.bread.wrong) weak.push('메뉴판 여러 장 사이에서 목표 빵과 개수를 찾는 능력');
+  if(log.drink.wrong) weak.push('음료가 필요한지 판단하고 개수를 유지하는 능력');
+  if(log.bag.wrong || log.point.wrong || log.receipt.wrong) weak.push('직원의 YES/NO 질문을 미션과 연결하는 상황판단');
+  if(log.pointNumber.wrong) weak.push('숫자 정보를 기억하고 정확히 입력하는 능력');
+  if(log.payment.wrong) weak.push('결제 방식 판단 또는 현금 금액 구성 능력');
+  if(sequenceWrongCount) weak.push('빵 구매 과정의 순서를 기억하고 조직하는 능력');
+  if(sentenceWrongCounts.some(x=>x>0)) weak.push('단어를 문장 구조에 맞게 배열하는 능력');
+  const highWrong = applicable.filter(x=>x[2].wrong>=2).map(x=>x[0]);
+  analysis.innerHTML = '<b>종합 분석</b><br>' + (weak.length ?
+    `이번 수행에서는 <b>${weak.join(', ')}</b>에 추가 연습이 필요합니다. ${highWrong.length ? `특히 <b>${highWrong.join(', ')}</b> 단계에서 오답이 2회 이상 나타나 과제 조건을 유지하거나 선택을 수정하는 데 부담이 있었을 가능성이 있습니다. ` : ''}이 결과를 통해 단순 정오답뿐 아니라, 수량 유지, 상황판단, 숫자 입력, 불필요한 구매 억제 여부를 함께 볼 수 있습니다.`
+    : '핵심 단계를 모두 잘 수행했습니다. 다음에는 미션 조건을 바꾸어도 같은 전략을 사용할 수 있는지 일반화를 확인하면 좋습니다.');
+  const plans=[];
+  if(log.tools.wrong) plans.push('실물 또는 그림 카드로 쟁반은 담기, 집게는 집기 기능을 연결한 뒤 방해 자극을 늘립니다.');
+  if(log.bread.wrong) plans.push('메뉴판 여러 장을 넘기며 목표 상품 이름을 찾고, 찾은 뒤 개수를 세는 연습을 분리해서 진행합니다.');
+  if(log.drink.wrong) plans.push('필요한 것과 필요하지 않은 것을 나누는 역할놀이를 하고, 음료가 없는 미션도 반복합니다.');
+  if(log.bag.wrong || log.point.wrong || log.receipt.wrong) plans.push('직원 질문 카드로 YES/NO 연습을 하고, 질문 순서를 바꾸어도 미션 조건에 맞게 답하도록 돕습니다.');
+  if(log.pointNumber.wrong) plans.push('4자리, 7자리 번호를 보고 따라 입력하는 연습과 다시 확인하는 전략을 함께 가르칩니다.');
+  if(log.payment.wrong) plans.push('100원, 500원, 1,000원부터 시작해 목표 금액 만들기를 연습한 뒤 5,000원과 10,000원을 추가합니다.');
+  if(sequenceWrongCount) plans.push('그림 3장부터 시작해 먼저-다음-마지막 순서를 말한 뒤 6단계로 확장합니다.');
+  if(sentenceWrongCounts.some(x=>x>0)) plans.push('나는 + 대상/장소 + 행동의 구조를 색이나 칸으로 구분해 단어 배열을 반복합니다.');
+  if(!plans.length) plans.push('다음에는 상품과 수량, 포인트 번호, 봉투, 영수증, 결제 방법을 바꾼 새로운 미션으로 일반화를 확인합니다.');
+  nextPlan.innerHTML = '<b>다음 수업 제안</b><br>' + plans.map(x=>'• '+x).join('<br>');
+  resultRows.innerHTML = applicable.map(([name,skill,r])=>`<tr><td>${name}</td><td>${skill}</td><td>${r.correct ? '정답/완료' : '미완료'}</td><td>${r.wrong}회</td><td>${r.wrong===0 ? '독립 수행' : (r.correct ? `오답 ${r.wrong}회 후 수정 성공` : `오답 ${r.wrong}회, 추가 지원 필요`)}</td></tr>`).join('');
+}
+
+renderMission();
+buildToolStage();
+buildBreadStage();
+buildDrinkStage();
+renderBreadCart();
+renderDrinkCart();
+render();
+
+
+
+
+const sentenceTasks=[
+ {step:1,words:['나는','파리바게트','상점에','들어가요.']},
+ {step:2,words:['나는','쟁반과','집게를','준비해요.']},
+ {step:3,words:['나는','빵을','골라요.']},
+ {step:4,words:['나는','음료를','골라요.']},
+ {step:5,words:['나는','계산을','해요.']},
+ {step:6,words:['나는','상품을','받아요.']}
+];
+
+let sentenceIndex=0;
+let sentenceSolved=false;
+let sentenceWrongCounts=[0,0,0,0,0,0];
+let sentenceCompleted=[false,false,false,false,false,false];
+let sentenceBank=[];
+let sentenceAnswer=[];
+
+function mixWords(a){
+  let b=[...a];
+  do{b=[...a].sort(()=>Math.random()-.5)}
+  while(b.length>1 && b.every((x,i)=>x===a[i]));
+  return b;
+}
+
+function renderSentence(){
+  const t=sentenceTasks[sentenceIndex];
+  sentenceProgress.textContent=`문장 ${sentenceIndex+1} / ${sentenceTasks.length}`;
+  sentenceSolved=sentenceCompleted[sentenceIndex];
+
+  if(!sentenceSolved && sentenceBank.length===0 && sentenceAnswer.length===0){
+    sentenceBank=mixWords(t.words);
+  }
+
+  drawSentenceWorkspace();
+  sentenceFeedback.innerHTML='';
+  sentenceFeedback.className='sentenceFeedback';
+
+  sentenceCheckBtn.style.display=sentenceSolved?'none':'';
+  sentenceNextBtn.style.display=sentenceSolved?'':'none';
+  sentenceNextBtn.textContent=sentenceIndex===sentenceTasks.length-1?'결과 보기 →':'다음 문장 →';
+
+  if(sentenceSolved){
+    sentenceFeedback.innerHTML='<span class="answerCircle"></span><b>정답이에요! 문장이 완성되었어요.</b>';
+    sentenceFeedback.className='sentenceFeedback correctSentence';
+  }
+}
+
+function drawSentenceWorkspace(){
+  wordBank.innerHTML=sentenceBank.map((w,i)=>
+    `<button type="button" class="wordTile bankWord" data-source="bank" data-i="${i}">${w}</button>`
+  ).join('');
+
+  const total=sentenceTasks[sentenceIndex].words.length;
+  sentenceSlots.innerHTML=Array.from({length:total},(_,i)=>{
+    const w=sentenceAnswer[i];
+    return `<div class="sentenceSlot ${w?'filled':''}" data-slot="${i}">
+      ${w?`<button type="button" class="wordTile answerWord" data-source="answer" data-i="${i}">${w}</button>`:'<span class="slotHint">빈칸</span>'}
+    </div>`;
+  }).join('');
+
+  installSentenceInteractions();
+}
+
+function moveBankToSlot(bankIndex,slotIndex){
+  if(sentenceSolved) return;
+  const word=sentenceBank[bankIndex];
+  if(word==null) return;
+
+  if(sentenceAnswer[slotIndex]){
+    sentenceBank.push(sentenceAnswer[slotIndex]);
+  }
+  sentenceAnswer[slotIndex]=word;
+  sentenceBank.splice(bankIndex,1);
+  drawSentenceWorkspace();
+}
+
+function moveAnswerToBank(answerIndex){
+  if(sentenceSolved) return;
+  const word=sentenceAnswer[answerIndex];
+  if(!word) return;
+  sentenceBank.push(word);
+  sentenceAnswer.splice(answerIndex,1);
+  drawSentenceWorkspace();
+}
+
+function moveAnswerToSlot(from,to){
+  if(sentenceSolved || from===to) return;
+  const moving=sentenceAnswer[from];
+  if(!moving) return;
+  const replaced=sentenceAnswer[to];
+  sentenceAnswer[to]=moving;
+  sentenceAnswer[from]=replaced || undefined;
+  while(sentenceAnswer.length && sentenceAnswer[sentenceAnswer.length-1]===undefined) sentenceAnswer.pop();
+  drawSentenceWorkspace();
+}
+
+function installSentenceInteractions(){
+  // 탭으로도 이동 가능
+  wordBank.querySelectorAll('.bankWord').forEach(btn=>{
+    btn.onclick=()=>{
+      const firstEmpty=[...sentenceSlots.querySelectorAll('.sentenceSlot')].findIndex((_,i)=>!sentenceAnswer[i]);
+      if(firstEmpty>=0) moveBankToSlot(Number(btn.dataset.i),firstEmpty);
+    };
+  });
+  sentenceSlots.querySelectorAll('.answerWord').forEach(btn=>{
+    btn.onclick=()=>moveAnswerToBank(Number(btn.dataset.i));
+  });
+
+  // iPad 포인터 드래그
+  let dragData=null;
+  document.querySelectorAll('#wordBank .wordTile,#sentenceSlots .wordTile').forEach(tile=>{
+    tile.onpointerdown=e=>{
+      if(sentenceSolved) return;
+      dragData={source:tile.dataset.source,index:Number(tile.dataset.i)};
+      tile.classList.add('dragging');
+      tile.setPointerCapture?.(e.pointerId);
+      e.preventDefault();
+    };
+    tile.onpointerup=e=>{
+      tile.classList.remove('dragging');
+      if(!dragData) return;
+      const el=document.elementFromPoint(e.clientX,e.clientY);
+      const slot=el?.closest('.sentenceSlot');
+      const bank=el?.closest('#wordBank');
+
+      if(slot){
+        const target=Number(slot.dataset.slot);
+        if(dragData.source==='bank') moveBankToSlot(dragData.index,target);
+        else moveAnswerToSlot(dragData.index,target);
+      }else if(bank && dragData.source==='answer'){
+        moveAnswerToBank(dragData.index);
+      }
+      dragData=null;
+    };
+  });
+}
+
+function sentenceChime(){
+  try{
+    let A=window.AudioContext||window.webkitAudioContext,c=new A(),n=c.currentTime;
+    [523,659,784].forEach((f,i)=>{
+      let o=c.createOscillator(),g=c.createGain();
+      o.frequency.value=f;
+      g.gain.setValueAtTime(.001,n+i*.11);
+      g.gain.exponentialRampToValueAtTime(.16,n+i*.11+.02);
+      g.gain.exponentialRampToValueAtTime(.001,n+i*.11+.17);
+      o.connect(g);g.connect(c.destination);o.start(n+i*.11);o.stop(n+i*.11+.18);
+    });
+  }catch(e){}
+}
+
+function checkSentence(){
+  const correct=sentenceTasks[sentenceIndex].words;
+  const ok=sentenceAnswer.length===correct.length && sentenceAnswer.every((w,i)=>w===correct[i]);
+
+  if(ok){
+    sentenceSolved=true;
+    sentenceCompleted[sentenceIndex]=true;
+    sentenceSlots.querySelectorAll('.sentenceSlot').forEach(x=>x.classList.add('slotCorrect'));
+    sentenceFeedback.innerHTML='<span class="answerCircle"></span><b>정답이에요! 문장이 완성되었어요.</b>';
+    sentenceFeedback.className='sentenceFeedback correctSentence';
+    sentenceChime();
+    sentenceCheckBtn.style.display='none';
+    sentenceNextBtn.style.display='';
+    sentenceNextBtn.textContent=sentenceIndex===sentenceTasks.length-1?'결과 보기 →':'다음 문장 →';
+  }else{
+    sentenceWrongCounts[sentenceIndex]++;
+    sentenceFeedback.innerHTML='<b>다시 생각해 보세요.</b> 왼쪽 단어를 옮기거나 오른쪽 단어의 자리를 바꾸어 보세요.';
+    sentenceFeedback.className='sentenceFeedback wrongSentence';
+    beep(false);
+  }
+}
+
+function resetCurrentSentence(){
+  sentenceSolved=false;
+  sentenceCompleted[sentenceIndex]=false;
+  sentenceAnswer=[];
+  sentenceBank=mixWords(sentenceTasks[sentenceIndex].words);
+  renderSentence();
+}
+
+function nextSentence(){
+  if(!sentenceCompleted[sentenceIndex]) return;
+  if(sentenceIndex<sentenceTasks.length-1){
+    sentenceIndex++;
+    sentenceBank=[];
+    sentenceAnswer=[];
+    renderSentence();
+  }else{
+    stage=stages.indexOf('report');
+    render();
+  }
+}
+
+function goMode(m){if(m==='process')stage=stages.indexOf('tools');else if(m==='sequence')stage=stages.indexOf('sequence');else stage=stages.indexOf('sentence');render()}
+function updateModeNav(){let c=stages[stage];['modeProcess','modeSequence','modeSentence'].forEach(id=>document.getElementById(id)?.classList.remove('active'));if(['tools','bread','drink','checkout','cashPay','surprise','receive','complete'].includes(c))modeProcess?.classList.add('active');else if(c==='sequence')modeSequence?.classList.add('active');else if(c==='sentence')modeSentence?.classList.add('active')}
+
+const sequenceSteps=[
+  {id:1,text:'파리바게트 상점에 들어가요'},
+  {id:2,text:'쟁반과 집게를 준비해요'},
+  {id:3,text:'빵을 골라요'},
+  {id:4,text:'음료를 골라요'},
+  {id:5,text:'계산을 해요'},
+  {id:6,text:'상품을 받아요'}
+];
+let sequenceOrder=[1,2,3,4,5,6];
+let sequenceInitialized=false;
+let sequenceWrongCount=0;
+let sequenceCompleted=false;
+
+function sequenceImageFor(id){
+  if(id===1){
+    if(typeof startImage!=='undefined') return startImage;
+    const x=document.querySelector('#start img'); return x?x.src:'';
+  }
+  if(id===2){
+    const x=document.querySelector('#toolStage img'); return x?x.src:'';
+  }
+  if(id===3) return breadPages[0].src;
+  if(id===4){
+    const x=document.querySelector('#drinkStage img'); return x?x.src:'';
+  }
+  if(id===5){
+    if(typeof checkoutImgs!=='undefined' && checkoutImgs.length) return checkoutImgs[0];
+    const x=document.querySelector('#checkoutImg'); return x?x.src:'';
+  }
+  if(id===6){
+    const x=document.querySelector('#receive .receiveVisual img'); return x?x.src:'';
+  }
+  return '';
+}
+function shuffledSequence(){
+  let a=[1,2,3,4,5,6];
+  do{ a=a.sort(()=>Math.random()-.5); }while(a.every((v,i)=>v===i+1));
+  return a;
+}
+function renderSequence(){
+  if(!sequenceInitialized){sequenceOrder=shuffledSequence();sequenceInitialized=true;}
+  const board=document.getElementById('sequenceBoard');
+  board.innerHTML=sequenceOrder.map(id=>{
+    const s=sequenceSteps.find(x=>x.id===id), img=sequenceImageFor(id);
+    return `<div class="sequenceCard" data-id="${id}" draggable="true">
+      <div class="sequenceDrag">↕ 끌어서 이동</div>
+      <div class="sequencePic">${img?`<img src="${img}" alt="">`:''}</div>
+      <div class="sequenceText"><span class="sequenceNumber">?</span>${s.text}</div>
+    </div>`;
+  }).join('');
+  installSequenceDrag();
+}
+function syncSequenceFromDom(){
+  sequenceOrder=[...document.querySelectorAll('#sequenceBoard .sequenceCard')].map(x=>Number(x.dataset.id));
+}
+function installSequenceDrag(){
+  const board=document.getElementById('sequenceBoard');
+  let dragged=null;
+  board.querySelectorAll('.sequenceCard').forEach(card=>{
+    card.addEventListener('dragstart',e=>{dragged=card;card.classList.add('dragging');e.dataTransfer.effectAllowed='move';});
+    card.addEventListener('dragend',()=>{card.classList.remove('dragging');dragged=null;syncSequenceFromDom();});
+    card.addEventListener('dragover',e=>{
+      e.preventDefault(); if(!dragged||dragged===card)return;
+      const r=card.getBoundingClientRect();
+      board.insertBefore(dragged,(e.clientX-r.left)<r.width/2?card:card.nextSibling);
+    });
+    card.addEventListener('pointerdown',e=>{
+      if(e.pointerType==='mouse') return;
+      dragged=card; card.classList.add('dragging'); card.setPointerCapture(e.pointerId); e.preventDefault();
+    });
+    card.addEventListener('pointermove',e=>{
+      if(!dragged||e.pointerType==='mouse')return;
+      const el=document.elementFromPoint(e.clientX,e.clientY);
+      const target=el&&el.closest('.sequenceCard');
+      if(target&&target!==dragged){
+        const r=target.getBoundingClientRect();
+        board.insertBefore(dragged,(e.clientX-r.left)<r.width/2?target:target.nextSibling);
+      }
+    });
+    card.addEventListener('pointerup',e=>{
+      if(e.pointerType==='mouse')return;
+      card.classList.remove('dragging'); dragged=null; syncSequenceFromDom();
+    });
+  });
+}
+function shuffleSequence(){
+  sequenceOrder=shuffledSequence(); sequenceInitialized=true;
+  sequenceFb.textContent=''; sequenceFb.className='feedback'; renderSequence();
+}
+function checkSequence(){
+  syncSequenceFromDom();
+  const ok=sequenceOrder.every((v,i)=>v===i+1);
+  if(ok){
+    sequenceCompleted=true;
+    document.querySelectorAll('#sequenceBoard .sequenceCard').forEach((c,i)=>{
+      c.classList.add('sequenceCorrect');
+      c.querySelector('.sequenceNumber').textContent=i+1;
+    });
+    feedback(sequenceFb,true,'정답이에요! 빵을 사는 순서를 정확하게 정리했어요.');
+    setTimeout(()=>{stage=stages.indexOf('sentence');render();},900);
+  }else{
+    sequenceWrongCount++;
+    feedback(sequenceFb,false,'순서를 다시 생각해 보세요. 상점에 들어간 뒤 무엇을 먼저 준비하는지 확인해 보세요.');
+  }
+}
+
+function restartWithNewMission(){
+  // 새 게임 = 이전 게임의 선택과 채점 기록을 모두 제거
+  Object.keys(breadCounts).forEach(k=>breadCounts[k]=0);
+  Object.keys(drinkCounts).forEach(k=>drinkCounts[k]=0);
+  selectedTools.clear();
+  noDrinkSelected=false;
+  bagChoice=null; pointChoice=null; receiptChoice=null; paymentChoice=null;
+  cash=0; cashPaid=false;
+  if(typeof cashCounts!=='undefined') Object.keys(cashCounts).forEach(k=>cashCounts[k]=0);
+
+  Object.values(log).forEach(r=>{
+    if(r && typeof r==='object'){
+      if('wrong' in r) r.wrong=0;
+      if('correct' in r) r.correct=false;
+      if('method' in r) r.method=null;
+    }
+  });
+
+  pickNewMission();
+  currentBreadPage=0; checkoutStep=0; surprisePos=0; surpriseAnswered=false;
+  surpriseOrder=[...Array(10).keys()].sort(()=>Math.random()-.5);
+  sequenceInitialized=false;
+  sequenceOrder=[1,2,3,4,5,6];
+  sequenceWrongCount=0;
+  sequenceCompleted=false;
+  sentenceIndex=0;
+  sentenceSolved=false;
+  sentenceWrongCounts=[0,0,0,0,0,0];
+  sentenceCompleted=[false,false,false,false,false,false];
+  sentenceBank=[];
+  sentenceAnswer=[];
+  window.__toolsEntered=false;
+  resetTools();
+  stage=0; window.__completePlayed=false;
+
+  renderMission();
+  renderBreadCart();
+  renderDrinkCart();
+  renderBreadPage();
+  render();
+}
+
+
+const cashUnits=[100,500,1000,5000,10000];
+let cashCounts={100:0,500:0,1000:0,5000:0,10000:0};
+
+function missionTotal(){
+  let total=0;
+  const allBreads=breadPages.flatMap(p=>p.items);
+  const b=allBreads.find(x=>x.name===mission.bread.name);
+  if(b) total+=b.price*mission.bread.qty;
+  if(mission.drink){
+    const d=drinkOptions.find(x=>x.name===mission.drink.name);
+    if(d) total+=d.price*mission.drink.qty;
+  }
+  if(mission.bag) total+=100;
+  return total;
+}
+function moneyLabel(v){return v.toLocaleString('ko-KR')+'원';}
+function cashPickedTotal(){
+  return cashUnits.reduce((sum,v)=>sum+v*(cashCounts[v]||0),0);
+}
+function moneyArt(v){
+  const imgs={100:'assets/7925cc13925f.webp',500:'assets/f23909fa0416.webp',1000:'assets/17c7ae000586.webp',5000:'assets/4eaab9375aaf.webp',10000:'assets/b9b2ef1d7d98.webp'};
+  const kind=v<1000?'coinMoneyImage':'billMoneyImage';
+  return `<div class="actualMoneyWrap ${kind}">
+    <img src="${imgs[v]}" alt="${moneyLabel(v)}">
+  </div>`;
+}
+function renderCashPayment(){
+  const target=missionTotal();
+  cashTarget.textContent=moneyLabel(target);
+  moneyGrid.innerHTML=cashUnits.map(v=>`
+    <div class="moneyCard">
+      <button class="moneyPick" type="button" onclick="changeCash(${v},1)" aria-label="${moneyLabel(v)} 한 개 추가">
+        ${moneyArt(v)}
+      </button>
+      <div class="moneyCounter">
+        <button type="button" onclick="changeCash(${v},-1)" aria-label="${moneyLabel(v)} 한 개 빼기">−</button>
+        <strong id="cashCount${v}">${cashCounts[v]||0}</strong>
+        <button type="button" onclick="changeCash(${v},1)" aria-label="${moneyLabel(v)} 한 개 추가">＋</button>
+      </div>
+    </div>`).join('');
+  updateCashSummary();
+}
+function changeCash(v,delta){
+  cashCounts[v]=Math.max(0,(cashCounts[v]||0)+delta);
+  const el=document.getElementById('cashCount'+v);
+  if(el) el.textContent=cashCounts[v];
+  updateCashSummary();
+}
+function updateCashSummary(){
+  const target=missionTotal(), picked=cashPickedTotal();
+  cashSelectedTotal.textContent=moneyLabel(picked);
+  cashDifference.className='cashDifference';
+  if(picked===target){
+    cashDifference.textContent='금액이 맞아요!';
+    cashDifference.classList.add('cashExact');
+  }else if(picked<target){
+    cashDifference.textContent=moneyLabel(target-picked)+'이 더 필요해요.';
+  }else{
+    cashDifference.textContent=moneyLabel(picked-target)+'이 많아요.';
+    cashDifference.classList.add('cashOver');
+  }
+}
+function resetCashMoney(){
+  cashUnits.forEach(v=>cashCounts[v]=0);
+  renderCashPayment();
+  cashFb.textContent='';
+}
+function finishCashPayment(){
+  const target=missionTotal(), picked=cashPickedTotal();
+  if(picked!==target){
+    feedback(cashFb,false,picked<target?'금액이 부족해요. 돈을 더 골라 보세요.':'금액이 많아요. 개수를 줄여 보세요.');
+    return;
+  }
+  cash=picked;
+  cashPaid=true;
+  feedback(cashFb,true,'정확하게 계산했어요!');
+  setTimeout(()=>{
+    checkoutStep=3;
+    stage=stages.indexOf('checkout');
+    render();
+  },450);
+}
+
+function playCompleteCelebration(){
+  if(window.__completePlayed) return;
+  window.__completePlayed=true;
+  try{
+    speechSynthesis.cancel();
+    const u=new SpeechSynthesisUtterance('미션을 완료했어요. 참 잘했어요.');
+    u.lang='ko-KR'; u.rate=.9; u.pitch=1.05; speechSynthesis.speak(u);
+  }catch(e){}
+  try{
+    const A=window.AudioContext||window.webkitAudioContext, a=new A();
+    [523,659,784,1047].forEach((f,i)=>{
+      const o=a.createOscillator(),g=a.createGain(); o.connect(g);g.connect(a.destination);
+      o.frequency.value=f;o.type='triangle';g.gain.setValueAtTime(.0001,a.currentTime+i*.13);
+      g.gain.exponentialRampToValueAtTime(.09,a.currentTime+i*.13+.02);
+      g.gain.exponentialRampToValueAtTime(.0001,a.currentTime+i*.13+.22);
+      o.start(a.currentTime+i*.13);o.stop(a.currentTime+i*.13+.24);
+    });
+    setTimeout(()=>a.close(),1200);
+  }catch(e){}
+  const host=document.getElementById('complete');
+  for(let i=0;i<55;i++){
+    const c=document.createElement('i');c.className='confetti';
+    c.style.left=(5+Math.random()*90)+'%';c.style.animationDelay=(Math.random()*.5)+'s';
+    c.style.transform=`rotate(${Math.random()*360}deg)`;host.appendChild(c);
+    setTimeout(()=>c.remove(),2600);
+  }
+}
+
+</script>
+
+<script>
+(function(){
+  function installImageChoices(){
+    const screen=document.querySelector('[data-screen="checkout"]');
+    if(!screen) return;
+    const scene=screen.querySelector('.checkoutScene');
+    const visual=scene && scene.querySelector('.sceneVisual');
+    if(!scene||!visual) return;
+    scene.classList.add('v7-image-question');
+    visual.querySelectorAll('.v7-hotspot').forEach(x=>x.remove());
+    const realButtons=[...scene.querySelectorAll('.questionBox button')].filter(b=>!b.disabled);
+    for(let i=0;i<4;i++){
+      const h=document.createElement('button');
+      h.className='v7-hotspot'; h.type='button';
+      h.setAttribute('aria-label','보기 '+(i+1));
+      h.onclick=()=>{
+        const b=realButtons[i];
+        if(b){ b.click(); setTimeout(()=>{
+          if(b.classList.contains('correct')||b.getAttribute('data-correct')==='true') h.classList.add('correct');
+          else h.classList.add('wrong');
+        },30); }
+      };
+      visual.appendChild(h);
+    }
+  }
+  function installSurpriseChoices(){
+    const screen=document.querySelector('[data-screen="surprise"]');
+    if(!screen) return;
+    const scene=screen.querySelector('.checkoutScene');
+    const visual=scene && scene.querySelector('.sceneVisual');
+    if(!scene||!visual) return;
+    scene.classList.add('v7-image-question');
+    visual.querySelectorAll('.v7-hotspot').forEach(x=>x.remove());
+    const realButtons=[...scene.querySelectorAll('.questionBox button')].filter(b=>!b.disabled);
+    for(let i=0;i<4;i++){
+      const h=document.createElement('button'); h.className='v7-hotspot'; h.type='button';
+      h.setAttribute('aria-label','보기 '+(i+1));
+      h.onclick=()=>{ const b=realButtons[i]; if(b) b.click(); };
+      visual.appendChild(h);
+    }
+  }
+  const obs=new MutationObserver(()=>{installImageChoices();installSurpriseChoices()});
+  obs.observe(document.body,{subtree:true,childList:true,attributes:true});
+  window.addEventListener('load',()=>{installImageChoices();installSurpriseChoices()});
+})();
+</script>
+
+<script id="v18-hard-reset">
+(function(){
+  try{
+    sessionStorage.removeItem('parisBaguetteState');
+    localStorage.removeItem('parisBaguetteState');
+  }catch(e){}
+  window.addEventListener('pageshow', function(e){
+    if(e.persisted){
+      try{
+        sessionStorage.removeItem('parisBaguetteState');
+        localStorage.removeItem('parisBaguetteState');
+      }catch(err){}
+      location.reload();
+    }
+  });
+})();
+</script>
+
+
+</body>
+</html>

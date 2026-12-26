@@ -1,0 +1,189 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>문장을 늘리고 줄여요 ㅣ 1단계 : 기본 문장 확장</title><style>
+:root{font-family:system-ui,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;color:#172b42;background:#edf3f7}*{box-sizing:border-box}body{margin:0}.app{max-width:1120px;min-height:100vh;margin:auto;padding:25px}.top{display:flex;justify-content:space-between;align-items:center;gap:15px}.brand{font-size:25px;font-weight:850}.sub{font-size:13px;color:#64748b}.panel{background:white;border:1px solid #dce5ed;border-radius:22px;padding:26px;margin-top:19px;box-shadow:0 8px 28px #223b5310}.progress{display:flex;gap:7px}.dot{height:7px;flex:1;border-radius:9px;background:#dce5eb}.dot.active{background:#208a72}h1{font-size:30px;margin:8px 0 12px}h2{font-size:23px;margin:0 0 16px}.hero{font-size:clamp(25px,4vw,40px);font-weight:800;line-height:1.55;text-align:center;background:#f3f8fb;border-radius:18px;padding:28px 16px;margin:18px 0}.highlight{color:#078b4b}.hero{color:#111}.notice .sentence-preview{color:#111}.question{font-size:26px;font-weight:800;margin:18px 0}.options{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.option{border:2px solid #e0e8ef;border-radius:16px;background:#fff;padding:18px 10px;min-height:260px;cursor:pointer;font-size:20px;font-weight:750;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:12px}.option-image{width:100%;height:172px;object-fit:contain;border-radius:12px}.option.dad-text-only{min-height:180px;padding:24px 12px;font-size:clamp(28px,3.4vw,42px);line-height:1.35;text-align:center}.option.dad-text-only span{font-size:inherit;font-weight:800;word-break:keep-all}.option.selected{border-color:#168d73;background:#eaf8f3}.option.wrong{border-color:#d57c66;background:#fff0ed}.symbol{font-size:55px;line-height:1.2}.actions{display:flex;justify-content:space-between;gap:12px;margin-top:22px}.btn{border:0;background:#168d73;color:white;padding:14px 22px;border-radius:13px;font-size:17px;font-weight:750;cursor:pointer}.btn.secondary{background:#e9f0f6;color:#24445d}.btn:disabled{opacity:.45;cursor:not-allowed}.notice{padding:12px 16px;background:#eff8f3;border-radius:12px;margin-top:16px;font-weight:650}.notice.error{background:#fff0ed;color:#a74337}.label{color:#526a7c;font-weight:700;font-size:15px}.chips{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:20px 0}.chip{font-size:23px;font-weight:750;border:2px solid #d6e3eb;border-radius:13px;background:#fff;padding:14px 17px;cursor:pointer}.chip.deleted{text-decoration:line-through;color:#8b9ca8;background:#eef1f4}.two{display:grid;grid-template-columns:1fr 1fr;gap:18px}.tense{border:2px solid #dae5ed;border-radius:15px;background:white;padding:18px;cursor:pointer;font-size:18px;text-align:left}.tense .option-image{height:112px;margin:0 auto 12px}.tense.active{border-color:#168d73;background:#eaf8f3}.muted{color:#607589}.mini{background:#f4f8fb;border-radius:14px;padding:18px;margin-top:14px}.score{font-size:45px;font-weight:850;color:#168d73}.homegrid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.homecard{padding:30px;border-radius:17px;border:1px solid #dce5ed;background:#f3f9fc;text-align:left;cursor:pointer}.homecard strong{font-size:25px}.footer{margin-top:22px;color:#708496;font-size:13px;text-align:center}@media(max-width:680px){.app{padding:12px}.panel{padding:17px}.options{gap:7px}.option{min-height:155px;font-size:15px;padding:8px 3px}.option-image{height:95px}.symbol{font-size:40px}.two,.homegrid{grid-template-columns:1fr}.brand{font-size:20px}.chip{font-size:18px}.question{font-size:22px}}
+.option-image.small-object{transform:scale(.56);transform-origin:center center;}
+
+/* 첫 화면 전용 여백 및 배치 조정 — 학습 화면 디자인 유지 */
+.app.home-mode{max-width:1360px;padding:38px 38px 62px}
+.app.home-mode .top{padding:0 20px 14px}
+.app.home-mode .panel{padding:48px 54px 56px;margin-top:34px;min-height:600px}
+.app.home-mode .panel h1{margin:0 0 36px;font-size:34px}
+.app.home-mode .set-select{display:flex;flex-wrap:wrap;gap:18px;margin-bottom:36px}
+.app.home-mode .set-select .btn{flex:1 1 195px;min-height:62px;padding:16px 14px}
+.app.home-mode .panel>p.muted{margin:0 0 30px;line-height:1.8}
+.app.home-mode .homegrid{gap:28px;margin:0 0 30px}
+.app.home-mode .homecard{min-height:250px;padding:30px 28px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:12px}
+.app.home-mode .homecard strong{font-size:50px;line-height:1.2}
+.app.home-mode .homecard p{margin:0;font-size:16px}
+.app.home-mode .homecard>div{line-height:1.1}
+.app.home-mode .mini{padding:23px 22px;line-height:1.7}
+.app.home-mode .footer{margin-top:34px}
+@media(max-width:850px){.app.home-mode{padding:20px 14px 40px}.app.home-mode .panel{padding:28px 20px;min-height:0}.app.home-mode .homecard strong{font-size:clamp(28px,5vw,50px)}.app.home-mode .homegrid{gap:16px}.app.home-mode .set-select{gap:12px}}
+
+/* 문장 줄이기 정답 피드백: 기존 디자인은 유지하고 정답 화면만 추가 */
+.success-scene{text-align:center;padding:34px 18px 28px;animation:successAppear .45s ease-out}
+.success-symbol{font-size:76px;line-height:1.2;animation:successBounce .8s ease-out}
+.success-heading{font-size:clamp(34px,4.5vw,54px);color:#21876d;font-weight:900;margin:14px 0}
+.success-sentence{background:#f0f8f5;border:2px solid #8dcab7;border-radius:18px;padding:25px;margin:24px auto;max-width:850px;font-size:clamp(24px,3.2vw,36px);font-weight:850;color:#172b42}
+.success-stars{font-size:35px;letter-spacing:12px;animation:successAppear .7s ease-out}
+@keyframes successAppear{from{opacity:0;transform:translateY(16px) scale(.96)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes successBounce{0%{transform:scale(.45)}55%{transform:scale(1.2)}75%{transform:scale(.92)}100%{transform:scale(1)}}
+@media(prefers-reduced-motion:reduce){.success-scene,.success-symbol,.success-stars{animation:none}}
+</style></head><body><main class="app"><header class="top"><div><div class="brand">문장을 늘리고 줄여요 ㅣ 1단계 : 기본 문장 확장</div><div class="sub">학습 목표: 대상·속성·장소·방법 등의 정보를 추가하여 문장을 확장하고, 핵심 문장으로 줄이기</div></div><button class="btn secondary" id="home">처음으로</button></header><section class="panel" id="screen"></section><div class="footer">독서인지 학습 · 이미지 통합 버전</div></main><script>
+const images={"place-park-new":"assets/c8cbcba918d2.webp","place-living-room-new":"assets/22caf9f47672.webp","place-cafe-new":"assets/3e564f87ac60.webp","place-home": "assets/506dbd9eaa1b.webp", "object-cookie": "assets/052b401ef27d.webp", "tense-tomorrow": "assets/5cc682555f2b.webp", "attr-cookie-round": "assets/72cf541125bd.webp", "tense-today": "assets/0660d80c040f.webp", "tense-yesterday": "assets/ae928ac3e5ef.webp", "attr-banana-green": "assets/7310e6377512.webp", "place-school": "assets/4c03a377ba8c.webp", "attr-apple-green": "assets/f850509e2d0a.webp", "object-apple": "assets/f63559671077.webp", "place-park": "assets/87f4be3bc494.webp", "action-eat-hurriedly": "assets/25dc16ee5c64.webp", "object-banana": "assets/aeacda43509f.webp", "time-morning": "assets/5cda931d1c64.webp", "action-eat-reluctantly": "assets/4d630f3be761.webp", "action-eat-happily": "assets/dc33c8da2b67.webp"};
+images['object-milk']='assets/63b37c6a330f.webp';
+images['object-juice']='assets/d0045ca4617f.webp';
+images['object-water-cold']='assets/5facce8cb0eb.webp';
+images['object-water-hot']='assets/a2f3657c69c7.webp';
+images['object-drink-hot']='assets/d58efa760d29.webp';
+images['object-drink-cold']='assets/b658d1e290bc.webp';
+images['action-drink-slowly']='assets/04db8fcf67de.webp';
+images['action-drink-happily']='assets/c3539e3acd0a.webp';
+images['action-drink-reluctantly']='assets/bb8c2c0c2b23.webp';
+images['object-storybook']='assets/fd4e8a2ce1ac.webp';
+images['object-science-book']='assets/069443613b93.webp';
+images['object-picture-book']='assets/d8b31c1f7774.webp';
+images['object-encyclopedia']='assets/a1043d43d7c2.webp';
+images['place-bedroom']='assets/9c769e86fae0.webp';
+images['place-library']='assets/f4491a175b64.webp';
+images['attr-book-exciting']='assets/fadc1135fae0.webp';
+images['action-read-aloud']='assets/48aecf9f7057.webp';
+images['action-read-pointing']='assets/1c25ac26a4a5.webp';
+images['action-read-quietly']='assets/d56cb0b5fb00.webp';
+images['object-water']='assets/fd100a104fa7.webp';
+images['attr-juice-sweet']='assets/23840a62f34e.webp';
+images['attr-drink-warm-new']='assets/92cb4ebe90d6.webp';
+images['object-water-warm-new']='assets/e2bc10da8ae0.webp';
+images['object-water-cool-new']='assets/49ff04a12c09.webp';
+images['object-water-hot']='assets/b3ae6d5a8bff.webp';
+images['attr-milk-cool']='assets/b9d096ad52a1.webp';
+images['attr-milk-warm']='assets/ea7fc78c6450.webp';
+images['attr-milk-savory']='assets/c654560fd3ef.webp';
+images['book-amazing-new']='assets/f1264823a69c.webp';
+images['book-famous-new']='assets/97ee1cf1ca42.webp';
+images['book-fun-new']='assets/546d58ffca13.webp';
+images['object-storybook']='assets/dd305ac5dc2d.webp';
+images['object-picture-book']='assets/a7eba3a9447d.webp';
+images['story-funny']='assets/8028880d5de6.webp';
+images['story-scary']='assets/dc8393ca06e7.webp';
+images['picture-colorful']='assets/1982e9ad9489.webp';
+images['picture-thick']='assets/1922fbde1c6e.webp';
+images['picture-old']='assets/14a39bf232aa.webp';
+images['action-eat-apple-deliciously']='assets/1373e7cd041a.webp';
+images['action-eat-apple-quickly']='assets/af4238ba3a3b.webp';
+images['action-eat-apple-reluctantly']='assets/69d98341e9b0.webp';
+images['action-eat-banana-deliciously']='assets/13bf26665a01.webp';
+images['action-eat-banana-reluctantly']='assets/bb7d149a9e3b.webp';
+images['action-eat-banana-quickly']='assets/41513e3d0e2d.webp';
+images['rice-gimbap']='assets/7434d4f25057.webp';
+images['rice-fried']='assets/4da2004da794.webp';
+images['rice-multigrain']='assets/ba080c8e5fc6.webp';
+images['object-rice']='assets/ba080c8e5fc6.webp';
+images['dad-make-food']='assets/10a6aafe5024.webp';
+images['dad-make-furniture']='assets/134e20e24b93.webp';
+images['dad-make-pottery']='assets/d3f147ef7d2b.webp';
+images['dog-school-playground']='assets/4cbcb50773ff.webp';
+images['dog-park-path']='assets/96405df16389.webp';
+images['dog-beach']='assets/baba1b1ccec2.webp';
+images['attr-apple-small']=images['object-apple'];images['attr-banana-small']=images['object-banana'];images['attr-cookie-small']=images['object-cookie'];
+const img=(name,emoji)=>images[name]?`<img class="option-image ${name.endsWith('-small')?'small-object':''}" src="${images[name]}" alt=""/>`:`<span class="symbol">${emoji||"🖼️"}</span>`;
+const sets=[
+ {name:'1세트 · 나는 먹는다.',subject:'나는',verb:'먹는다.',past:'먹었다.',future:'먹을 것이다.',action:'먹',objects:[{word:'사과를',noun:'사과',icon:'🍎',file:'object-apple',attrs:[['빨간','🍎','object-apple'],['초록색','🍏','attr-apple-green'],['작은','🍎','attr-apple-small']]},{word:'바나나를',noun:'바나나',icon:'🍌',file:'object-banana',attrs:[['노란','🍌','object-banana'],['초록색','🍌','attr-banana-green'],['작은','🍌','attr-banana-small']]},{word:'밥을',noun:'밥',icon:'🍚',file:'object-rice',attrs:[['볶음밥','🍳','rice-fried'],['김밥','🍙','rice-gimbap'],['잡곡밥','🍚','rice-multigrain']]}],places:[['학교에서','🏫','place-school'],['집에서','🏠','place-home'],['공원에서','🌳','place-park']],manners:[['맛있게','😋','action-eat-happily'],['억지로','😣','action-eat-reluctantly'],['급하게','😮','action-eat-hurriedly']]},
+ {name:'2세트 · 나는 마신다.',subject:'나는',verb:'마신다.',past:'마셨다.',future:'마실 것이다.',action:'마시',objects:[{word:'물을',noun:'물',icon:'💧',file:'object-water',attrs:[['차가운','🧊','object-water-cold'],['따뜻한','♨️','object-water-warm-new'],['시원한','💧','object-water-cool-new']]},{word:'우유를',noun:'우유',icon:'🥛',file:'object-milk',attrs:[['시원한','🧊','attr-milk-cool'],['따뜻한','♨️','attr-milk-warm'],['고소한','🥛','attr-milk-savory']]},{word:'음료를',noun:'음료',icon:'🥤',file:'object-juice',attrs:[['따뜻한','♨️','attr-drink-warm-new'],['차가운','🧊','object-drink-cold'],['달콤한','🍹','attr-juice-sweet']]}],places:[['카페에서','☕','place-cafe-new'],['집에서','🏠','place-living-room-new'],['공원에서','🌳','place-park-new']],manners:[['천천히','🐢','action-drink-slowly'],['맛있게','😋','action-drink-happily'],['억지로','😣','action-drink-reluctantly']]},
+ {name:'3세트 · 아이가 읽는다.',subject:'아이가',verb:'읽는다.',past:'읽었다.',future:'읽을 것이다.',action:'읽',objects:[{word:'동화책을',noun:'동화책',icon:'📖',file:'object-storybook',attrs:[['신기한','✨','attr-book-exciting'],['웃긴','😄','story-funny'],['무서운','👻','story-scary']]},{word:'과학책을',noun:'과학책',icon:'🔬',file:'object-science-book',attrs:[['신기한','✨','book-amazing-new'],['유명한','🌟','book-famous-new'],['재미있는','📚','book-fun-new']]},{word:'그림책을',noun:'그림책',icon:'📘',file:'object-picture-book',attrs:[['알록달록한','🌈','picture-colorful'],['두꺼운','📕','picture-thick'],['오래된','📜','picture-old']]}],places:[['방에서','🛏️','place-bedroom'],['학교에서','🏫','place-school'],['도서관에서','📚','place-library']],manners:[['소리 내어','🗣️','action-read-aloud'],['조용히','🤫','action-read-quietly'],['천천히','🐢','action-read-pointing']]},
+ {name:'4세트 · 아빠가 만든다.',subject:'아빠가',verb:'만든다.',past:'만들었다.',future:'만들 것이다.',action:'만드',objects:[{word:'음식을',noun:'음식',icon:'🍳',file:'dad-make-food',attrs:[['맛있는','😋','dad-make-food'],['따뜻한','♨️','dad-make-food'],['건강한','🥗','dad-make-food']]},{word:'가구를',noun:'가구',icon:'🪑',file:'dad-make-furniture',attrs:[['튼튼한','💪','dad-make-furniture'],['나무로 된','🪵','dad-make-furniture'],['작은','🪑','dad-make-furniture']]},{word:'도자기를',noun:'도자기',icon:'🏺',file:'dad-make-pottery',attrs:[['둥근','⭕','dad-make-pottery'],['작은','🏺','dad-make-pottery'],['아름다운','✨','dad-make-pottery']]}],places:[['부엌에서','🍳','place-kitchen'],['작업실에서','🔨','place-workshop'],['공방에서','🏺','place-workshop']],manners:[['정성껏','🧑‍🍳','action-make-carefully'],['빠르게','⚡','action-make-fast'],['천천히','🐢','action-make-slowly']]},
+ {name:'5세트 · 강아지가 달린다.',subject:'강아지가',verb:'달린다.',past:'달렸다.',future:'달릴 것이다.',action:'달리',objects:[{word:'학교 운동장을',noun:'학교 운동장',icon:'🏟️',file:'dog-school-playground',attrs:[['나와','👤','place-yard'],['동생과','🧒','place-yard'],['강아지들과','🐕','place-yard']]},{word:'공원 산책로를',noun:'공원 산책로',icon:'🌲',file:'dog-park-path',attrs:[['나와','👤','place-yard'],['동생과','🧒','place-yard'],['강아지들과','🐕','place-yard']]},{word:'바닷가 모래사장을',noun:'바닷가 모래사장',icon:'🏖️',file:'dog-beach',attrs:[['나와','👤','place-yard'],['동생과','🧒','place-yard'],['강아지들과','🐕','place-yard']]}],places:[['아침에','🌅','tense-yesterday'],['오후에','☀️','tense-today'],['저녁에','🌆','tense-tomorrow']],manners:[['빠르게','💨','action-eat-hurriedly'],['신나게','🐕','place-yard'],['천천히','🐢','action-eat-slowly']]}
+
+];
+let setIndex=0;
+const cfg=()=>sets[setIndex];
+const objectsFor=()=>cfg().objects;
+const placesFor=()=>cfg().places;
+const mannersFor=()=>setIndex===0 && (state.answers[0]??0)===0 ? [['맛있게','😋','action-eat-apple-deliciously'],['억지로','😣','action-eat-apple-reluctantly'],['급하게','😮','action-eat-apple-quickly']] : setIndex===0 && state.answers[0]===1 ? [['맛있게','😋','action-eat-banana-deliciously'],['억지로','😣','action-eat-banana-reluctantly'],['급하게','😮','action-eat-banana-quickly']] : cfg().manners;
+const forms={past:{label:'과거',time:'어제 아침에',ex:'이미 일어난 일'},habit:{label:'현재·습관',time:'아침마다',ex:'반복해서 하는 일'},future:{label:'미래',time:'내일 아침에',ex:'앞으로 일어날 일'}};
+const tenseVerb=()=>state.tense==='past'?cfg().past:state.tense==='future'?cfg().future:cfg().verb;
+let state={view:'home',step:0,chosen:null,firstTry:0,hints:0,usedHint:false,tense:'past',deleted:[],reduceErrors:0,answers:[null,null,null,null],reduceHint:false};
+const root=document.getElementById('screen');
+// Korean speech: read the selected answer, then the completed sentence.
+let speechSequence=0;
+function speakSequence(...texts){
+  if(!('speechSynthesis' in window))return;
+  const synth=window.speechSynthesis;
+  const token=++speechSequence;
+  synth.cancel();
+  const queue=texts.filter(Boolean);
+  const next=()=>{
+    if(token!==speechSequence||!queue.length)return;
+    const utter=new SpeechSynthesisUtterance(queue.shift());
+    utter.lang='ko-KR';utter.rate=0.85;utter.pitch=1;utter.volume=1;
+    const voices=synth.getVoices();
+    const korean=voices.find(v=>v.lang.toLowerCase()==='ko-kr')||voices.find(v=>v.lang.toLowerCase().startsWith('ko'));
+    if(korean)utter.voice=korean;
+    utter.onend=next;
+    synth.speak(utter);
+  };
+  next();
+}
+const plainSentence=(tense=false)=>parts(tense).join(' ');
+
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const obj=()=>objectsFor()[state.answers[0]??0];
+const choiceList=i=>i===0?objectsFor().map(o=>[o.word,o.icon,o.file]):i===1?obj().attrs:i===2?placesFor():mannersFor();
+const label=i=>setIndex===4?(i===0?'어디를 달리나요?':i===1?'누구와 함께 달리나요?':i===2?'언제 달리나요?':'어떻게 달리나요?'):i===0?`무엇을 ${cfg().action==='만드'?'만드':cfg().action}나요?`:i===1?(setIndex===0 && state.answers[0]===2?'어떤 밥을 먹나요?':`어떤 ${obj().noun}인가요?`):i===2?(`어디에서 ${cfg().action}나요?`):(`어떻게 ${cfg().action}나요?`);
+const chosenWord=i=>state.answers[i]===null?null:choiceList(i)[state.answers[i]][0];
+function parts(tense=false){let a=state.answers;let out=[cfg().subject];if(tense)out.push(forms[state.tense].time);if(a[2]!==null)out.push(chosenWord(2));if(a[1]!==null && !(setIndex===0 && a[0]===2))out.push(chosenWord(1));if(a[0]!==null)out.push(setIndex===0 && a[0]===2 && a[1]!==null ? chosenWord(1)+'을' : chosenWord(0));if(a[3]!==null)out.push(chosenWord(3));out.push(tense?tenseVerb():cfg().verb);return out}
+// Only the word added by the current question is green. All previously added words stay black.
+function sentence(tense=false){
+  const words=parts(tense);
+  const latest=state.view==='expand' && state.answers[state.step]!==null ? chosenWord(state.step) : null;
+  return words.map((w,i)=>{
+    const active=tense ? (i===1 || i===words.length-1) : (latest!==null && w===latest);
+    return active?`<span class="highlight">${esc(w)}</span>`:esc(w);
+  }).join(' ');
+}
+function playCorrectChime(){
+  try{
+    const Ctx=window.AudioContext||window.webkitAudioContext;
+    if(!Ctx)return;
+    const ctx=new Ctx();
+    const notes=[{f:523.25,t:0,d:.17},{f:659.25,t:.18,d:.17},{f:783.99,t:.36,d:.19},{f:1046.5,t:.56,d:.48}];
+    notes.forEach(({f,t,d})=>{
+      const osc=ctx.createOscillator(),gain=ctx.createGain();
+      osc.type='sine';osc.frequency.value=f;
+      gain.gain.setValueAtTime(.0001,ctx.currentTime+t);
+      gain.gain.exponentialRampToValueAtTime(.23,ctx.currentTime+t+.018);
+      gain.gain.exponentialRampToValueAtTime(.0001,ctx.currentTime+t+d);
+      osc.connect(gain);gain.connect(ctx.destination);
+      osc.start(ctx.currentTime+t);osc.stop(ctx.currentTime+t+d+.02);
+    });
+    setTimeout(()=>ctx.close().catch(()=>{}),1600);
+  }catch(e){console.warn('정답 효과음 재생 불가',e)}
+}
+function progress(n){return `<div class="progress">${Array.from({length:6},(_,i)=>`<span class="dot ${i<=n?'active':''}"></span>`).join('')}</div>`}
+function go(view){speechSequence++;if('speechSynthesis' in window)window.speechSynthesis.cancel();state.view=view;render()}
+function restart(view='expand'){speechSequence++;if('speechSynthesis' in window)window.speechSynthesis.cancel();state={view,step:0,chosen:null,firstTry:0,hints:0,usedHint:false,tense:'past',deleted:[],reduceErrors:0,answers:[null,null,null,null],reduceHint:false};if(view==='reduce')state.answers=[0,0,0,0];render()}
+function render(){document.querySelector('.app').classList.toggle('home-mode',state.view==='home');
+if(state.view==='home'){root.innerHTML=`<h1>문장을 만들어 볼까요?</h1><div class="set-select">${sets.map((set,i)=>`<button class="btn ${setIndex===i?'':'secondary'}" data-set="${i}">${esc(set.name)}</button>`).join('')}</div><p class="muted">정답은 하나가 아니에요. 마음에 드는 답을 골라 나만의 문장을 만들어 보세요.</p><div class="homegrid"><button class="homecard" data-action="start"><div style="font-size:44px">➕</div><strong>문장 늘리기</strong><p>질문에 답하고 문장을 완성해요.</p></button><button class="homecard" data-action="reduceStart"><div style="font-size:44px">➖</div><strong>문장 줄이기</strong><p>필요한 말만 남겨 핵심을 찾아요.</p></button></div><div class="mini">학습 순서: 대상 → 속성 → 장소 → 방식 → 시제 → 핵심 문장</div>`}
+else if(state.view==='expand'){let i=state.step, choices=choiceList(i),picked=state.answers[i];root.innerHTML=`${progress(i)}<p class="label">문장 늘리기 · ${i+1}/4</p><div class="hero">${sentence()}</div><div class="question">${esc(label(i))}</div><p class="muted">모두 문장에 넣을 수 있는 답이에요. 하나를 선택해 보세요.</p><div class="options">${choices.map((c,j)=>`<button class="option ${picked===j?'selected':''} ${(setIndex===3 || setIndex===4) && i>0?'dad-text-only':''}" data-choice="${j}">${(setIndex===3 || setIndex===4) && i>0?'':img(c[2],c[1])}<span>${esc(c[0])}</span></button>`).join('')}</div><div class="actions"><button class="btn secondary" data-action="hint">힌트 ${state.usedHint?'✓':''}</button><button class="btn" data-action="next" ${picked===null?'disabled':''}>${i===3?'시제 바꾸기':'다음 질문'} →</button></div>${state.usedHint?`<div class="mini">힌트: ${[` ${setIndex===4?'강아지가 달리는 길이나 장소를 골라 보세요.':cfg().action+'는 대상을 골라 보세요.'}`,setIndex===4?'누구와 함께 달리는지 골라 보세요.':'색깔·모양·크기 같은 특징을 골라 보세요.',`${setIndex===4?'강아지가 달리는 시간을 골라 보세요.':cfg().action+'는 장소를 골라 보세요.'}`,`${cfg().action}는 방법을 골라 보세요.`][i]}</div>`:''}`}
+else if(state.view==='tense'){root.innerHTML=`${progress(4)}<p class="label">시제 바꾸기</p><h2>이 일은 언제 일어났나요?</h2><div class="hero">${sentence(true)}</div><div class="options">${Object.entries(forms).map(([k,v])=>`<button class="tense ${state.tense===k?'active':''}" data-tense="${k}">${img(k==='past'?'tense-yesterday':k==='habit'?'tense-today':'tense-tomorrow','📅')}<strong>${v.label}</strong><div class="muted">${v.ex}</div><div style="margin-top:10px">${v.time}</div></button>`).join('')}</div><div class="mini">시간 표현과 서술어를 함께 바꿔 보세요. <strong>${forms[state.tense].time} → ${tenseVerb()}</strong></div><div class="actions"><button class="btn secondary" data-action="backExpand">← 이전</button><button class="btn" data-action="toReduce">문장 줄이기 →</button></div>`}
+else if(state.view==='reduce'){let words=parts(true),remaining=words.filter((_,i)=>!state.deleted.includes(i)).join(' ');root.innerHTML=`${progress(5)}<p class="label">문장 줄이기</p><h2>중요한 말만 남겨 보세요.</h2><p class="muted">부가 정보를 눌러 지우세요. 내가 고른 ${setIndex===4?'달리는 곳':'대상'}과 서술어는 남겨야 해요.</p><div class="chips">${words.map((w,i)=>`<button class="chip ${state.deleted.includes(i)?'deleted':''}" data-word="${i}">${esc(w)}</button>`).join('')}</div><div class="mini"><div class="label">남은 문장</div><div style="font-size:27px;font-weight:800;margin-top:10px">${esc(remaining||'모든 낱말을 지웠어요.')}</div></div><div class="actions"><button class="btn secondary" data-action="reduceHint">힌트 보기</button><button class="btn" data-action="checkReduce">정답 확인</button></div><div id="feedback">${state.reduceHint?`<div class="notice">힌트: ‘${esc(cfg().subject)}’, ‘${esc(chosenWord(0))}’, ‘${esc(tenseVerb())}’를 남겨 보세요.</div>`:''}</div>`}
+else if(state.view==='reduceSuccess'){root.innerHTML=`${progress(5)}<div class="success-scene" role="status" aria-live="polite"><div class="success-stars">⭐ ✨ ⭐</div><div class="success-symbol">🎉</div><h1 class="success-heading">딩동댕! 정답입니다!</h1><p class="muted">중요한 말만 정확하게 남겼어요.</p><div class="success-sentence">${esc(cfg().subject)} ${esc(chosenWord(0))} ${esc(tenseVerb())}</div><div class="success-stars">✨ ⭐ ✨</div><div class="actions" style="justify-content:center;margin-top:30px"><button class="btn" data-action="finishReduce">다음으로 →</button></div></div>`}
+else if(state.view==='done'){root.innerHTML=`${progress(5)}<div style="text-align:center;padding:25px"><div style="font-size:55px">🏅</div><h1>학습 완료!</h1><p class="muted">선택한 답으로 문장을 늘리고, 핵심만 남겼어요.</p><div class="score">4/4</div><p>문장 확장 단계 완료</p><div class="mini"><div class="label">내가 만든 문장</div><h2 style="margin:10px 0">${sentence(true)}</h2></div><div class="mini"><div class="label">핵심 문장</div><h2 style="margin:10px 0">${esc(cfg().subject)} ${esc(chosenWord(0))} ${esc(tenseVerb())}</h2></div><p class="muted">힌트 사용 ${state.hints}회 · 축소 확인 오류 ${state.reduceErrors}회</p></div><div class="actions"><button class="btn secondary" data-action="home">처음으로</button><button class="btn" data-action="again">다시 연습하기</button>${setIndex<sets.length-1?`<button class="btn" data-action="nextSet">${setIndex+2}세트 시작 →</button>`:`<button class="btn" data-action="firstSet">1세트로 →</button>`}</div>`}
+}
+root.addEventListener('click',e=>{let b=e.target.closest('button');if(!b)return;
+if(b.dataset.set!==undefined){setIndex=Number(b.dataset.set);restart('home');return}
+if(b.dataset.choice!==undefined){state.answers[state.step]=Number(b.dataset.choice);const word=chosenWord(state.step);render();speakSequence(word,plainSentence());return}
+if(b.dataset.tense){state.tense=b.dataset.tense;render();speakSequence(forms[state.tense].label,plainSentence(true));return}
+if(b.dataset.word!==undefined){let i=Number(b.dataset.word);state.deleted=state.deleted.includes(i)?state.deleted.filter(x=>x!==i):[...state.deleted,i];render();return}
+switch(b.dataset.action){
+case 'start':restart();break;case 'reduceStart':restart('reduce');break;case 'home':go('home');break;case 'again':restart();break;
+case 'nextSet':setIndex=Math.min(sets.length-1,setIndex+1);restart();break;case 'firstSet':setIndex=0;restart();break;
+case 'hint':state.hints++;state.usedHint=true;render();break;
+case 'next':if(state.answers[state.step]===null)return;if(state.step<3){state.step++;state.usedHint=false;render()}else go('tense');break;
+case 'backExpand':state.step=3;go('expand');break;
+case 'toReduce':state.deleted=[];state.reduceHint=false;go('reduce');break;
+case 'reduceHint':state.reduceHint=true;state.hints++;render();break;
+case 'finishReduce':go('done');break;
+case 'checkReduce':{let words=parts(true);let objectIndex=words.indexOf(chosenWord(0));let target=words.map((_,i)=>i).filter(i=>i!==0&&i!==objectIndex&&i!==words.length-1);if(state.deleted.length===target.length&&target.every(x=>state.deleted.includes(x))){go('reduceSuccess');playCorrectChime();speakSequence('딩동댕! 정답입니다!');}else{state.reduceErrors++;document.getElementById('feedback').innerHTML=`<div class="notice error">다시 확인해 보세요. ‘${esc(cfg().subject)} ${esc(chosenWord(0))} ${esc(tenseVerb())}’가 남아야 해요.</div>`}break;}
+}});
+document.getElementById('home').onclick=()=>go('home');render();
+</script></body></html>

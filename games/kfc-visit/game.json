@@ -1,0 +1,12 @@
+{
+  "slug": "kfc-visit",
+  "title": "KFC 매장에 갔어요",
+  "description": "KFC 매장 이용을 이야기와 문장으로 연결하는 독서인지 학습 앱",
+  "status": "published",
+  "build": "20261226-022605",
+  "source": {
+    "wordpressPost": 4851,
+    "file": "2026/09/kfc_reading_cognition_app_v5.html",
+    "sha256": "63fb06859005c7a5aa0dcba9933431857612482489c3e0ae4cc12015e42121a9"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "slug": "paris-baguette-sentence",
+  "title": "파리바게트에 갔어요",
+  "description": "빵집 이용 순서를 문장으로 연결하는 생활적응 독서인지 학습 앱",
+  "status": "published",
+  "build": "20261226-022605",
+  "source": {
+    "wordpressPost": 5091,
+    "file": "2026/09/paris-baguette-visit-v23-sentence-structure-report.html",
+    "sha256": "a54cc161680f853106550f36d19ca203a19fa48249726914420c5938dd639b33"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "slug": "horse-runs-cards",
+  "title": "주어+목적어+서술어 ㅣ 이미지-문장 매칭",
+  "description": "그림을 보고 알맞은 문장을 찾아 연결하는 독서인지 학습 앱",
+  "status": "published",
+  "build": "20261226-022605",
+  "source": {
+    "wordpressPost": 5675,
+    "file": "2026/10/말이-달려요.html",
+    "sha256": "b41e28fa3fb21e56383a8e46790f7c3bc530cbd8c9e43a0688401bfde1d8b864"
+  }
+}

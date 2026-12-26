@@ -1,0 +1,12 @@
+{
+  "slug": "sentence-stretch-1",
+  "title": "문장을 늘리고 줄여요 ㅣ 1단계",
+  "description": "기본 문장을 늘리고 줄이며 문장 구조를 익히는 독서인지 학습 앱",
+  "status": "published",
+  "build": "20261226-022605",
+  "source": {
+    "wordpressPost": 5855,
+    "file": "2026/11/sentence_expand_reduce_dog_images_applied.html",
+    "sha256": "3fa3016eaa262480d58513ba578628988a315249ca57f260dff6a178166a2ac7"
+  }
+}
