@@ -1,0 +1,174 @@
+<!doctype html><html lang="ko"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>말의 소리, 말의 모양 | THEJARAM</title><meta name="description" content="문장 속 단서를 찾아 의성어와 의태어를 쓰고, 같은 낱말이 소리를 나타내는지 모양이나 움직임을 나타내는지 구별하는 독서인지 학습 앱입니다.">
+<style>
+:root{--cream:#fcf9e7;--ink:#4d3935;--pink:#e9b7bd;--blue:#a7d9e5;--green:#357153;--rose:#a54c51}*{box-sizing:border-box}body{margin:0;min-height:100dvh;background-color:var(--cream);background-image:radial-gradient(circle,#ecc4c77a 3.5px,transparent 5px),radial-gradient(circle,#ecc4c77a 3.5px,transparent 5px);background-size:72px 88px;background-position:16px 0,52px 44px;font-family:"Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif;color:var(--ink);display:flex;align-items:center;justify-content:center;padding:clamp(12px,3vw,40px)}button,input{font:inherit}button{cursor:pointer;color:var(--ink);background:#fffdf1;border:2px solid #b69d8c;border-radius:15px;padding:12px 22px;font-weight:750;transition:background .15s,transform .15s;min-height:48px}button:hover:not(:disabled){background:#f6e5d1;transform:translateY(-1px)}button:focus-visible,input:focus-visible{outline:3px solid #73bac9;outline-offset:4px}button:disabled{opacity:.40;cursor:default}.shell{max-width:1250px;width:100%;position:relative}.header{text-align:center;padding:0 0 22px}.brand{font-weight:800;font-size:12px;letter-spacing:.19em;color:#8a7268}.header h1{font-size:clamp(29px,4.4vw,55px);letter-spacing:-.065em;margin:5px 0 17px;line-height:1.18}.tabs{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}.tabs button{font-size:clamp(15px,1.8vw,20px);border-color:#dfb1b5;background:#fff8ef}.tabs .active{background:#f1c0c8;border-color:#a96e75;box-shadow:0 3px 0 #a96e7525}.layout{display:grid;grid-template-columns:clamp(150px,20vw,244px) 1fr;gap:20px;align-items:end}.mascot{position:relative;display:flex;align-items:center;flex-direction:column;justify-content:flex-end;min-height:320px;align-self:stretch;padding-bottom:10px}.mascot img{width:100%;height:auto;border-radius:23px;display:block;mix-blend-mode:multiply}.bubble{background:#fffdf4;border:2px solid #c4ab98;border-radius:22px;padding:15px 12px;max-width:235px;font-size:clamp(14px,1.7vw,20px);font-weight:700;text-align:center;line-height:1.6;margin-bottom:4px;position:absolute;top:15%;z-index:1}.bubble:after{content:"";position:absolute;bottom:-10px;left:52%;width:16px;height:16px;background:#fffdf4;border-right:2px solid #c4ab98;border-bottom:2px solid #c4ab98;transform:rotate(45deg)}.card{background:#fffdf5;border:3px solid #d2bda5;border-radius:29px;padding:clamp(17px,3vw,38px);box-shadow:0 7px 0 #cbbb9a35;min-width:0}.top{display:flex;justify-content:space-between;align-items:center;font-weight:750;gap:10px}.tag{background:#f8e8cb;border-radius:999px;padding:7px 13px;font-size:15px}.counter{font-size:20px}.bar{height:9px;border-radius:10px;background:#f0e6d6;overflow:hidden;margin:13px 0 28px}.bar div{height:100%;background:#acd9df;border-radius:10px;transition:width .25s}.instruction{text-align:center;font-size:clamp(16px,2vw,21px);color:#806b60;margin:0}.sentence{text-align:center;font-size:clamp(24px,3.6vw,43px);line-height:2.05;letter-spacing:-.025em;word-break:keep-all;font-weight:750;margin:30px 0 15px;min-height:135px}.blank{display:inline-flex;position:relative;vertical-align:middle;flex-direction:column;max-width:100%;margin:0 5px;padding:2px 4px;border-radius:10px;transition:background .2s;line-height:1.3}.blank input{width:100%;min-width:0;background:transparent;outline:none;border:none;color:var(--ink);text-align:center;letter-spacing:.13em;line-height:1.4;font-weight:800;padding:0}.lines{display:flex;gap:5px;margin-top:3px;pointer-events:none}.lines i{flex:1;border-bottom:3px solid #80b7c7;height:3px}.blank.correct{background:#e1f2dc}.blank.correct input{color:#357153}.blank.correct i{border-color:#478665}.blank.wrong{background:#fae4e1;animation:shake .25s}.blank.wrong i{border-color:#c06f6d}@keyframes shake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}.length{text-align:center;font-size:16px;color:#8b776a}.center{text-align:center;margin:17px 0 0}.primary{background:#b5dce5;border-color:#729eaf;font-size:20px;min-width:170px;box-shadow:0 3px 0 #729eaf38}.feedback{min-height:98px;margin:16px 0 7px;text-align:center;font-weight:750;font-size:20px;line-height:1.55}.feedback small{font-size:16px;font-weight:500;display:block;line-height:1.5}.nav{display:flex;align-items:center;justify-content:space-between;gap:8px;border-top:1px solid #eee0cf;padding-top:16px}.nav button{padding:9px 16px}.footer{display:flex;justify-content:flex-end;gap:12px;align-items:center;font-size:15px;margin-top:12px;color:#735e53}.footer button{min-height:36px;padding:5px 12px;font-size:14px}.spark{display:inline-block;animation:pop .4s ease-out}@keyframes pop{from{transform:scale(.5);opacity:0}to{transform:scale(1);opacity:1}}@media(max-width:650px){body{align-items:start;padding:12px}.header{padding-bottom:12px}.layout{display:flex;flex-direction:column;gap:7px;align-items:stretch}.mascot{min-height:0;height:95px;order:2;flex-direction:row;justify-content:center;padding:0;gap:12px}.mascot img{width:86px;height:95px;object-fit:cover;object-position:bottom}.bubble{position:relative;top:auto;font-size:14px;margin:0}.bubble:after{display:none}.card{border-radius:21px}.sentence{margin:20px 0 10px;min-height:100px}.bar{margin-bottom:19px}.feedback{min-height:70px}.nav button{padding:7px 12px}.footer{justify-content:center;margin-top:7px}}@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.mascot{justify-content:center;gap:12px}.mascot .bubble{position:relative;top:auto;margin:0}.mascot img{mix-blend-mode:normal;object-fit:contain;border-radius:0}@media(max-width:650px){.mascot img{width:86px;height:95px;object-fit:contain;object-position:center}.mascot .bubble{margin:0}}.initial-hint{font-size:clamp(22px,2.7vw,29px);font-weight:850;color:#4d3935;letter-spacing:.08em;margin-top:5px}[hidden]{display:none!important}.classChoices{display:flex;justify-content:center;gap:15px;flex-wrap:wrap}.classChoices button{flex:1;min-width:130px;font-size:clamp(19px,2.5vw,26px);padding:17px 10px;background:#fff8ef;border-color:#d2bda5}.classChoices small{display:block;font-size:clamp(12px,1.45vw,16px);font-weight:500;margin-top:6px}.classChoices .correct{background:#e1f2dc;border-color:#478665;color:#357153}.classChoices .wrong{background:#fae4e1;border-color:#c06f6d;color:#a54c51}.classChoices button:disabled{opacity:1;cursor:default}.focus-word{color:#235d71;background:#d9eef1;border-radius:8px;padding:0 4px;white-space:nowrap}.source-link{font-size:13px;color:#806b60;text-decoration:underline;display:inline-block;margin-top:3px}.tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-left:calc(clamp(150px,20vw,244px) + 20px);width:auto}.tabs button{width:100%;min-width:0;padding:11px 6px;line-height:1.35;word-break:keep-all;min-height:52px}
+@media (max-width:900px) and (min-width:651px){.tabs{grid-template-columns:repeat(6,minmax(0,1fr))}.tabs button{grid-column:span 2}.tabs button:nth-last-child(-n+2){grid-column:span 3}}
+@media (max-width:650px){.tabs{margin-left:0;grid-template-columns:repeat(6,minmax(0,1fr))}.tabs button{grid-column:span 2}.tabs button:nth-last-child(-n+2){grid-column:span 3}}</style></head><body><main class="shell"><header class="header"><div class="brand">THEJARAM</div><h1>말의 소리, 말의 모양</h1><nav class="tabs" aria-label="학습 종류"><button data-mode="all" class="active">빈칸 전체 70</button><button data-mode="sound">의성어 30</button><button data-mode="manner">의태어 40</button><button data-mode="dual">소리·모양 구별 60</button><button data-mode="review">종합 학습 30</button></nav></header>
+<div class="layout"><aside class="mascot"><div class="bubble" id="bubble">문장 속에 숨은<br>낱말을 찾아봐요!</div><img src="assets/g-ad947face6d1c3c3.webp" alt="돋보기를 든 귀여운 고양이 탐정"></aside><section class="card"><div class="top"><span class="tag" id="kind">의성어</span><span class="counter" id="counter"></span></div><div class="bar" role="progressbar" aria-label="문제 진행" aria-valuemin="0" aria-valuemax="100"><div id="bar"></div></div><p class="instruction" id="instruction">문장을 읽고 빈칸에 알맞은 말을 써 보세요.</p>
+<form id="form"><div class="sentence"><span id="before"></span><span class="blank" id="blank"><input id="answer" aria-label="빈칸 정답" autocomplete="off" spellcheck="false" enterkeyhint="done"><span class="lines" id="lines" aria-hidden="true"></span></span><span id="after"></span></div><div class="length" id="length"></div><div class="center"><button type="submit" class="primary" id="check">정답 확인 ↵</button></div></form><section id="classify" hidden><div class="sentence" id="classSentence"></div><div class="classChoices"><button id="chooseSound" type="button">🔊 의성어 <small>소리를 흉내 낸 말</small></button><button id="chooseManner" type="button">👀 의태어 <small>모양·움직임을 흉내 낸 말</small></button></div></section><div id="feedback" class="feedback" aria-live="polite"></div><div class="nav"><button id="prev">← 이전</button><button id="hint">🔍 힌트</button><button id="next">다음 →</button></div></section></div><footer class="footer"><span id="score"></span><button id="mute" aria-pressed="false">🔊 소리 켜짐</button><button id="reset">다시 시작</button></footer></main>
+<script>
+const S=[
+["쨍그랑","유리컵이 바닥에 떨어져 "," 깨졌습니다.","유리나 금속이 부딪치거나 깨지는 소리","glass"],
+["퐁당","작은 돌멩이가 연못에 "," 빠졌습니다.","작은 물체가 물에 빠지는 소리","smallSplash"],
+["풍덩","커다란 바위가 강물에 "," 빠졌습니다.","큰 물체가 물에 빠지는 소리","bigSplash"],
+["철벅철벅","장화를 신고 물웅덩이를 "," 밟으며 걸었습니다.","물기가 많은 곳을 무겁게 밟는 소리","stepsWater"],
+["철썩철썩","파도가 바위에 "," 부딪쳤습니다.","물결이 부딪치는 소리","wave"],
+["바스락바스락","바싹 마른 낙엽을 밟자 "," 소리가 났습니다.","마른 잎이나 종이가 스치는 소리","rustle",["부스럭부스럭"]],
+["부스럭부스럭","동생이 가방 속 물건을 "," 뒤적였습니다.","물건을 뒤적이는 소리","rustleDeep",["바스락바스락"]],
+["사각사각","연필로 종이에 "," 글씨를 썼습니다.","가볍게 긁거나 깎는 소리","scratch"],
+["서걱서걱","낫으로 억센 풀을 "," 베었습니다.","거칠게 긁거나 베는 소리","cut"],
+["달그락달그락","작은 숟가락들이 서랍 안에서 "," 부딪쳤습니다.","작은 단단한 물건들이 부딪치는 소리","rattle",["덜그럭덜그럭"]],
+["덜그럭덜그럭","수레 위의 쇠붙이들이 "," 부딪쳤습니다.","단단한 물건들이 부딪치는 소리","lowRattle",["달그락달그락"]],
+["딸랑딸랑","고양이 목에 달린 작은 방울이 "," 울렸습니다.","작은 방울이 울리는 소리","bell"],
+["와장창","선반 위의 유리그릇이 한꺼번에 떨어져 "," 깨졌습니다.","물건이 한꺼번에 요란하게 깨지는 소리","crash",["쨍그랑"]],
+["우당탕","쌓아 놓은 상자들이 "," 넘어졌습니다.","물건이 요란하게 부딪치거나 넘어지는 소리","tumble"],
+["우르릉","먹구름 사이에서 "," 천둥이 울렸습니다.","천둥 등이 울리는 소리","thunder"],
+["우르르","돌들이 산비탈에서 "," 무너져 내렸습니다.","여러 물체가 한꺼번에 움직이거나 무너지는 소리","rocks"],
+["타닥타닥","모닥불에서 작은 불꽃이 "," 튀었습니다.","작은 불꽃이 튀는 소리","fire"],
+["탁탁","손바닥으로 책상을 "," 두드렸습니다.","가볍게 잇따라 두드리는 소리","tap",["톡톡"]],
+["똑딱똑딱","벽에 걸린 시계에서 "," 소리가 들렸습니다.","시계가 움직이는 소리","tick",["째깍째깍"]],
+["째깍째깍","조용한 방에서 초침이 "," 움직이는 소리가 들렸습니다.","시계가 일정하게 움직이는 소리","tick2",["똑딱똑딱"]],
+["삐걱삐걱","낡은 나무문이 열릴 때마다 "," 소리가 났습니다.","나무나 낡은 물건이 마찰하는 소리","creak"],
+["끼익","자동차가 급히 멈추자 "," 소리가 났습니다.","날카로운 마찰 소리","brake"],
+["드르륵","서랍을 열자 "," 소리가 났습니다.","물건이 마찰하며 움직이는 소리","drawer"],
+["덜커덩","무거운 쇠문이 "," 닫혔습니다.","크고 단단한 물건이 부딪치는 소리","slam"],
+["오독오독","작은 얼음 조각을 "," 씹었습니다.","작고 단단한 것을 씹는 소리","crunch",["와삭와삭"]],
+["우적우적","배고픈 아이가 음식을 "," 씹어 먹었습니다.","음식을 힘 있게 씹는 소리","chew"],
+["와삭와삭","마른 과자를 "," 씹었습니다.","단단하고 마른 것을 씹는 소리","dryCrunch",["바삭바삭"]],
+["후루룩","아이는 국수를 "," 빨아 먹었습니다.","국수나 국물을 빨아들이는 소리","slurp"],
+["킥킥","친구의 농담에 웃음을 참으며 "," 웃었습니다.","웃음을 참으며 작게 웃는 소리","chime",["낄낄"]],
+["낄낄","아이는 장난을 꾸미며 낮은 소리로 "," 웃었습니다.","낮게 웃는 소리","chime",["킥킥"]]
+];
+const M=[
+["조마조마","발표 순서가 다가오자 마음이 ","했습니다.","걱정되어 마음이 불안한 상태"],
+["안절부절","엄마가 늦도록 돌아오지 않자 아이는 ","못했습니다.","불안하여 어찌할 바를 모르는 모습"],
+["우물쭈물","질문을 받고 대답하지 못한 채 ","했습니다.","망설이며 행동하지 못하는 모습",null,["머뭇머뭇"]],
+["머뭇머뭇","어느 길로 갈지 결정하지 못하고 ","했습니다.","결정을 내리지 못하고 망설이는 모습",null,["우물쭈물"]],
+["쭈뼛쭈뼛","부끄러워서 친구에게 "," 다가갔습니다.","부끄럽거나 두려워 선뜻 행동하지 못하는 모습",null,["머뭇머뭇"]],
+["시무룩","선물을 받지 못한 동생은 ","해졌습니다.","기분이 좋지 않아 풀이 죽은 모습"],
+["울먹울먹","아이는 눈물이 터질 듯 ","했습니다.","울음이 터지려고 하는 모습"],
+["움찔","갑자기 큰 소리가 나자 몸을 "," 움직였습니다.","놀라 몸을 갑자기 움직이는 모습",null,["흠칫"]],
+["발끈","억울한 말을 듣자 형은 "," 화를 냈습니다.","갑자기 화를 내는 모습"],
+["흠칫","등 뒤에서 누가 부르자 아이는 "," 놀랐습니다.","놀라 몸을 움츠리는 모습",null,["움찔"]],
+["허둥지둥","갑자기 정전이 되자 사람들이 "," 움직였습니다.","당황하여 급하게 행동하는 모습",null,["부랴부랴"]],
+["허겁지겁","배가 몹시 고팠던 아이가 밥을 "," 먹었습니다.","매우 급하게 먹거나 서두르는 모습"],
+["부랴부랴","늦잠을 잔 민수는 "," 학교에 갈 준비를 했습니다.","급하게 일을 서두르는 모습",null,["허둥지둥"]],
+["꾸물꾸물","동생은 늦게 일어나 "," 움직였습니다.","느리고 굼뜨게 움직이는 모습"],
+["어슬렁어슬렁","고양이가 마당을 "," 돌아다녔습니다.","느긋하게 돌아다니는 모습"],
+["빈둥빈둥","형은 하루 종일 아무 일도 하지 않고 "," 놀았습니다.","하는 일 없이 시간을 보내는 모습"],
+["주섬주섬","아이는 흩어진 물건을 "," 챙겼습니다.","물건을 하나씩 챙기는 모습"],
+["뒤적뒤적","잃어버린 열쇠를 찾으려고 서랍을 "," 살폈습니다.","물건을 이리저리 뒤지는 모습"],
+["꼬박꼬박","매일 빠뜨리지 않고 일기를 "," 썼습니다.","빠뜨리지 않고 계속하는 모습"],
+["차곡차곡","책을 크기별로 "," 쌓았습니다.","가지런히 쌓는 모습"],
+["두리번두리번","길을 잃은 아이는 주위를 "," 살폈습니다.","주위를 이리저리 살피는 모습"],
+["기웃기웃","아이는 문틈으로 몸을 내밀어 "," 안을 살폈습니다.","고개나 몸을 내밀어 보는 모습"],
+["힐끔힐끔","친구의 공책을 몰래 "," 보았습니다.","눈길을 돌려 슬쩍 보는 모습",null,["흘끔흘끔"]],
+["흘끔흘끔","아이는 옆에 있는 사람을 "," 쳐다보았습니다.","눈을 옆으로 돌려 슬쩍 보는 모습",null,["힐끔힐끔"]],
+["말똥말똥","잠이 오지 않아 눈을 "," 뜨고 있었습니다.","눈을 또렷하게 뜨고 있는 모습"],
+["절레절레","할머니는 안 된다는 뜻으로 고개를 "," 흔들었습니다.","고개를 좌우로 흔드는 모습"],
+["까딱까딱","친구가 손가락을 "," 움직여 나를 불렀습니다.","몸의 일부를 가볍게 움직이는 모습"],
+["꼼지락꼼지락","아기가 작은 손가락을 "," 움직였습니다.","몸의 일부를 조금씩 움직이는 모습"],
+["꿈틀꿈틀","지렁이가 몸을 "," 움직였습니다.","몸을 굽혔다 펴며 움직이는 모습"],
+["허우적허우적","물에 빠진 사람이 팔다리를 "," 움직였습니다.","팔다리를 마구 움직이는 모습"],
+["아른아른","안개 속 멀리 있는 배의 모습이 "," 보였습니다.","희미하게 보였다 사라지는 모습"],
+["아롱아롱","물 위에 비친 햇빛이 "," 어른거렸습니다.","빛이나 무늬가 어른거리는 모습"],
+["모락모락","뜨거운 밥에서 김이 "," 피어올랐습니다.","김이나 연기가 피어오르는 모습"],
+["뭉게뭉게","하늘에 흰 구름이 "," 피어올랐습니다.","구름이 뭉쳐 피어오르는 모습"],
+["송골송골","달리기를 마친 아이의 이마에 땀이 "," 맺혔습니다.","작은 물방울이 맺힌 모습"],
+["소복소복","밤새 내린 눈이 지붕 위에 "," 쌓였습니다.","물체가 소복하게 쌓인 모습"],
+["옹기종기","아이들이 선생님 주위에 "," 모여 앉았습니다.","가까이 모여 있는 모습"],
+["다닥다닥","작은 조개들이 바위에 "," 붙어 있었습니다.","작은 것들이 바싹 붙어 있는 모습"],
+["듬성듬성","넓은 들판에 나무가 "," 서 있었습니다.","사이가 넓게 떨어진 모습"],
+["주렁주렁","포도나무에 열매가 "," 매달렸습니다.","여러 물체가 많이 매달린 모습"]
+];
+let audioCtx, muted=false;
+function play(id,correct=true){
+ if(muted)return;
+ try{
+ const c=audioCtx||(audioCtx=new (window.AudioContext||window.webkitAudioContext)());c.resume().catch(()=>{});
+ const t=c.currentTime+.015;
+ const tone=(f,d=.15,at=0,vol=.12,end=f,type="sine")=>{let o=c.createOscillator(),g=c.createGain();o.type=type;o.frequency.setValueAtTime(f,t+at);o.frequency.exponentialRampToValueAtTime(Math.max(20,end),t+at+d);g.gain.setValueAtTime(.0001,t+at);g.gain.exponentialRampToValueAtTime(vol,t+at+.006);g.gain.exponentialRampToValueAtTime(.0001,t+at+d);o.connect(g);g.connect(c.destination);o.start(t+at);o.stop(t+at+d+.01)};
+ const noise=(d,at,f,vol=.16,type="bandpass",q=.7,end=f)=>{let b=c.createBuffer(1,Math.ceil(c.sampleRate*d),c.sampleRate),z=b.getChannelData(0);for(let i=0;i<z.length;i++)z[i]=Math.random()*2-1;let s=c.createBufferSource(),g=c.createGain(),filter=c.createBiquadFilter();s.buffer=b;filter.type=type;filter.Q.value=q;filter.frequency.setValueAtTime(f,t+at);filter.frequency.exponentialRampToValueAtTime(Math.max(20,end),t+at+d);g.gain.setValueAtTime(.0001,t+at);g.gain.exponentialRampToValueAtTime(vol,t+at+.005);g.gain.exponentialRampToValueAtTime(.0001,t+at+d);s.connect(filter);filter.connect(g);g.connect(c.destination);s.start(t+at);s.stop(t+at+d)};
+ const repeat=(n,dt,fn)=>{for(let i=0;i<n;i++)fn(i*dt,i)};
+ const hit=(at,low=150,vol=.2)=>{tone(low,.14,at,vol,low*.6);noise(.09,at,1100,vol*.6)};
+ const clink=(at,base=1800,vol=.12)=>{tone(base,.16,at,vol,base*.99);tone(base*1.51,.12,at,.05);noise(.035,at,4000,.08)};
+ const splash=(at,big)=>{tone(big?135:420,.19,at,.12,big?50:160);noise(big?.52:.25,at,1600,big?.4:.23,"bandpass",.65,450);repeat(big?5:3,.055,(a,i)=>tone((big?260:560)+i*70,.08,at+.04+a,.035,200+i*30))};
+ const chime=()=>[660,880,523].forEach((f,i)=>tone(f,.27,i*.12,.10));
+ if(!correct){tone(225,.13,0,.09,190);tone(170,.15,.14,.07,145);return}
+ switch(id){
+ case "glass":clink(0,2300,.17);repeat(8,.035,(a,i)=>clink(a+.025,2100+i*263,.06));noise(.23,0,5100,.28);break;
+ case "smallSplash":splash(0,false);break;case "bigSplash":splash(0,true);break;
+ case "stepsWater":repeat(4,.22,a=>splash(a,false));break;
+ case "wave":repeat(3,.32,a=>{noise(.37,a,1300,.31,"lowpass",.8,450);hit(a,75,.07)});break;
+ case "rustle":repeat(9,.055,(a,i)=>noise(.10,a,4300-i*110,.22));break;
+ case "rustleDeep":repeat(7,.075,(a,i)=>noise(.14,a,1700+i*210,.26));break;
+ case "scratch":repeat(5,.14,(a,i)=>noise(.11,a,2800,.22,"bandpass",1.1,3700));break;
+ case "cut":repeat(4,.17,a=>{noise(.17,a,1500,.27,"bandpass",1,3400);noise(.04,a+.04,4200,.2)});break;
+ case "rattle":repeat(7,.066,(a,i)=>clink(a,1200+i*105));break;
+ case "lowRattle":repeat(6,.084,(a,i)=>{hit(a,105+i*9,.10);clink(a,600+i*61,.07)});break;
+ case "bell":repeat(4,.18,(a,i)=>{tone(1760,.44,a,.10);tone(2637,.34,a,.065);tone(3520,.2,a,.025)});break;
+ case "crash":hit(0,95,.21);repeat(13,.027,(a,i)=>clink(a,1300+i*163,.07));noise(.44,0,4700,.3);break;
+ case "tumble":repeat(4,.11,(a,i)=>hit(a,100+i*31,.19));break;
+ case "thunder":noise(1,0,150,.55,"lowpass",.6,60);tone(72,.83,0,.12,35);break;
+ case "rocks":repeat(7,.09,(a,i)=>{hit(a,75+i*12,.13);noise(.18,a,500+i*90,.18)});break;
+ case "fire":repeat(11,.065,(a,i)=>noise(.035+(i%3)*.012,a,3200+i*120,.18));break;
+ case "tap":repeat(3,.18,a=>hit(a,240,.13));break;
+ case "tick":repeat(4,.23,(a,i)=>{noise(.025,a,2400+(i%2)*350,.16);tone(i%2?760:900,.036,a,.06)});break;
+ case "tick2":repeat(4,.20,(a,i)=>{noise(.025,a,3400+(i%2)*330,.17);tone(i%2?1150:1350,.04,a,.05)});break;
+ case "creak":repeat(2,.32,(a,i)=>{tone(270,.3,a,.10,530,"triangle");noise(.29,a,680,.15,"bandpass",2,1350)});break;
+ case "brake":tone(1100,.42,0,.075,510,"triangle");noise(.44,0,3300,.24,"bandpass",2,1700);break;
+ case "drawer":repeat(9,.05,(a,i)=>noise(.09,a,480+i*60,.19));hit(.48,160,.11);break;
+ case "slam":hit(0,95,.28);clink(.045,490,.13);noise(.22,0,500,.2);break;
+ case "crunch":repeat(4,.17,(a,i)=>{noise(.085,a,2300,.25);tone(350,.065,a,.07,100)});break;
+ case "chew":repeat(4,.19,a=>{noise(.16,a,690,.24,"bandpass",.9,260);tone(140,.075,a,.055,80)});break;
+ case "dryCrunch":repeat(5,.105,a=>{noise(.10,a,3900,.27);noise(.04,a+.02,1500,.13)});break;
+ case "slurp":noise(.59,0,900,.34,"bandpass",1.4,210);repeat(5,.085,(a,i)=>tone(420-i*35,.10,a,.04,160));break;
+ default:chime();
+ }
+ }catch(e){}
+}
+const DUAL=[["졸졸","산길 옆에서 물이 "," 흐르는 소리가 들렸다.","가는 물줄기가 흐르는 소리",null,[],"d0s",0,76371],["졸졸","강아지가 주인 뒤를 "," 따라갔다.","뒤를 계속 따라가는 모습",null,[],"d0m",1,76371],["부글부글","부엌에서 국물이 "," 끓는 소리가 들렸다.","액체가 세차게 끓는 소리",null,[],"d1s",0,60118],["부글부글","비눗물의 거품이 "," 올라오는 것이 보였다.","거품이 계속 일어나는 모습",null,[],"d1m",1,60118],["쿨쿨","방 안에서 아빠가 "," 숨 쉬는 소리가 들렸다.","깊이 잠들어 크게 숨 쉬는 소리",null,[],"d2s",0,81192],["쿨쿨","사진 속 아기는 "," 깊이 잠들어 있었다.","깊이 잠든 모습",null,[],"d2m",1,81192],["달랑달랑","바람이 불자 종이 "," 울렸다.","작은 물체가 흔들리며 내는 소리",null,[],"d3s",0,44121],["달랑달랑","가방 끝에 달린 인형이 "," 흔들렸다.","작은 것이 매달려 흔들리는 모습",null,[],"d3m",1,44121],["출렁출렁","배 옆에서 물결이 "," 소리를 냈다.","큰 물결이 흔들리며 나는 소리",null,[],"d4s",0,90012],["출렁출렁","유리 그릇 속 물이 "," 흔들리는 모습이 보였다.","물이 큰 물결을 이루며 움직이는 모습",null,[],"d4m",1,90012],["훌쩍훌쩍","교실 뒤에서 아이가 "," 코를 들이마시는 소리가 났다.","콧물을 들이마시는 소리",null,[],"d5s",0,92048],["훌쩍훌쩍","체육 시간에 아이들이 뜀틀을 "," 뛰어넘었다.","가볍게 잇따라 뛰어넘는 모습",null,[],"d5m",1,92048],["쌩쌩","밤새 창밖에서 바람이 "," 부는 소리가 들렸다.","세찬 바람이 내는 소리",null,[],"d6s",0,66607],["쌩쌩","멀리 보이는 자전거들이 "," 달려갔다.","아주 빠르게 움직이는 모습",null,[],"d6m",1,66607],["헉헉","계단 위에서 "," 숨을 몰아쉬는 소리가 들렸다.","숨이 차서 몰아쉬는 소리",null,[],"d7s",0,86447],["헉헉","결승선을 통과한 선수가 "," 숨을 몰아쉬며 몸을 굽히는 모습이 보였다.","숨이 차서 거칠게 호흡하는 모습",null,[],"d7m",1,86447],["바삭바삭","친구가 과자를 씹자 "," 소리가 났다.","마른 물체가 부서지는 소리",null,[],"d8s",0,58047],["바삭바삭","햇볕에 마른 잎이 손 안에서 "," 부서지는 모습이 보였다.","마른 물체가 쉽게 부서지는 모습",null,[],"d8m",1,58047],["휙","형이 휘파람을 "," 불어 강아지를 불렀다.","힘 있게 부는 휘파람 소리",null,[],"d9s",0,88459],["휙","아이는 공을 "," 던져 친구에게 보냈다.","갑자기 빠르게 움직이는 모습",null,[],"d9m",1,88459],["지글지글","프라이팬에서 기름이 "," 끓는 소리가 났다.","기름이나 물이 끓는 소리",null,[],"d10s",0,76896],["지글지글","햇볕 아래 뜨거운 기름에 작은 기포가 "," 일어나는 것이 보였다.","기름이나 물이 끓는 모습",null,[],"d10m",1,76896],["덜덜","낡은 수레에서 바퀴가 "," 굴러가는 소리가 났다.","바퀴가 흔들리며 구르는 소리",null,[],"d11s",0,48667],["덜덜","아이는 추워서 두 손을 "," 떨었다.","몸이나 손을 몹시 떠는 모습",null,[],"d11m",1,48667],["주룩주룩","지붕 위로 비가 "," 떨어지는 소리가 났다.","비나 물이 계속 흐르는 소리",null,[],"d12s",0,76278],["주룩주룩","슬픈 영화를 보던 누나는 눈물을 "," 흘렸다.","많은 물이나 눈물이 계속 흐르는 모습",null,[],"d12m",1,76278],["홀짝홀짝","감기에 걸린 아이가 "," 코를 들이마시는 소리를 냈다.","콧물을 조금씩 들이마시는 소리",null,[],"d13s",0,92001],["홀짝홀짝","동생은 따뜻한 차를 "," 조금씩 마셨다.","적은 양의 액체를 조금씩 마시는 모습",null,[],"d13m",1,92001],["보글보글","작은 냄비에서 "," 끓는 소리가 들렸다.","적은 양의 액체가 끓는 소리",null,[],"d14s",0,58584],["보글보글","동생은 머리카락이 "," 둥글게 말려 있다.","머리카락이 작고 둥글게 말린 모습",null,[],"d14m",1,58584],["쿵쿵","윗집에서 "," 발 구르는 소리가 울렸다.","무거운 것이 부딪치며 내는 소리",null,[],"d15s",0,81280],["쿵쿵","무대에 오르기 전 아이는 가슴이 "," 뛰는 것을 느꼈다.","긴장하여 가슴이 세게 뛰는 모습",null,[],"d15m",1,81280],["펄럭펄럭","창밖의 큰 깃발에서 "," 소리가 났다.","큰 천이 힘차게 날리는 소리",null,[],"d16s",0,83230],["펄럭펄럭","높은 깃대의 태극기가 "," 나부끼는 모습이 보였다.","큰 천이 바람에 힘차게 움직이는 모습",null,[],"d16m",1,83230],["철썩철썩","해변에서 파도가 "," 부서지는 소리를 들었다.","많은 물이 단단한 것에 부딪치는 소리",null,[],"d17s",0,81904],["철썩철썩","멀리서 파도가 "," 바위에 부딪치는 모습이 보였다.","파도가 바위에 힘차게 부딪치는 모습",null,[],"d17m",1,81904],["첨벙첨벙","수영장 안에서 "," 물 튀는 소리가 났다.","물체가 물에 부딪치는 소리",null,[],"d18s",0,77478],["첨벙첨벙","아이들이 "," 물장구를 치는 모습이 보였다.","물속에서 물을 튀기며 움직이는 모습",null,[],"d18m",1,77478],["뚜벅뚜벅","복도에서 "," 구두 소리가 들렸다.","분명하게 울리는 발소리",null,[],"d19s",0,53137],["뚜벅뚜벅","멀리서 선생님이 "," 교실로 걸어오는 모습이 보였다.","일정하게 발을 내디디며 걷는 모습",null,[],"d19m",1,53137],["저벅저벅","문밖에서 "," 무거운 발소리가 들렸다.","발을 무겁게 내디디는 소리",null,[],"d20s",0,74866],["저벅저벅","큰 장화를 신은 사람이 산길을 "," 걸어 내려왔다.","무겁게 걸음을 옮기는 모습",null,[],"d20m",1,74866],["파닥파닥","나무 아래에서 작은 새가 "," 날개 치는 소리가 났다.","작은 새가 빠르게 날개 치는 소리",null,[],"d21s",0,91339],["파닥파닥","작은 금붕어가 "," 꼬리를 움직이며 헤엄쳤다.","작은 물고기가 꼬리를 움직이는 모습",null,[],"d21m",1,91339],["줄줄","수도관에서 물이 "," 새는 소리가 들렸다.","굵은 물줄기가 흐르는 소리",null,[],"d22s",0,77155],["줄줄","새끼 거위들이 어미 뒤를 "," 따라갔다.","여럿이 잇따라 따라가는 모습",null,[],"d22m",1,77155],["딸랑딸랑","가게 문이 열리자 방울이 "," 울렸다.","작은 방울이 흔들리며 내는 소리",null,[],"d23s",0,50510],["딸랑딸랑","고양이 목에 매달린 방울이 "," 흔들리는 모습이 보였다.","작은 물건이 흔들리는 모습",null,[],"d23m",1,50510],["덜렁덜렁","바람에 큰 종이 "," 소리를 냈다.","큰 물체가 흔들리며 내는 소리",null,[],"d24s",0,48693],["덜렁덜렁","태풍 뒤에 큰 간판이 "," 매달려 있었다.","큰 물체가 매달려 흔들리는 모습",null,[],"d24m",1,48693],["또박또박","구두에서 "," 분명한 발소리가 났다.","또렷하게 들리는 발소리",null,[],"d25s",0,52134],["또박또박","무대 위에서 학생이 "," 걸어 나오는 모습이 보였다.","분명한 걸음으로 계속 걷는 모습",null,[],"d25m",1,52134],["자박자박","문밖에서 "," 가벼운 발소리가 들렸다.","가볍게 걸으며 내는 발소리",null,[],"d26s",0,73553],["자박자박","어린아이가 작은 걸음으로 "," 다가왔다.","가만가만 가볍게 걷는 모습",null,[],"d26m",1,73553],["씽씽","겨울밤 밖에서 바람이 "," 부는 소리가 들렸다.","바람이 세게 부는 소리",null,[],"d27s",0,69687],["씽씽","넓은 길에서 자전거들이 "," 달리는 모습이 보였다.","사람이나 물체가 매우 빠르게 움직이는 모습",null,[],"d27m",1,69687],["후루룩","옆자리에서 "," 국수를 빨아들이는 소리가 났다.","국수나 국물을 빨리 들이마시는 소리",null,[],"d28s",0,92017],["후루룩","창밖에서 작은 새가 "," 날아가는 모습이 보였다.","새가 가볍게 날아가는 모습",null,[],"d28m",1,92017],["퍼덕퍼덕","갈매기들이 "," 커다란 날갯소리를 냈다.","큰 새가 날개를 치는 소리",null,[],"d29s",0,91497],["퍼덕퍼덕","잉어가 "," 꼬리를 치는 모습이 눈에 들어왔다.","큰 물고기가 꼬리를 치는 모습",null,[],"d29m",1,91497]];
+const REVIEW=[["쨍그랑","선반에서 떨어진 작은 유리병이 "," 깨졌습니다.","유리 등이 부딪치거나 깨지는 소리",null,null,"r0b"],["퐁당","아이가 작은 조약돌을 던지자 물속으로 "," 빠졌습니다.","작은 물체가 물에 빠지는 소리",null,null,"r1b"],["부스럭부스럭","밤에 누군가 종이봉투를 "," 뒤지는 소리가 났습니다.","물건을 뒤적이는 소리",null,["바스락바스락"],"r2b"],["딸랑딸랑","자전거에 단 작은 방울이 "," 울렸습니다.","작은 방울이 울리는 소리",null,["달랑달랑"],"r3b"],["타닥타닥","화로에서 작은 불꽃이 "," 튀었습니다.","작은 불꽃이 튀는 소리",null,null,"r4b"],["끼익","버스가 급하게 브레이크를 밟자 "," 소리가 났습니다.","날카로운 마찰 소리",null,null,"r5b"],["오독오독","아이는 단단한 얼음을 "," 씹었습니다.","작고 단단한 것을 씹는 소리",null,["와삭와삭"],"r6b"],["후루룩","동생이 우동 면발을 "," 빨아 먹었습니다.","국수나 국물을 빨리 들이마시는 소리",null,null,"r7b"],["시무룩","놀이에서 지고 난 아이는 ","해졌습니다.","풀이 죽은 모습",null,null,"r8b"],["허겁지겁","점심을 못 먹은 지수가 샌드위치를 "," 먹었습니다.","매우 급하게 먹는 모습",null,null,"r9b"],["주섬주섬","수업이 끝나자 아이는 필기구를 "," 챙겼습니다.","물건을 하나씩 챙기는 모습",null,null,"r10b"],["차곡차곡","할머니는 접은 수건을 "," 쌓았습니다.","가지런히 쌓는 모습",null,null,"r11b"],["두리번두리번","새로운 도서관에 들어간 아이가 주변을 "," 살폈습니다.","주위를 이리저리 살피는 모습",null,null,"r12b"],["송골송골","뜨거운 교실에서 운동을 마치자 이마에 땀이 "," 맺혔습니다.","작은 물방울이 맺힌 모습",null,null,"r13b"],["듬성듬성","넓은 언덕에는 꽃이 "," 피어 있었습니다.","사이가 넓게 떨어져 있는 모습",null,null,"r14b"],["졸졸","골목에서 작은 물줄기가 바닥으로 "," 흐르는 소리가 났다.","가는 물줄기가 흐르는 소리",null,[],"r0c",0,76371],["부글부글","투명한 컵 속 거품이 "," 솟아오르고 있었다.","거품이 계속 일어나는 모습",null,[],"r1c",1,60118],["쿨쿨","문틈 너머에서 "," 숨소리가 들려왔다.","깊이 잠들어 크게 숨 쉬는 소리",null,[],"r2c",0,81192],["달랑달랑","열쇠고리의 장식이 "," 움직이는 모습이 보였다.","작은 것이 매달려 흔들리는 모습",null,[],"r3c",1,44121],["훌쩍훌쩍","선수가 낮은 장애물을 "," 넘어갔다.","가볍게 잇따라 뛰어넘는 모습",null,[],"r4c",1,92048],["쌩쌩","바람이 "," 부는 소리에 잠이 깼다.","세찬 바람이 내는 소리",null,[],"r5c",0,66607],["덜덜","추운 날 아이의 다리가 "," 떨렸다.","몸이나 손을 몹시 떠는 모습",null,[],"r6c",1,48667],["주룩주룩","창밖에서 빗물이 "," 흐르는 소리가 들렸다.","비나 물이 계속 흐르는 소리",null,[],"r7c",0,76278],["보글보글","곱슬머리인 친구의 머리카락이 "," 말려 있다.","머리카락이 작고 둥글게 말린 모습",null,[],"r8c",1,58584],["펄럭펄럭","바람에 커튼이 "," 소리를 냈다.","큰 천이 힘차게 날리는 소리",null,[],"r9c",0,83230],["파닥파닥","물고기가 꼬리를 "," 움직이는 모습이 보였다.","작은 물고기가 꼬리를 움직이는 모습",null,[],"r10c",1,91339],["철썩철썩","바위 너머에서 "," 파도 소리가 들렸다.","많은 물이 단단한 것에 부딪치는 소리",null,[],"r11c",0,81904],["줄줄","병아리들이 어미 닭 뒤를 "," 따라가는 모습이 보였다.","여럿이 잇따라 따라가는 모습",null,[],"r12c",1,77155],["저벅저벅","계단 아래서 "," 발소리가 울렸다.","발을 무겁게 내디디는 소리",null,[],"r13c",0,74866],["후루룩","아이는 "," 소리를 내며 국수를 먹었다.","국수나 국물을 빨리 들이마시는 소리",null,[],"r14c",0,92017]];
+const $=id=>document.getElementById(id), ALL=[...S,...M];let mode="all",list=ALL.slice(),index=0,done=new Map(),locked=false,composing=false,advanceTimer=null;
+const key=q=>q[6]||q[0],isClass=q=>q[7]===0||q[7]===1;
+function shuffled(arr){let a=arr.slice();for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a;}
+let dualOrder=shuffled(DUAL),reviewOrder=shuffled(REVIEW);
+function updateScore(){$("score").textContent="정답 "+list.filter(q=>done.has(key(q))).length+" / "+list.length;}
+function show(){
+ if(advanceTimer!==null){clearTimeout(advanceTimer);advanceTimer=null;}
+ let q=list[index],saved=done.get(key(q)),classify=isClass(q);locked=done.has(key(q));
+ $("form").hidden=classify;$("classify").hidden=!classify;$("instruction").textContent=classify?"색이 표시된 말은 무엇을 나타내나요?":"문장을 읽고 빈칸에 알맞은 말을 써 보세요.";
+ if(classify){let sentence=$("classSentence"),focus=document.createElement("span");focus.className="focus-word";focus.textContent=q[0];sentence.replaceChildren(document.createTextNode(q[1]),focus,document.createTextNode(q[2]));["chooseSound","chooseManner"].forEach((id,i)=>{$(id).className=locked&&i===q[7]?"correct":"";$(id).disabled=locked;});}
+ $('before').textContent=q[1];$('after').textContent=q[2];$('answer').value=saved||"";$('answer').readOnly=locked;$('answer').setAttribute('aria-label',q[0].length+'글자 정답');
+ $('blank').style.width=(q[0].length*1.18+.35)+'em';$('lines').replaceChildren(...Array.from(q[0],()=>document.createElement('i')));
+ $('blank').className='blank'+(locked?' correct':'');$('length').textContent='정답은 '+q[0].length+'글자입니다.';
+ $('kind').textContent=classify?'소리·모양 구별':mode==='review'?'종합 빈칸':S.includes(q)?'의성어':'의태어';$('counter').textContent=(index+1)+' / '+list.length;
+ let pct=(index+1)/list.length*100;$('bar').style.width=pct+'%';$('bar').parentNode.setAttribute('aria-valuenow',Math.round(pct));
+ $('feedback').textContent='';$('prev').disabled=index===0;$('next').textContent=index===list.length-1?'처음으로 ↻':'다음 →';$('check').disabled=locked;
+ updateScore();
+ $('bubble').innerHTML=locked?'정답을 찾았어요!<br>참 잘했어요.':'문장 속에 숨은<br>낱말을 찾아봐요!';
+ if(locked){if(classify)classFeedback(q);else feedback(q,saved);}
+}
+function feedback(q,a){let f=$('feedback');f.style.color='#357153';f.replaceChildren();let strong=document.createElement('span');strong.className='spark';strong.textContent='✓ 참 잘했어요!';let sm=document.createElement('small');sm.textContent=q[0]+': '+q[3]+(a!==q[0]?' (입력한 말도 알맞아요.)':'');f.append(strong,sm)}
+function classFeedback(q){let f=$("feedback");f.style.color="#357153";f.replaceChildren();let strong=document.createElement("span");strong.className="spark";strong.textContent="✓ 정답! "+(q[7]===0?"의성어":"의태어");let sm=document.createElement("small");sm.textContent=q[0]+": "+q[3];f.append(strong,sm);let link=document.createElement("a");link.className="source-link";link.href="https://krdict.korean.go.kr/kor/dicSearch/SearchView?ParaWordNo="+q[8];link.target="_blank";link.rel="noopener noreferrer";link.textContent="국립국어원 사전 확인";f.append(link)}
+function chooseClass(choice){let q=list[index];if(locked||!isClass(q))return;let id=choice===0?"chooseSound":"chooseManner";["chooseSound","chooseManner"].forEach(k=>$(k).className="");
+ if(choice===q[7]){locked=true;done.set(key(q),"correct");$(id).className="correct";$("chooseSound").disabled=true;$("chooseManner").disabled=true;classFeedback(q);updateScore();$("bubble").innerHTML="정답을 찾았어요!<br>참 잘했어요.";play("chime")}
+ else{$(id).className="wrong";$("feedback").style.color="#a54c51";$("feedback").textContent="소리를 나타내는지, 움직임이나 상태를 나타내는지 다시 살펴보세요.";$("bubble").innerHTML="괜찮아요!<br>다시 찾아봐요.";play("",false)}
+}
+$("chooseSound").onclick=()=>chooseClass(0);$("chooseManner").onclick=()=>chooseClass(1);
+function check(){if(locked||composing||isClass(list[index]))return;let q=list[index],a=$('answer').value.normalize('NFC').trim().replace(/\s/g,'');if(!a){$('answer').focus();return}
+ if(a===q[0]||(a.length===q[0].length&&(q[5]||[]).includes(a))){done.set(key(q),a);locked=true;$('answer').value=a;$('answer').readOnly=true;$('check').disabled=true;$('blank').className='blank correct';feedback(q,a);updateScore();$('bubble').innerHTML='정답을 찾았어요!<br>참 잘했어요.';play('chime');return true}
+ else{$('blank').className='blank wrong';$('feedback').style.color='#a54c51';$('feedback').textContent='문장을 다시 읽고 생각해 보세요.';$('bubble').innerHTML='괜찮아요!<br>다시 찾아봐요.';play('',false);$('answer').focus();$('answer').select()}
+}
+$('answer').addEventListener('compositionstart',()=>composing=true);$('answer').addEventListener('compositionend',()=>composing=false);$('answer').addEventListener('keydown',e=>{if(e.key==='Enter'){if(e.isComposing||e.keyCode===229||composing){e.preventDefault();return}e.preventDefault();if(check()&&index<list.length-1){advanceTimer=setTimeout(()=>{advanceTimer=null;index++;show();if(!isClass(list[index])&&!locked)$('answer').focus({preventScroll:true});},280)}}});
+$('form').addEventListener('submit',e=>{e.preventDefault();check()});
+$('answer').addEventListener('input',()=>{if(!locked){$('blank').className='blank';$('feedback').textContent=''}});
+function initialConsonants(word){const initials='ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ';return Array.from(word,c=>{let n=c.charCodeAt(0)-0xAC00;return n>=0&&n<11172?initials[Math.floor(n/588)]:c}).join(' ')}
+$('hint').onclick=()=>{let q=list[index],f=$('feedback');if(isClass(q)){f.style.color='#806b60';f.textContent='힌트: 문장에서 무엇이 들리거나, 어떤 모습이 보이는지 찾아보세요.';$('bubble').textContent='문장 속 단서를 찾아봐요.';return;}f.style.color='#806b60';f.replaceChildren();let explain=document.createElement('div');explain.textContent='뜻: '+q[3];let initials=document.createElement('div');initials.className='initial-hint';initials.textContent='초성: '+initialConsonants(q[0]);f.append(explain,initials);$('bubble').textContent='뜻과 초성을 함께 살펴봐요.'};
+$('prev').onclick=()=>{if(index>0){index--;show()}};
+$('next').onclick=()=>{index=(index+1)%list.length;show()};
+document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>{mode=b.dataset.mode;list=mode==='sound'?S.slice():mode==='manner'?M.slice():mode==='dual'?dualOrder.slice():mode==='review'?reviewOrder.slice():ALL.slice();index=0;document.querySelectorAll('[data-mode]').forEach(t=>t.classList.toggle('active',t===b));show()});
+$('mute').onclick=()=>{muted=!muted;$('mute').textContent=muted?'🔇 소리 꺼짐':'🔊 소리 켜짐';$('mute').setAttribute('aria-pressed',String(muted));};
+$('reset').onclick=()=>{if(confirm('학습 기록을 지우고 처음부터 시작할까요?')){done.clear();dualOrder=shuffled(DUAL);reviewOrder=shuffled(REVIEW);if(mode==='dual')list=dualOrder.slice();if(mode==='review')list=reviewOrder.slice();index=0;show()}};
+show();
+</script></body></html>
