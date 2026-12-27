@@ -1,0 +1,20 @@
+{
+  "slug": "earth-reading-asia2-appendix",
+  "title": "THEJARAM 지구 읽기 아시아 편 2 ㅣ 13개국 복습 부록",
+  "description": "아시아 13개국의 수도, 언어, 화폐, 국기를 한눈에 비교하고 재미있는 복습 활동으로 확인하는 독서인지 학습 앱입니다.",
+  "status": "published",
+  "build": "20261227-191613",
+  "wordpress": {
+    "createDraft": false,
+    "excerpt": "아시아 편 2에 수록된 13개국의 정보를 살펴보고 나라 이름 찾기, 화폐 짝찾기, 언어 사다리타기 등 다양한 활동으로 복습합니다.",
+    "keywords": [
+      "THEJARAM",
+      "지구읽기",
+      "아시아",
+      "세계지리",
+      "독서인지",
+      "느린학습자",
+      "특수교육"
+    ]
+  }
+}
