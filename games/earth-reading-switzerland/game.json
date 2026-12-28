@@ -1,0 +1,18 @@
+{
+  "slug": "earth-reading-switzerland",
+  "title": "THEJARAM 지구 읽기 ㅣ 스위스",
+  "description": "스위스의 기본 정보, 자연환경, 역사와 정치, 자원과 산업, 문화를 읽고 정리하는 독서인지 학습 앱입니다. 지도, 문장 연습, 명화 숨은그림찾기, 낱말 색인으로 학습합니다.",
+  "status": "published",
+  "build": "20261228-085416",
+  "wordpress": {
+    "createDraft": false,
+    "excerpt": "스위스의 지리와 문화를 읽고, 필요한 정보를 찾아 활동으로 정리하는 독서인지 학습 앱입니다.",
+    "keywords": [
+      "독서인지",
+      "느린학습자",
+      "지구읽기",
+      "유럽1",
+      "스위스"
+    ]
+  }
+}
