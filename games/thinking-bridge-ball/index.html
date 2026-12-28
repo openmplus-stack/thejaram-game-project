@@ -1,0 +1,507 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#14365c"><meta name="description" content="단서들을 모아 생각을 만들고, 문단마다 제목을 완성하는 THEJARAM 독서인지 학습">
+<title>생각 잇기 · 소리 질러, 운동장</title>
+<style>
+:root{--navy:#153b66;--navy2:#23496f;--blue:#286ea4;--blue-light:#e7f1fb;--ink:#20354a;--muted:#60788c;--line:#dce6ef;--bg:#edf3f7;--green:#207f69;--green-light:#e5f6ed;--gold:#d09525;--radius:18px;--reading:21px;--font: "Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif}
+*{box-sizing:border-box} body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:16px}button,input{font:inherit}button{cursor:pointer;-webkit-tap-highlight-color:transparent}button:focus-visible,input:focus-visible{outline:3px solid #87b9e8;outline-offset:2px}button:disabled{cursor:default;opacity:.38}button{touch-action:manipulation} .app{max-width:1650px;margin:auto;min-height:100dvh;display:flex;flex-direction:column}
+header{background:var(--navy);color:white;padding:15px clamp(16px,3vw,40px);display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{display:flex;align-items:center;gap:13px;min-width:0}.logo{width:47px;height:47px;background:#e4effa;color:var(--navy);border-radius:13px;display:grid;place-items:center;flex:none}.logo svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}.brand small{display:block;font-size:12px;letter-spacing:1.8px;font-weight:800;color:#a9c8e4}.brand h1{font-size:clamp(19px,2.1vw,27px);margin:2px 0 0;font-weight:800;letter-spacing:-.6px}.header-right{display:flex;gap:9px;align-items:center}.progress-info{white-space:nowrap;display:flex;align-items:center;gap:8px;font-size:14px;color:#c9dbeb}.progress-info b{font-size:22px;color:white}.track{height:7px;width:100px;background:#ffffff30;border-radius:10px;overflow:hidden}.track i{display:block;background:#78d5bc;height:100%;border-radius:10px;transition:width .35s}.header-button{border:1px solid #ffffff40;background:#ffffff15;color:white;padding:9px 12px;border-radius:10px;font-weight:700;white-space:nowrap}.header-button:hover{background:#ffffff29}
+main{padding:18px clamp(12px,2.4vw,32px) 12px;display:flex;flex-direction:column;flex:1;min-height:0;gap:13px}.workbook{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:0 4px}.book-title{font-size:17px;font-weight:800;color:var(--navy)}.book-title span{font-size:15px;color:var(--muted);margin-left:9px;font-weight:500}.page-location{color:var(--muted);font-size:14px;font-weight:700;white-space:nowrap}
+.timeline{display:flex;gap:8px;overflow-x:auto;align-items:stretch;padding:4px 3px 9px;scrollbar-width:thin;scrollbar-color:#b8c9d8 transparent}.timeline button{min-width:104px;max-width:175px;border:1px solid #d4e0eb;border-radius:11px;background:#fff;color:#91a3b4;flex:none;min-height:60px;padding:8px 12px;display:flex;align-items:center;gap:8px;text-align:left;font-size:15px;font-weight:700;line-height:1.4}.timeline button strong{font-size:15px;font-variant-numeric:tabular-nums;background:#edf3f7;border-radius:7px;min-width:26px;height:26px;display:grid;place-items:center;color:#768b9d}.timeline button.done{color:#8398aa;background:#f7fafc}.timeline button.current{border:2px solid var(--blue);background:#e6f1fc;color:var(--navy);box-shadow:0 3px 8px #153b6610}.timeline button.current strong{background:var(--blue);color:white}.timeline button .empty{min-width:50px;display:block;border-bottom:2px dashed #b9c9d9;height:23px}.timeline button.current .empty{border-color:#78a8d1}.timeline button:hover{border-color:#7ba8cb}.timeline button.overview-tab{min-width:112px}
+.columns{display:grid;grid-template-columns:1.02fr .98fr;gap:17px;flex:1;align-items:stretch;min-height:0}.pane{background:#fff;border:1px solid var(--line);border-radius:var(--radius);min-width:0;box-shadow:0 4px 18px #16385809;display:flex;flex-direction:column;overflow:hidden}.pane-head{padding:16px 19px 14px;display:flex;align-items:center;justify-content:space-between;gap:14px;border-bottom:1px solid var(--line);flex-wrap:wrap}.pane-head h2{font-size:19px;letter-spacing:-.5px;margin:0;color:var(--navy);display:flex;align-items:center;gap:8px}.page-num{display:inline-grid;place-items:center;background:var(--navy);color:white;border-radius:8px;min-width:32px;height:32px;font-size:16px}.toolbar{display:flex;align-items:center;gap:5px;flex-wrap:wrap}.tool{background:#fff;border:1px solid #d7e2ec;color:#48657d;border-radius:9px;font-size:14px;font-weight:700;padding:8px 10px;display:inline-flex;align-items:center;justify-content:center;gap:5px;min-height:38px}.tool svg{width:18px;height:18px;stroke:currentColor;stroke-width:1.8;fill:none;stroke-linecap:round;stroke-linejoin:round}.tool.active{border-color:#316eaa;background:#e5f1fc;color:#174c7b}.tool[data-tool=highlight].active{background:#fff3b9;border-color:#e1bc46;color:#74540b}.tool[data-tool=underline].active{background:#e6f1fb;border-color:var(--blue)}.font-size{padding:8px;min-width:38px}
+.scrollbody{overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#bdcbd8 transparent;flex:1;min-height:0;max-height:calc(100dvh - 290px)}.body-text{font-size:var(--reading);line-height:1.9;letter-spacing:-.25px;padding:20px 24px 32px;color:#263b50;white-space:pre-wrap;word-break:keep-all;overflow-wrap:anywhere;min-height:100%;user-select:text;-webkit-user-select:text;touch-action:pan-y}.body-text.inking{user-select:none;-webkit-user-select:none;touch-action:none;cursor:crosshair}.body-text .ch{border-radius:2px}.body-text .mark-h{background:#ffe37c}.body-text .mark-u{text-decoration:underline;text-decoration-thickness:3px;text-decoration-color:#236cb4;text-underline-offset:5px}.body-text .mark-b{background:#ffe37c;text-decoration:underline;text-decoration-thickness:3px;text-decoration-color:#236cb4;text-underline-offset:5px}.body-text .preview-h{background:#ffe37c}.body-text .preview-u{box-shadow:inset 0 -3px #236cb4}.body-text .preview-e{background:#ffe2dd;box-shadow:none;text-decoration:none}
+.activity-head{display:flex;align-items:center;justify-content:space-between;gap:8px}.step-dots{display:flex;gap:6px;align-items:center}.step-dot{height:10px;width:10px;border-radius:50%;background:#dbe6ed}.step-dot.done{background:var(--green)}.step-dot.now{background:var(--blue);box-shadow:0 0 0 3px #d7e9fa}.activity-body{padding:19px 21px 22px;display:flex;flex-direction:column;gap:15px}.activity-body h3{margin:0;font-size:20px;color:var(--navy);letter-spacing:-.5px}.question-meta{display:flex;align-items:center;justify-content:space-between;gap:10px}.q-label{background:#e7f0fa;color:var(--navy);border-radius:7px;padding:6px 10px;font-size:14px;font-weight:800}.q-count{color:var(--muted);font-size:14px;font-weight:700}.evidence{display:flex;flex-direction:column;gap:9px}.evidence-item{display:flex;gap:11px;align-items:flex-start;background:#f1f6fb;padding:11px 13px;border-radius:10px;font-size:18px;line-height:1.55;word-break:keep-all}.letter{flex:none;width:27px;height:27px;display:grid;place-items:center;font-weight:800;color:#fff;background:#3978aa;border-radius:7px;font-size:15px;margin-top:1px}.connector{display:grid;place-items:center;color:#7b9cb6;height:21px}.connector svg{width:23px;height:23px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.answer-card{border:2px solid #b9d2e9;border-radius:15px;padding:16px;background:#f8fbfe;transition:background .2s,border-color .2s}.answer-card.correct{background:var(--green-light);border-color:#65bba0}.answer-card.error{border-color:#dc8f87;animation:shake .28s}.answer-heading{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:11px}.answer-heading strong{font-size:16px;color:var(--navy)}.hint-btn{background:#fff;border:1px solid #abcbe4;border-radius:9px;padding:8px 12px;font-size:15px;font-weight:800;color:#1f5d91;white-space:nowrap}.hint-btn:hover{background:#e7f1fa}.sentence{font-size:22px;line-height:2.1;font-weight:750;color:#193b5d;word-break:keep-all;overflow-wrap:anywhere}.blank-field{vertical-align:baseline;border:0;border-bottom:2.5px solid #286ea4;border-radius:5px 5px 0 0;background:#e7f0fa;min-width:55px;max-width:100%;font-size:21px;font-weight:800;color:#123d63;text-align:center;padding:3px 5px;outline-offset:1px;height:43px;line-height:1.25;margin:0 2px}.blank-field:focus{background:#fff}.blank-field.invalid{background:#ffebe9;border-color:#c95c53}.blank-field:disabled{opacity:1;color:var(--green);border-color:var(--green);background:#fff}.hint-box{padding:10px 12px;background:#fff3cc;color:#72530b;border:1px solid #f1d886;border-radius:9px;font-size:17px;font-weight:700;line-height:1.55;margin-top:10px}.hint-box[hidden]{display:none}.feedback{font-size:15px;line-height:1.5;margin-top:12px;min-height:23px;color:#667b8b;font-weight:650}.feedback.good{color:var(--green);font-weight:850}.feedback.bad{color:#a64139;font-weight:800}.summarized{background:#eef7f2;border-radius:10px;padding:12px 14px;font-size:17px;line-height:1.65;color:#245846}.summarized b{display:block;font-size:14px;color:#32765c;margin-bottom:4px}.title-mask{font-size:27px;font-weight:800;letter-spacing:.4px;color:var(--navy);margin:11px 0 16px}.title-slots{display:inline-flex;gap:.24em;vertical-align:baseline;white-space:nowrap;margin:0 .14em;align-items:flex-end}.title-slot{display:inline-block;width:.82em;height:1em;flex:none;border-bottom:2.5px solid #286ea4;box-sizing:border-box}.title-input{width:100%;min-height:52px;border:2px solid #a9c5dd;border-radius:10px;background:white;padding:11px 13px;color:var(--navy);font-size:21px;font-weight:750}.title-input.invalid{border-color:#c95c53;background:#fff3ef}.title-input:disabled{border-color:#67ba9d;color:var(--green)}.complete-note{color:var(--green);font-weight:800;font-size:18px;margin-top:10px}.completion-icon{display:grid;place-items:center;background:var(--green);color:#fff;font-weight:900;border-radius:50%;width:38px;height:38px;font-size:25px;flex:none}.overview{padding:24px;overflow:auto;max-height:calc(100dvh - 225px);background:white;border:1px solid var(--line);border-radius:var(--radius)}.overview h2{font-size:25px;color:var(--navy);margin:0 0 10px}.overview-intro{color:var(--muted);margin:0 0 15px;font-size:16px}.map-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.map-item{border:1px solid var(--line);background:#f5f9fc;text-align:left;border-radius:12px;padding:13px 14px;display:flex;gap:11px;align-items:flex-start;color:var(--ink);min-height:98px}.map-item .map-num{width:30px;height:30px;flex:none;border-radius:8px;display:grid;place-items:center;background:#e3eff9;color:var(--navy);font-weight:800}.map-item h3{margin:2px 0 6px;color:var(--navy);font-size:18px}.map-item p{margin:0;line-height:1.65;font-size:16px;word-break:keep-all}.map-item.unfinished{color:#8194a5}.map-item.unfinished h3{color:#8194a5}.map-item:hover{border-color:#87afd1}.overview-complete{display:flex;align-items:center;gap:12px;background:var(--green-light);padding:14px;border-radius:12px;margin-bottom:15px}.overview-complete strong{color:var(--green);font-size:19px}
+footer{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 4px 4px}footer .nav-btn{border:1px solid #bccfde;background:#fff;border-radius:11px;color:var(--navy);font-size:17px;font-weight:800;min-width:110px;padding:11px 17px;display:flex;align-items:center;justify-content:center;gap:9px}footer .nav-btn svg{width:21px;height:21px;stroke:currentColor;stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round}.footer-center{text-align:center;color:var(--muted);font-size:14px;line-height:1.5}.footer-center strong{color:var(--navy);font-size:15px}.notice{background:#183b5e;color:white;font-size:16px;font-weight:800;padding:12px 20px;border-radius:10px;position:fixed;left:50%;bottom:72px;transform:translate(-50%,12px);opacity:0;pointer-events:none;transition:.2s;z-index:20;box-shadow:0 5px 20px #193a5e33}.notice.show{opacity:1;transform:translate(-50%,0)}.spark{position:fixed;pointer-events:none;z-index:19;width:10px;height:10px;border-radius:3px;animation:celebrate .7s ease-out forwards}@keyframes celebrate{0%{opacity:1;transform:translate(0,0) rotate(0deg)}100%{opacity:0;transform:translate(var(--x),var(--y)) rotate(180deg)}}@keyframes shake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+.modal-bg{position:fixed;inset:0;background:#0b223b88;z-index:50;display:grid;place-items:center;padding:20px}.modal-bg[hidden]{display:none}.modal{width:min(420px,100%);background:white;border-radius:18px;padding:24px;box-shadow:0 20px 70px #0002}.modal h2{margin:0 0 10px;color:var(--navy);font-size:22px}.modal p{line-height:1.6;color:var(--muted)}.modal-actions{display:flex;gap:10px;justify-content:flex-end}.modal button{border:1px solid #bed0df;background:#fff;padding:10px 18px;border-radius:9px;color:var(--navy);font-weight:800}.modal button.danger{background:#a64139;color:white;border-color:#a64139}
+@media(min-width:900px) and (min-height:600px){.app{height:100dvh;overflow:hidden}.scrollbody{max-height:none}.columns{min-height:0}.overview{flex:1;max-height:none}}
+@media(max-width:899px){.columns{grid-template-columns:1fr}.scrollbody{max-height:60dvh}.overview{max-height:none}.body-text{min-height:250px}.map-list{grid-template-columns:1fr}.track{display:none}.pane-head{padding:13px 15px}.activity-body{padding:15px}.body-text{padding:15px 18px}.brand small{font-size:10px}.logo{width:39px;height:39px}.header-button{padding:7px 9px;font-size:13px}.progress-info{font-size:12px}.progress-info b{font-size:17px}.book-title span{display:block;margin-left:0;font-size:13px}.timeline button{min-width:92px}.footer-center{font-size:12px}}
+@media(max-width:520px){header{gap:7px;padding:12px}.header-right{gap:5px}.header-button .long{display:none}.brand{gap:8px}.brand h1{font-size:17px}.progress-info b{font-size:16px}.pane-head h2{font-size:17px}.tool{font-size:12px;padding:6px 8px}.evidence-item{font-size:16px}.sentence{font-size:20px}.blank-field{font-size:19px}.page-location{font-size:12px}.title-mask{font-size:23px}footer .nav-btn{min-width:86px;font-size:15px;padding:10px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.001s!important;transition-duration:.001s!important}}
+
+/* The supplied baseball poster is reused as a sprite: the original photograph is unchanged. */
+header{background:linear-gradient(105deg,#14365c 0%,#204d7c 60%,#14365c 100%);gap:16px}
+@media(min-width:831px){header{padding-top:8px;padding-bottom:8px}}
+.team-strip{display:flex;align-items:center;justify-content:center;gap:clamp(8px,.9vw,13px);min-width:0;flex:1;overflow:hidden;padding:2px 4px}
+.team-tile,.cheer-mascot{display:block;flex:none;background-image:url("assets/g-2f7fff26e3878746.webp");background-repeat:no-repeat;background-size:240px 300px;background-position:calc(-48px * var(--col,0)) calc(-123px - 105px * var(--row,0));width:48px;height:72px;border-radius:8px;background-color:#fafafa;box-shadow:0 2px 7px #102c4e50}
+.team-0{--col:0;--row:0}.team-1{--col:1;--row:0}.team-2{--col:2;--row:0}.team-3{--col:3;--row:0}.team-4{--col:4;--row:0}
+.team-5{--col:0;--row:1}.team-6{--col:1;--row:1}.team-7{--col:2;--row:1}.team-8{--col:3;--row:1}.team-9{--col:4;--row:1}
+.footer-cheer{display:flex;align-items:center;justify-content:center;gap:15px;min-width:0}
+.cheer-mascot{height:49px;background-position:calc(-48px * var(--col,0)) calc(-146px - 105px * var(--row,0));border-radius:10px;box-shadow:0 2px 7px #183b5e14;border:1px solid #dce6ef}
+.footer-cheer.celebrating .cheer-mascot{animation:mascot-cheer .7s ease-in-out;box-shadow:0 0 0 3px #9bdfc5}
+@keyframes mascot-cheer{0%,100%{transform:translateY(0)}30%{transform:translateY(-9px) rotate(-6deg)}65%{transform:translateY(-3px) rotate(6deg)}}
+@media(max-width:1280px){.team-strip{gap:8px}}
+@media(max-width:1220px){.team-strip{gap:10px}.team-strip .team-tile:nth-child(n+9){display:none}}
+@media(max-width:1080px){.team-strip{gap:8px}.team-strip .team-tile:nth-child(n+6){display:none}}
+@media(max-width:830px){.team-strip{display:none}}
+@media(max-width:520px){.footer-cheer{gap:5px}.cheer-mascot{width:38px;height:40px;background-size:190px 237.5px;background-position:calc(-38px * var(--col,0)) calc(-115px - 83px * var(--row,0))}}
+@media(prefers-reduced-motion:reduce){.footer-cheer.celebrating .cheer-mascot{animation:none}}
+</style>
+</head>
+<body>
+<div class="app">
+<header><div class="brand"><div class="logo" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 6c-3-2-6-2-10-1v14c4-1 7-1 10 1 3-2 6-2 10-1V5c-4-1-7-1-10 1zm0 0v14"/><path d="M5 9h4m6 0h4M5 13h4m6 0h4"/></svg></div><div><small>THEJARAM 독서인지</small><h1>생각 잇기</h1></div></div><div class="team-strip" aria-hidden="true"><span class="team-tile team-0"></span><span class="team-tile team-1"></span><span class="team-tile team-2"></span><span class="team-tile team-3"></span><span class="team-tile team-4"></span><span class="team-tile team-5"></span><span class="team-tile team-6"></span><span class="team-tile team-7"></span><span class="team-tile team-8"></span><span class="team-tile team-9"></span></div><div class="header-right"><div class="progress-info"><b id="progressNum">0</b> / 12 <div class="track"><i id="progressBar"></i></div></div><button id="sound" class="header-button" title="효과음 켜기 또는 끄기">소리 켜짐</button><button id="reset" class="header-button">처음부터</button></div></header>
+<main>
+<div class="workbook"><div class="book-title">소리 질러, 운동장 <span>3. 첫 만남</span></div><div class="page-location" id="pageLocation"></div></div>
+<nav class="timeline" id="timeline" aria-label="문단 이동"></nav>
+<div id="workspace" class="columns">
+<section class="pane" aria-label="본문">
+<div class="pane-head"><h2><span class="page-num" id="pageNum">1</span></h2><div class="toolbar" id="toolbar">
+<button class="tool active" data-tool="read" title="본문을 읽고 스크롤하기"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h12M4 18h15"/></svg>읽기</button>
+<button class="tool" data-tool="underline" title="펜슬 또는 손가락으로 밑줄 긋기"><svg viewBox="0 0 24 24"><path d="m7 17 10-10 3 3-10 10H7v-3zM4 22h16M15 9l3 3"/></svg>밑줄</button>
+<button class="tool" data-tool="highlight" title="펜슬 또는 손가락으로 형광펜 표시"><svg viewBox="0 0 24 24"><path d="m8 14 9-9 4 4-9 9-4-4zm0 0-3 4v2h2l5-2M3 22h10"/></svg>형광펜</button>
+<button class="tool" data-tool="erase" title="끌어서 본문 표시 지우기"><svg viewBox="0 0 24 24"><path d="m5 12 8-8 7 7-9 9H8l-5-5 2-3zM8 9l8 8M11 20h10"/></svg>지우개</button>
+<button class="tool font-size" id="fontMinus" aria-label="글씨 작게">가−</button><button class="tool font-size" id="fontPlus" aria-label="글씨 크게">가+</button>
+</div></div><div class="scrollbody" id="readingScroll"><article class="body-text" id="reading" aria-label="문단 본문"></article></div></section>
+<section class="pane" aria-label="학습 활동">
+<div class="pane-head activity-head"><h2>생각 연결하기</h2><div class="step-dots" id="stepDots" aria-label="문제 진행 상황"></div></div><div class="scrollbody" id="activityScroll"><div class="activity-body" id="activity"></div></div></section>
+</div>
+<section id="overview" class="overview" hidden aria-label="전체 문단의 의미 구조"></section>
+<footer><button id="prev" class="nav-btn"><svg viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></svg>이전</button><div class="footer-cheer" id="footerCheer"><span id="cheerLeft" class="cheer-mascot team-0" aria-hidden="true"></span><div class="footer-center"><strong id="footStatus"></strong><div>정답을 쓰고 Enter를 누르세요.</div></div><span id="cheerRight" class="cheer-mascot team-5" aria-hidden="true"></span></div><button id="next" class="nav-btn">이후<svg viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></button></footer>
+</main></div>
+<div class="notice" id="notice" role="status"></div>
+<div class="modal-bg" id="resetModal" hidden><div class="modal" role="dialog" aria-modal="true" aria-labelledby="resetTitle"><h2 id="resetTitle">처음부터 다시 할까요?</h2><p>완성한 답과 제목, 본문에 표시한 밑줄과 형광펜이 모두 지워집니다.</p><div class="modal-actions"><button id="cancelReset">취소</button><button id="confirmReset" class="danger">다시 시작</button></div></div></div>
+<script>
+const Q=(kind,evidence,parts,answers)=>({kind,evidence,parts,answers});
+const D=[
+{
+ title:"첫 만남",titleHint:"첫 ＿＿",titleAlt:["첫 만남","두 아이의 첫 만남","김동해와 공희주의 첫 만남","김동해와 여자애의 첫 만남"],
+ text:`“너, 연습 안 하고 뭐 하냐?”
+
+김동해가 뒤를 돌아다봤다. 계단 세 칸 위에 어떤 여자애가 앉아 있었다. 모르는 얼굴이었다. 딴 사람한테 묻는 건가 싶어 주위를 둘러봤지만 계단 근처에는 김동해밖에 없었다.
+
+헛둘, 헛둘, 헛둘.
+
+저 멀리서 야구부원들이 운동장을 세 바퀴째 돌고 있었다. 김동해가 여자애에게 물었다.
+
+“너, 나 아냐?”
+
+“이름은 모르지만, 야구부잖아.”
+
+“이제 아니야.”`,
+ qs:[
+ Q("정보 통합",["김동해는 여자애의 얼굴을 처음 보았다.","여자애는 김동해의 이름을 몰랐다.","여자애는 김동해가 야구부원이라는 사실을 알고 있었다."],["두 아이는 서로 잘 ","지만, 여자애는 김동해가 ","이었다는 것을 알고 있었다."],[["모르","알지 못하","알지 못했"],["야구부원"]]),
+ Q("한 문장 요약",["여자애는 김동해에게 연습하지 않는 이유를 물었다.","김동해는 이전에 야구부원이었다.","김동해는 이제 야구부원이 아니라고 대답했다."],["여자애는 김동해가 ","에 참여하지 않아서 김동해에게 ","을 걸었다."],[["야구부 연습","연습","야구 연습"],["말"]])
+ ]},
+{
+ title:"야구를 좋아하는 두 아이",titleHint:"＿＿를 좋아하는 두 ＿＿",titleAlt:["야구를 좋아하는 두 아이","야구를 좋아하는 아이들","두 아이의 공통 관심사","야구를 좋아하는 김동해와 공희주","야구가 좋은 두 아이"],
+ text:`김동해가 다시 몸을 돌려 운동장을 바라보았다. 여자애가 계단 세 칸을 단숨에 뛰어내려 김동해 옆으로 다가왔다.
+
+“그만뒀어?”
+
+“어.”
+
+“왜?”
+
+“감독님이 나만 보면 혈압 오른대서. 자꾸 혈압 오르면 위험하잖아.”
+
+여자애는 고개를 두어 번 주억이더니 김동해랑 멀지 않은 곳에 털썩 주저앉았다.
+
+“아, 야구하고 싶다.”
+
+순간 김동해는 자기 귀를 의심했다. 여자애가 야구하고 싶다고 말하는 걸 태어나 처음 들었기 때문이다. 체육 시간에도 여자애들은 ‘힘들어요, 더워요, 그만하면 안 돼요?’ 같은 말만 했다. 김동해가 여자애를 슬쩍 보았다. 여자애는 김동해보다 덩치가 좀 컸고 야구 모자를 삐딱하게 눌러 쓰고 있었다. 물론 김동해도 야구 모자를 쓰고 있었다. 김동해는 씻을 때하고 잠잘 때만 모자를 벗었다.
+
+“너, 야구 좋아하냐?”
+
+김동해가 물었다.
+
+“야구를 어떻게 안 좋아할 수가 있냐?”`,
+ qs:[
+ Q("정보 통합",["여자애가 야구를 하고 싶다고 말했다.","두 아이 모두 야구 모자를 쓰고 있었다.","김동해는 씻거나 잘 때만 야구 모자를 벗었다.","여자애는 야구를 어떻게 안 좋아할 수가 있느냐고 말했다."],["두 아이는 모두 ","를 매우 ","."],[["야구"],["좋아한다","좋아했다","사랑한다"]]),
+ Q("한 문장 요약",["여자애가 야구를 하고 싶다고 말했다.","김동해는 여자애의 말에 놀랐다.","김동해는 여자애에게 야구를 좋아하는지 물었다."],["김동해는 여자애가 ","를 하고 싶다고 말해서 여자애에게 야구를 ","하는지 물었다."],[["야구"],["좋아"]])
+ ]},
+{
+ title:"함께 캐치볼 하기",titleHint:"함께 ＿＿＿ 하기",titleAlt:["함께 캐치볼 하기","함께 캐치볼하기","캐치볼을 하는 두 아이","두 아이의 캐치볼","캐치볼 하기","함께 야구하기"],
+ text:`여자애가 어이없다는 표정을 지었다. 김동해가 풋 웃었다. 맞는 말이었다.
+
+“캐치볼 할래? 나 공 있는데.”
+
+진짜 야구공은 아니지만 김동해 가방 속에는 공이 하나 있다. 매일 가지고 다니는 테니스공이다.
+
+“진짜? 완전 좋아.”
+
+여자애가 벌떡 일어섰다. 둘은 앞서거니 뒤서거니 계단을 뛰어 내려갔다.
+
+헛둘, 헛둘.
+
+야구부원들이 운동장을 네 바퀴째 돌고 있었다. 김동해와 여자애는 운동장 구석에 자리를 잡고 서로 멀찌가니 떨어져 섰다. 공을 만지작거리던 김동해가 소리쳐 물었다.
+
+“근데 너 이름이 뭐냐?”
+
+김동해의 공이 포물선을 그리며 날아갔다. 역시나 예의 바른 공은 여자애의 두 손에 쏙 감기며 떨어졌다. 여자애가 맞받아 소리치며 공을 던졌다.
+
+“나? 공희주우우우!”
+
+김동해가 눈을 휘둥그레 떴다. 여자애의 공이 무서운 속도로 날아오고 있었다.`,
+ qs:[
+ Q("정보 통합",["김동해가 여자애에게 캐치볼을 하자고 했다.","여자애는 좋다며 벌떡 일어섰다.","두 아이는 함께 운동장으로 뛰어가 공을 주고받았다.","서로 이름을 묻고 대답했다."],["두 아이는 ","를 통해 서로 ","지기 시작했다."],[["야구"],["가까워","친해"]]),
+ Q("한 문장 요약",["김동해는 가방에 테니스공을 가지고 있었다.","김동해가 여자애에게 캐치볼을 하자고 했다.","두 아이는 운동장에서 공을 주고받았다."],["김동해는 야구를 좋아하는 여자애와 함께 야구를 하기 위해 ","으로 ","을 했다."],[["테니스공","공"],["캐치볼"]])
+ ]},
+{
+ title:"야구 실력의 차이",titleHint:"야구 ＿＿의 ＿＿",titleAlt:["야구 실력의 차이","야구 실력 차이","두 아이의 야구 실력 차이","두 아이의 실력 차이","실력 차이"],
+ text:`그날 이후, 둘은 매일 방과 후에 같이 캐치볼을 했다. 김동해 엄마는 김동해가 아직 야구부원인 줄 알았고, 공희주 엄마는 공희주가 당연히 학원에 있는 줄 알았다.
+
+그런데 시간이 갈수록 둘의 얼굴이 점점 심각해졌다. 김동해는 공희주가 공을 던지려고 폼을 잡기만 해도 심장이 벌렁벌렁 뛰었다. 날아온 공 대부분을 놓쳐서 헉헉대며 운동장을 뛰어다녔고, 어쩌다 가까스로 공을 받고 나면 매 맞은 것처럼 손바닥이 얼얼했다.
+
+공희주는 또 공희주대로 김동해의 공이 날아올 때마다 한 손으로 받을까 두 손으로 받을까 고민에 빠졌다. 한 손으로 받자니 김동해가 자존심 상할까 걱정이 됐고, 그렇다고 두 손으로 받으려니 너무 시시해서 하품이 나왔다.`,
+ qs:[
+ Q("정보 통합",["김동해는 공희주의 공을 기다릴 때 심장이 벌렁벌렁 뛰었다.","김동해는 날아오는 공을 대부분 놓쳤다.","김동해가 공을 받으면 손바닥이 얼얼했다.","공희주는 김동해의 공을 두 손으로 받는 것이 시시했다."],["공희주는 김동해보다 야구 ","이 ","."],[["실력","능력"],["뛰어나다","좋다","높다","낫다"]]),
+ Q("또 다른 의미 통합",["김동해 엄마는 김동해가 야구부원인 줄 알았다.","공희주 엄마는 공희주가 학원에 있는 줄 알았다.","두 아이는 방과 후 매일 함께 캐치볼을 했다."],["두 아이의 엄마는 아이들이 방과 후에 무엇을 하는지 정확히 ","."],[["모른다","몰랐다","알지 못한다","알지 못했다"]]),
+ Q("한 문장 요약",["김동해는 공희주의 공을 받기 힘들어했다.","공희주는 김동해의 공을 너무 쉽게 받았다.","캐치볼을 할수록 둘의 얼굴이 심각해졌다."],["김동해와 공희주는 야구 실력에 ","가 있어서 캐치볼을 하면서 각자 ","을 느꼈다."],[["차이","격차"],["어려움","불편함","고민"]])
+ ]},
+{
+ title:"기존 야구부의 훈련",titleHint:"기존 야구부의 ＿＿",titleAlt:["기존 야구부의 훈련","야구부의 훈련","야구부 훈련","야구부의 훈련 분위기","엄격한 야구부 훈련"],
+ text:`잠깐 쉬려고 정글짐에 올라갔을 때였다. 어느 틈에 맨 꼭대기까지 기어 올라간 공희주가 저 아래 운동장을 내려다보았다. 운동장에서는 야구부원들이 방망이를 휘두르며 타격 자세를 익히고 있었다.
+
+“야, 이놈들아. 하체를 움직이란 말이다, 하체를!”
+
+“뒷다리에 무게를 실으라고 몇 번을 말하냐, 이 덜떨어진 놈들아!”
+
+감독님 목소리가 쩌렁쩌렁 울렸다. 야구부 훈련은 원래 야단맞는 걸로 시작해서 야단맞는 걸로 끝났다. 감독님은 호통을 쳐야만 애들이 운동을 열심히 한다고 굳게 믿는 듯했다.`,
+ qs:[
+ Q("정보 통합",["감독님은 하체를 움직이라고 소리쳤다.","감독님은 야구부원에게 심한 말을 했다.","훈련은 야단맞는 것으로 시작하고 야단맞는 것으로 끝났다."],["기존 야구부는 감독님이 ","하고 강압적으로 훈련하는 곳이다."],[["엄격"]]),
+ Q("한 문장 요약",["감독님은 아이들에게 계속 호통을 쳤다.","감독님은 호통을 쳐야 아이들이 운동을 열심히 한다고 믿는 듯했다."],["야구부 감독님은 아이들이 운동을 "," 하게 하려고 야구부원들에게 계속 ","을 쳤다."],[["열심히"],["호통","큰소리"]])
+ ]},
+{
+ title:"새로운 야구부 만들기",titleHint:"새로운 ＿＿＿ 만들기",titleAlt:["새로운 야구부 만들기","새로운 야구부 제안","야구부 만들기","새 야구부 만들기","새로운 야구부를 만들자"],
+ text:`공희주가 정글짐 중간에 매달려 있는 김동해를 굽어보며 물었다.
+
+“야, 우리도 야구부 만들래?”
+
+김동해가 고개를 위로 꺾어 공희주 쪽을 올려다봤다. 햇빛 때문에 눈이 좀 부셨다.
+
+“뭘 만들자고?”
+
+“야구부! 야구하고 싶은 애들 모아서 그냥 편 갈라 시합하는 거야.”
+
+공희주가 문득 정글짐 꼭대기에서 내려오기 시작했다. 원숭이처럼 팔을 척척 휘두르며 몇 칸을 내려오더니 한참 높은 곳에서 망설임 없이 풀쩍 뛰어내렸다.
+
+김동해의 입이 헤벌어졌다. 마음 같아서는 박수라도 쳐 주고 싶었지만, 두 손을 다 놓으면 위험할 것 같아서 그만두었다. 대신 발을 신중하게 골라 디디며 천천히 밑으로 내려왔다.
+
+“애들을 어떻게 모을 건데?”
+
+김동해가 손을 코에 대고 킁킁대며 물었다. 손바닥에서 쇠 냄새 같은 게 났다.
+
+“종이에 써서 붙이면 되지. 야구부 모집! 분명 하고 싶은 애들이 있을 거야.”
+
+김동해가 얼른 고개를 끄덕였다. 공희주 말이 맞는 것 같았다. 야구를 하고 싶어도 못 하는 애가 벌써 여기 두 명이나 있으니까.`,
+ qs:[
+ Q("정보 통합",["공희주는 야구하고 싶은 아이들을 모으자고 했다.","편을 갈라 시합하자고 했다.","야구를 하고 싶어도 못 하는 아이가 이미 두 명 있었다."],["두 아이는 야구를 좋아하는 아이들이 ","롭게 야구를 즐길 수 있는 ","을 만들고 싶어 한다."],[["자유"],["모임","야구부"]]),
+ Q("또 다른 의미 통합",["공희주는 먼저 야구부를 만들자고 제안했다.","공희주는 높은 곳에서 망설임 없이 뛰어내렸다.","공희주는 벽보를 붙이자고 제안했다."],["공희주는 ","적이고 ","한 성격이다."],[["적극","능동"],["대담","용감","과감"]]),
+ Q("또 다른 의미 통합",["김동해는 아이들을 어떻게 모을지 물었다.","두 손을 놓으면 위험할 것 같아서 박수를 치지 않았다.","발을 신중하게 디디며 천천히 내려왔다."],["김동해는 ","하고 ","스러운 성격이다."],[["신중","차분"],["조심"]]),
+ Q("한 문장 요약",["공희주는 야구하고 싶은 아이들을 모으자고 했다.","편을 갈라 자유롭게 시합하고 싶었다.","공희주는 김동해에게 야구부를 만들자고 했다."],["공희주는 아이들과 자유롭게 야구를 하기 위해 김동해에게 새로운 ","를 만들자고 ","했다."],[["야구부","운동부"],["제안","말"]])
+ ]},
+{
+ title:"야구부 모집 벽보",titleHint:"야구부 모집 ＿＿",titleAlt:["야구부 모집 벽보","누구나 참여할 수 있는 야구부","야구부 모집","모집 벽보 붙이기","야구부 벽보 붙이기"],
+ text:`다음 날 아침, 김동해와 공희주는 아이들이 실내화를 제일 많이 갈아 신는 교문 쪽 현관 유리문에다 벽보를 한 장 붙였다. 스케치북을 뜯어서 급히 만든 벽보였다.
+
+【야구부 모집】
+야구하고 싶은 사람
+수업 끝나고 운동장으로 오세요.
+매일 편 갈라 야구합니다.
+그냥 노는 겁니다.
+추신 : 여자 남자 누구나 대환영
+
+맨 마지막 줄에 있는 ‘여자 남자 누구나 대환영’은 막판에 공희주가 우겨서 써넣었다. 이 야구부도 남탕 야구부인 줄 알고, 오고 싶은데 못 오는 여자애들이 있을까 봐 그랬다.`,
+ qs:[
+ Q("정보 통합",["야구하고 싶은 사람이라면 모집 대상이다.","매일 편을 갈라 야구하고 그냥 노는 것이다.","여자 남자 누구나 대환영이라고 썼다."],["새 야구부는 성별에 관계없이 ","나 즐겁게 ","할 수 있는 모임이다."],[["누구"],["참여","가입"]]),
+ Q("한 문장 요약",["김동해와 공희주는 야구를 같이 할 아이들이 필요했다.","스케치북으로 벽보를 만들었다.","아이들이 많이 지나는 현관 유리문에 벽보를 붙였다."],["김동해와 공희주는 함께 야구할 아이들을 ","기 위해 현관 유리문에 모집 ","를 붙였다."],[["모으","모집하"],["벽보","포스터"]])
+ ]},
+{
+ title:"교장 선생님과 학교 규칙",titleHint:"교장 선생님과 학교 ＿＿",titleAlt:["교장 선생님과 학교 규칙","교장 선생님의 제지","교장 선생님과 규칙","학교 규칙","벽보를 막는 교장 선생님"],
+ text:`김동해가 네 모서리에 붙인 테이프를 손바닥으로 꾹꾹 누르고 있는데, 어디선가 까랑까랑한 목소리가 들렸다.
+
+“이 벽보는 여기 못 붙인다.”
+
+언제 왔는지 할머니 교장 선생님이 뒤에 딱 버티고 서 있었다. 몸집은 자그마해도 눈매가 꼿꼿해서 누구라도 교장 선생님 앞에만 서면 잘못한 것도 없이 지레 풀이 죽었다.
+
+“왜 못 붙여요?”
+
+공희주는 예외였다. 공희주는 어지간해선 기죽는 법이 없는 아이다.
+
+“도장이 없는 벽보는 붙일 수 없다.”
+
+학교 안에 벽보를 붙이고 싶은 사람은 먼저 학교 도장을 받아야 한다고 했다.
+
+“그런 말 들어 본 적 없는데요.”
+
+공희주가 두 주먹을 꾹 움켜쥐었다.
+
+“그럼 지금부터 잘 들어라. 벽보를 붙이려면 도장을 받아야 한다. 그게 규칙이다.”
+
+교장 선생님이 공희주 주먹을 마땅찮게 쏘아보자 김동해가 서둘러 공손한 목소리로 물었다.
+
+“저, 그런데 도장은 누구한테 받아야 하나요?”
+
+“도장은 도장 담당 선생님한테 받으면 된다.”
+
+“누가 도장 담당 선생님인데요?”
+
+“어디 보자…….”
+
+교장 선생님이 윗옷 주머니에서 수첩을 하나 꺼내 이리저리 들춰 보았다.
+
+“옳거니, 6학년 1반 선생님이 도장 담당이시구나.”`,
+ qs:[
+ Q("정보 통합",["교장 선생님은 도장이 없는 벽보를 붙이지 못하게 했다.","도장은 반드시 담당 선생님에게 받아야 한다고 했다.","수첩을 꺼내 담당 선생님을 확인했다."],["교장 선생님은 정해진 ","과 절차를 중요하게 생각한다."],[["규칙","규정"]]),
+ Q("한 문장 요약",["학교 도장이 없는 벽보는 붙일 수 없었다.","도장 담당 선생님은 6학년 1반 선생님이었다.","교장 선생님은 담당 선생님에게 도장을 받으라고 했다."],["교장 선생님은 학교 ","에 따라 도장이 없는 벽보를 붙일 수 없어서 두 아이에게 담당 선생님의 ","을 받으라고 했다."],[["규칙","규정"],["도장"]])
+ ]},
+{
+ title:"서두르다 오히려 늦어짐",titleHint:"서두르다 오히려 ＿＿＿",titleAlt:["서두르다 오히려 늦어짐","빨리 가려다가 늦어진 두 아이","빨리 가려다 늦어짐","계단에서의 지체","서두르다가 늦어짐","계단에서 늦어진 두 아이"],
+ text:`김동해와 공희주가 동시에 얼굴을 찌푸렸다. 6학년 교실들은 5층 건물 꼭대기에 있고, 거기까지 가서 도장을 받고 내려오면 1교시 시작종이 칠 시간이었다. 그러면 아무도 이 벽보를 못 보고 교실로 들어가 버리게 된다.
+
+“그냥 교장 선생님이 여기다 사인해 주시면 안 돼요?”
+
+공희주가 목소리를 좀 누여 물었다. 공희주 말을 듣고 김동해도 찌푸렸던 얼굴을 슬그머니 폈다. 교장 선생님이 학교에서 제일 높은 선생님이니까, 대신 사인을 하면 될 것 같았다. 하지만 교장 선생님은 단호히 고개를 내저었다.
+
+“안 된다.”
+
+“왜요?”
+
+공희주가 다시 주먹을 꽉 쥐었다.
+
+“그게 규칙이니까.”
+
+교장 선생님은 그 말만 남기고 또박또박 또박또박 규칙적인 발소리를 내며 사라졌다.
+
+김동해와 공희주는 빨리 가려고 계단을 훌쩍훌쩍 두 칸씩 오르다 지나가는 선생님들한테 두 번 지적을 받고 세 번 야단을 맞았다. 그러느라 한 칸씩 올라가는 것보다 시간이 더 오래 걸렸다. 겨우겨우 5층까지 올라갔을 때 딩동댕 딩동댕 1교시 시작종이 울렸다.`,
+ qs:[
+ Q("정보 통합",["도장 담당 선생님의 교실은 5층에 있었다.","두 아이는 빨리 가려고 계단을 두 칸씩 올라갔다.","선생님들에게 두 번 지적받고 세 번 야단을 맞았다.","5층에 도착했을 때 수업 시작종이 울렸다."],["두 아이는 서둘러 시간을 줄이려 했지만 오히려 시간이 더 "," 걸렸다."],[["오래","많이"]]),
+ Q("또 다른 의미 통합",["공희주는 교장 선생님에게 대신 사인해 달라고 부탁했다.","교장 선생님은 단호히 고개를 내저었다.","교장 선생님은 그게 규칙이라고 대답했다."],["교장 선생님은 자신이 학교에서 가장 높은 사람이어도 ","을 지키려 한다."],[["규칙","규정","절차"]]),
+ Q("한 문장 요약",["두 아이는 수업 전에 도장을 받으려고 했다.","계단을 두 칸씩 올라갔다.","선생님들에게 야단을 맞아 오히려 늦어졌다."],["김동해와 공희주는 수업 전에 도장을 받으려고 계단을 두 칸씩 올랐지만 선생님들에게 ","을 맞아 오히려 ","."],[["야단","꾸중","지적"],["늦어졌다","늦었다","시간이 더 걸렸다"]])
+ ]},
+{
+ title:"계속 실패하는 도장 받기",titleHint:"계속 실패하는 ＿＿ 받기",titleAlt:["계속 실패하는 도장 받기","도장 받기 실패","반복되는 실패","도장 받기의 어려움","도장을 받지 못하는 두 아이","도장 받기"],
+ text:`“쉬는 시간에 와라.”
+
+6학년 1반 선생님이 교실 문을 탁 닫고 들어갔다.
+
+1교시 쉬는 시간에 다시 올라갔더니, 6학년 1반 선생님이 복도를 급히 걸어가고 있었다. “선생니임!” 하고 불러도 못 듣고 2층까지 비척비척 내려간 선생님은 남자 선생님 화장실로 쏙 들어가 버렸다. 김동해와 공희주는 혹시라도 선생님을 놓칠까 봐 화장실 앞에 서서 계속 기다렸다. 그런데 아무리 기다려도 선생님이 나오지 않았다. 아무래도 똥을 누는 것 같았다. 딩동댕 딩동댕 2교시 시작종이 울렸다.
+
+2교시 쉬는 시간에는 아예 갈 수가 없었다. 김동해 반 체육 수업이 너무 늦게 끝나서 둘이 만나자마자 딩동댕 딩동댕 3교시 시작종이 울렸다. 3교시 쉬는 시간에도 갈 수가 없었다. 공희주가 수업 시간에 장난치다 걸려서 그 벌로 담임 선생님 심부름을 가야 했다. “금방 올게, 기다려.” 하고 교무실로 뛰어간 공희주는 딩동댕 딩동댕 4교시 시작종이 울리도록 오지 않았다.
+
+둘은 점심시간이 되어서야 6학년 1반 선생님을 다시 만날 수 있었다. 공희주가 선생님 책상 위에다 벽보를 착 펼쳤다.`,
+ qs:[
+ Q("정보 통합",["1교시 시작 전: 수업이 시작되어 만날 수 없었다.","1교시 쉬는 시간: 선생님이 화장실에서 나오지 않았다.","2교시 쉬는 시간: 김동해의 체육 수업이 늦게 끝났다.","3교시 쉬는 시간: 공희주가 심부름을 갔다."],["여러 가지 "," 상황 때문에 두 아이는 계속 ","을 받지 못했다."],[["방해","어려운","곤란한"],["도장"]]),
+ Q("또 다른 의미 통합",["두 아이는 수업이 시작되자 쉬는 시간에 다시 찾아갔다.","선생님이 화장실에 들어가자 앞에서 기다렸다.","여러 번 만나는 데 실패했지만 점심시간에 다시 찾아갔다."],["두 아이는 여러 번 실패해도 ","하지 않고 계속 도전했다."],[["포기","단념"]]),
+ Q("한 문장 요약",["두 아이는 벽보에 도장을 받으려고 했다.","여러 번 선생님을 찾아갔지만 계속 만나지 못했다.","점심시간에 6학년 1반 선생님을 만났다."],["김동해와 공희주는 벽보에 ","을 받으려고 여러 번 선생님을 찾았지만 계속 만나지 못하다가 ","에야 만났다."],[["도장"],["점심시간","점심 시간"]])
+ ]},
+{
+ title:"벽보 내용 수정",titleHint:"벽보 내용 ＿＿",titleAlt:["벽보 내용 수정","김동해의 해결 방법","새로운 문제와 해결","벽보 수정","벽보를 고친 김동해","규칙을 지키는 방법"],
+ text:`“도장 찍어 주세요.”
+
+“오, 야구부 모집 벽보로구나. 그런데 어쩌지, 이건 안 되겠는데.”
+
+“왜요?”
+
+“야구부는 이미 있으니까.”
+
+“하나 더 있으면 안 돼요?”
+
+“똑같은 건 안 돼.”
+
+“왜요?”
+
+“그게 규칙이니까.”
+
+“말도 안 돼요!”
+
+공희주가 또 주먹을 꾹 쥐려는데, 김동해가 얼른 공손한 목소리로 물었다.
+
+“저, 선생님. 똑같지만 않으면 되나요?”
+
+“똑같은 건 안 되니까, 똑같지 않은 건 되겠지.”
+
+“그럼 이렇게 할게요.”
+
+김동해는 선생님한테 사인펜을 빌려 벽보에 글자를 몇 개 더 적어 넣었다.`,
+ qs:[
+ Q("정보 통합",["학교에 이미 야구부가 있었다.","똑같은 운동부를 만들 수 없다는 규칙이 있었다.","김동해는 똑같지 않으면 되는지 확인했다.","김동해는 벽보에 글자를 더 적었다."],["김동해는 규칙을 어기지 않으면서 새로운 야구부를 만들 수 있는 ","을 찾아냈다."],[["방법","해결책","해결 방법"]]),
+ Q("또 다른 의미 통합",["공희주는 두 주먹을 쥐려고 했다.","왜 안 되느냐고 물었다.","말도 안 된다고 했다."],["공희주는 자신의 ","을 직접적으로 표현한다."],[["불만","화","감정","생각","의견"]]),
+ Q("또 다른 의미 통합",["김동해는 공손한 목소리로 물었다.","똑같지만 않으면 되는지 확인했다.","벽보에 새로운 글자를 적었다."],["김동해는 ","을 통해 문제의 해결 방법을 찾는다."],[["질문","대화","생각"]]),
+ Q("한 문장 요약",["이미 학교에 야구부가 있었다.","똑같은 운동부는 만들 수 없다는 규칙이 있었다.","김동해는 사인펜을 빌려 벽보에 글자를 더 적었다."],["김동해는 기존 야구부와 똑같으면 안 된다는 규칙을 지키기 위해 ","에 새로운 ","를 적어 넣었다."],[["벽보","포스터"],["글자","말","단어"]])
+ ]},
+{
+ title:"막 야구부의 탄생",titleHint:"막 야구부의 ＿＿",titleAlt:["막 야구부의 탄생","막 야구부 탄생","도장 받기 성공","막 야구부 모집 허락","도장 받기 성공","막 야구부 모집"],
+ text:`6학년 1반 선생님이 벽보를 다시 받아 들더니 잠깐 생각에 잠겼다.
+
+“음, 비슷하긴 하지만 똑같지는 않구나. 그러면 운동부를 새로 만들 수 있다는 규칙이 있는지 볼까?”
+
+6학년 1반 선생님이 서랍에서 교장 선생님 것과 똑같이 생긴 수첩을 꺼내 뒤적뒤적하였다.
+
+“아! 여기 있구나.”
+
+“그럼 되나요?”
+
+“물론이지. 자, 도장 찍어 주마. 꾹!”
+
+김동해와 공희주는 도장이 찍힌 벽보를 들고 1층 현관으로 바람처럼 달려 내려갔다.
+
+【막 야구부 모집】
+막 야구하고 싶은 사람
+수업 끝나고 운동장으로 오세요.
+매일 편 갈라 막 야구합니다.
+그냥 막 노는 겁니다.
+추신 : 여자 남자 누구나 막 대환영`,
+ qs:[
+ Q("정보 통합",["김동해가 벽보에 ‘막’이라는 글자를 추가했다.","선생님은 기존 야구부와 똑같지 않다고 인정했다.","새 운동부를 만들 수 있다는 규칙을 찾았다.","선생님이 벽보에 도장을 찍어 주었다."],["두 아이는 학교 규칙을 지키면서 막 야구부 모집 ","을 받는 데 성공했다."],[["허락","허가","승인"]]),
+ Q("한 문장 요약",["막 야구부는 기존 야구부와 똑같지 않았다.","새 운동부를 만들 수 있다는 규칙이 있었다.","6학년 1반 선생님이 벽보에 도장을 찍었다."],["6학년 1반 선생님은 새 운동부를 만들 수 있다는 ","이 있어서 막 야구부 벽보에 ","을 찍어 주었다."],[["규칙","규정"],["도장"]])
+ ]}
+];
+
+</script>
+<script>
+(()=>{"use strict";
+const $=s=>document.getElementById(s);
+const key="thejaram-thinking-bridge-ball-v1";
+const initial=()=>({page:0,readingSize:21,sound:true,pages:D.map(()=>({answers:{},drafts:{},title:"",titleDraft:"",marks:{},hints:{}}))});
+let S=initial();try{const saved=JSON.parse(localStorage.getItem(key)||"null");if(saved?.pages?.length===D.length){S={...S,...saved};S.pages=S.pages.map(p=>({answers:{},drafts:{},title:"",titleDraft:"",marks:{},hints:{},...p}));}}catch(e){}
+let page=Math.max(0,Math.min(D.length,Number(S.page)||0)),step=0,mode="read",busy=false,drag=null,toastTimer,transitionTimer,audioContext;
+const normalize=v=>String(v??"").normalize("NFC").replace(/[\s.,!?·…"'“”‘’~:;()\-]/g,"").trim();
+const matches=(v,alts)=>alts.some(a=>normalize(a)===normalize(v));
+const titleBlankWords=d=>Array.from(d.titleHint.matchAll(/＿+/g),m=>d.title.slice(m.index,m.index+m[0].length));
+const titleAnswer=(v,d)=>{
+ const clean=normalize(v).replace(/[\/／|，、]/g,"");
+ if(!clean)return "";
+ if(clean===normalize(d.title)||clean===normalize(titleBlankWords(d).join("")))return d.title;
+ return matches(v,d.titleAlt)?v.trim():"";
+};
+const save=()=>{S.page=page;try{localStorage.setItem(key,JSON.stringify(S))}catch(e){}};
+const completed=i=>!!S.pages[i].title;
+const getStep=i=>{const p=S.pages[i];const found=D[i].qs.findIndex((_,j)=>!p.answers[j]);return found===-1?D[i].qs.length:found};
+const E=(tag,cls,txt)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(txt!==undefined)e.textContent=txt;return e};
+const clear=e=>e.replaceChildren();
+const svgArrow='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v16m-6-6 6 6 6-6"/></svg>';
+function setMascots(i){
+ const n=Math.max(0,Math.min(i,D.length-1));
+ $("cheerLeft").className="cheer-mascot team-"+(n%10);
+ $("cheerRight").className="cheer-mascot team-"+((n+5)%10);
+}
+function setProgress(){
+ const count=S.pages.filter(p=>p.title).length;$("progressNum").textContent=count;$("progressBar").style.width=(count/D.length*100)+"%";
+ $("sound").textContent=S.sound?"소리 켜짐":"소리 꺼짐";
+ document.documentElement.style.setProperty("--reading",S.readingSize+"px");
+}
+function timeline(){
+ const el=$("timeline");clear(el);
+ D.forEach((d,i)=>{
+  const b=E("button",(completed(i)?"done ":"")+(page===i?"current":""));b.type="button";b.setAttribute("aria-label",(i+1)+"문단 "+(S.pages[i].title||"제목 미완성"));
+  if(page===i)b.setAttribute("aria-current","step");
+  b.append(E("strong","",i+1),E("span",S.pages[i].title?"":"empty",S.pages[i].title||""));
+  b.addEventListener("click",()=>go(i));el.append(b);
+ });
+ const b=E("button","overview-tab "+(page===D.length?"current":""));b.type="button";b.append(E("strong","","✓"),E("span","","전체 구조"));b.addEventListener("click",()=>go(D.length));el.append(b);
+ requestAnimationFrame(()=>{const current=el.querySelector(".current");if(current){el.scrollLeft=Math.max(0,current.offsetLeft-el.offsetLeft-el.clientWidth/2+current.offsetWidth/2)}});
+}
+function renderReading(){
+ const d=D[page],p=S.pages[page],article=$("reading");clear(article);
+ $("pageNum").textContent=page+1;
+ const fragment=document.createDocumentFragment();const chars=Array.from(d.text);
+ chars.forEach((c,i)=>{if(c==="\n"){fragment.append(document.createTextNode("\n"));return}const span=E("span","ch",c);span.dataset.i=i;const m=p.marks[i]||0;if(m)span.classList.add(m===3?"mark-b":m===1?"mark-u":"mark-h");fragment.append(span)});
+ article.append(fragment);
+ setMode(mode);$("readingScroll").scrollTop=0;
+}
+function setMode(m){mode=m;$("reading").classList.toggle("inking",m!=="read");document.querySelectorAll("[data-tool]").forEach(b=>{b.classList.toggle("active",b.dataset.tool===m);b.setAttribute("aria-pressed",b.dataset.tool===m?"true":"false")})}
+function renderSteps(){
+ const el=$("stepDots");clear(el);
+ const p=S.pages[page],d=D[page];for(let i=0;i<=d.qs.length;i++){const isDone=i===d.qs.length?!!p.title:!!p.answers[i];const b=E("button","step-dot"+(isDone?" done":"")+(i===step?" now":""));b.type="button";b.style.border="none";b.style.padding="0";b.style.minWidth="10px";b.setAttribute("aria-label",i===d.qs.length?"제목 만들기":(i+1)+"번 문제");b.title=i===d.qs.length?"제목 만들기":(i+1)+"번 문제";b.disabled=i>getStep(page)&&!isDone;b.onclick=()=>{if(busy)return;step=i;renderActivity()};el.append(b)}
+}
+function setHint(btn, box, text, hintIndex){const p=S.pages[page];box.textContent="정답 힌트: "+text;box.hidden=true;btn.onclick=()=>{box.hidden=!box.hidden;btn.textContent=box.hidden?"힌트 보기":"힌트 닫기";if(!box.hidden){p.hints[hintIndex]=true;save();}}}
+function makeHeader(kind,num,total){const row=E("div","question-meta");row.append(E("span","q-label",kind),E("span","q-count",num+" / "+total));return row}
+function evidenceList(items){const list=E("div","evidence");items.forEach((v,i)=>{const r=E("div","evidence-item");r.append(E("span","letter",String.fromCharCode(65+i)),E("div","",v));list.append(r)});return list}
+function sentenceOf(q,ans){return q.parts.map((t,i)=>t+(i<ans.length?ans[i]:"")).join("")}
+function summaryBox(i){const d=D[i],p=S.pages[i],n=d.qs.length-1,answer=p.answers[n];const el=E("div","summarized");el.append(E("b","","완성한 한 문장 요약"),E("div","",answer?sentenceOf(d.qs[n],answer):"아직 한 문장 요약을 완성하지 않았습니다."));return el}
+function renderActivity(){
+ const el=$("activity"),d=D[page],p=S.pages[page];clear(el);renderSteps();$("activityScroll").scrollTop=0;
+ if(step===d.qs.length){renderTitle(el,d,p);return}
+ const q=d.qs[step],done=!!p.answers[step],currentStep=step;
+ el.append(makeHeader(q.kind,step+1,d.qs.length+1),E("h3","","본문 속 정보"),evidenceList(q.evidence));
+ const arrow=E("div","connector");arrow.innerHTML=svgArrow;el.append(arrow);
+ const form=E("form","answer-card"+(done?" correct":""));form.noValidate=true;
+ const top=E("div","answer-heading"),hint=E("button","hint-btn","힌트 보기");hint.type="button";top.append(E("strong","","정보를 종합해 문장 완성하기"),hint);form.append(top);
+ const sent=E("div","sentence");const fields=[];const defaults=done?p.answers[step]:p.drafts[step]||[];
+ q.parts.forEach((t,i)=>{sent.append(document.createTextNode(t));if(i<q.answers.length){const inp=E("input","blank-field");inp.type="text";inp.autocomplete="off";inp.spellcheck=false;inp.setAttribute("autocapitalize","off");inp.setAttribute("enterkeyhint",i===q.answers.length-1?"done":"next");inp.setAttribute("aria-label",(i+1)+"번째 빈칸");inp.value=defaults[i]||"";inp.style.width=Math.min(210,Math.max(56,(q.answers[i][0].length+0.9)*22))+"px";inp.maxLength=60;inp.disabled=done;inp.addEventListener("input",()=>{inp.classList.remove("invalid");p.drafts[currentStep]=fields.map(x=>x.value);save()});fields.push(inp);sent.append(inp);}});
+ form.append(sent);const hintBox=E("div","hint-box");setHint(hint,hintBox,q.answers.map(a=>a[0]).join("  /  "),step);form.append(hintBox);
+ const feedback=E("div","feedback"+(done?" good":""),done?"정답입니다. 잘했어요!":"빈칸에 알맞은 말을 쓰고 Enter를 누르세요.");feedback.setAttribute("aria-live","polite");form.append(feedback);el.append(form);
+ if(done){hint.disabled=true;return}
+ const submit=()=>{
+  if(busy||page>=D.length||step!==currentStep)return;
+  const vals=fields.map(x=>x.value.trim());
+  const empty=vals.findIndex(v=>!v);if(empty!==-1){fields[empty].focus();feedback.textContent="빈칸을 모두 채워 주세요.";return}
+  const wrong=vals.map((v,i)=>!matches(v,q.answers[i]));
+  if(wrong.some(Boolean)){wrong.forEach((w,i)=>fields[i].classList.toggle("invalid",w));form.classList.add("error");setTimeout(()=>form.classList.remove("error"),350);feedback.className="feedback bad";feedback.textContent="본문 속 단서를 다시 읽어 보세요.";fields[wrong.indexOf(true)].focus();return}
+  p.answers[currentStep]=vals;delete p.drafts[currentStep];save();
+  fields.forEach(f=>f.disabled=true);hint.disabled=true;form.classList.add("correct");feedback.className="feedback good";feedback.textContent="정답! 생각을 잘 연결했어요.";success(form);busy=true;
+  transitionTimer=setTimeout(()=>{busy=false;step=currentStep+1;renderActivity()},780);
+ };
+ form.addEventListener("submit",e=>{e.preventDefault();submit()});fields.forEach(f=>f.addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.isComposing&&e.keyCode!==229){e.preventDefault();submit()}}));
+}
+function titleMask(d){
+ const el=E("div","title-mask");el.setAttribute("aria-label",d.titleHint.replace(/＿/g,"＿ "));
+ for(const part of d.titleHint.split(/(＿+)/)){
+  if(!part)continue;
+  if(!/^＿+$/.test(part)){el.append(document.createTextNode(part));continue}
+  const group=E("span","title-slots");group.setAttribute("aria-hidden","true");
+  for(const _ of part){group.append(E("span","title-slot"))}el.append(group)
+ }
+ return el;
+}
+function renderTitle(el,d,p){
+ el.append(makeHeader("제목 만들기",d.qs.length+1,d.qs.length+1),summaryBox(page));
+ const form=E("form","answer-card"+(p.title?" correct":""));form.noValidate=true;
+ const top=E("div","answer-heading"),hint=E("button","hint-btn","힌트 보기");hint.type="button";top.append(E("strong","","이 문단을 짧은 제목으로 정리해요"),hint);form.append(top,titleMask(d));
+ const input=E("input","title-input");input.type="text";input.placeholder="빈칸 단어 또는 제목 전체";input.setAttribute("aria-label","문단 제목");input.autocomplete="off";input.spellcheck=false;input.setAttribute("enterkeyhint","done");input.value=p.title||p.titleDraft||"";input.maxLength=100;input.disabled=!!p.title;input.oninput=()=>{p.titleDraft=input.value;input.classList.remove("invalid");save()};form.append(input);
+ const hintBox=E("div","hint-box");setHint(hint,hintBox,d.title,"title");form.append(hintBox);const feedback=E("div","feedback"+(p.title?" good":""),p.title?"제목을 완성했어요!":"밑줄의 글자 수를 참고해 빈칸의 단어만 쓰거나 제목 전체를 적어 보세요.");feedback.setAttribute("aria-live","polite");form.append(feedback);el.append(form);
+ if(p.title){hint.disabled=true;return}
+ const i=page;const submit=()=>{
+  if(busy||i!==page)return;const v=input.value.trim();if(!v){input.focus();return}
+  const resolved=titleAnswer(v,d);if(!resolved){input.classList.add("invalid");feedback.className="feedback bad";feedback.textContent="핵심 내용을 떠올려 보세요. 힌트도 볼 수 있어요.";input.focus();return}
+  p.title=resolved;input.value=resolved;delete p.titleDraft;save();input.disabled=true;hint.disabled=true;form.classList.add("correct");feedback.textContent="잘했어요! 제목을 완성했습니다.";feedback.className="feedback good";
+  setProgress();timeline();renderSteps();success(form);busy=true;
+  transitionTimer=setTimeout(()=>{busy=false;go(i+1)},1000);
+ };
+ form.addEventListener("submit",e=>{e.preventDefault();submit()});input.addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.isComposing&&e.keyCode!==229){e.preventDefault();submit()}});
+}
+function overview(){
+ const el=$("overview");clear(el);const count=S.pages.filter(p=>p.title).length;
+ el.append(E("h2","","전체 문단의 의미 구조"),E("p","overview-intro",count===D.length?"완성한 제목과 한 문장 요약을 차례로 읽으며 전체 이야기를 떠올려 보세요.":"제목과 요약을 완성하면 아래에 차례대로 모입니다. 문단을 누르면 다시 공부할 수 있어요."));
+ if(count===D.length){const banner=E("div","overview-complete");banner.append(E("span","completion-icon","✓"),E("strong","","12개 문단의 의미 구조 완성!"));el.append(banner)}
+ const list=E("div","map-list");D.forEach((d,i)=>{const p=S.pages[i],a=p.answers[d.qs.length-1],b=E("button","map-item"+(p.title?"":" unfinished"));const content=E("div");content.append(E("h3","",p.title||"제목 미완성"),E("p","",a?sentenceOf(d.qs[d.qs.length-1],a):"한 문장 요약을 완성해 보세요."));b.append(E("span","map-num",i+1),content);b.onclick=()=>go(i);list.append(b)});el.append(list);el.scrollTop=0;
+}
+function go(i){
+ if(i<0||i>D.length)return;
+ if(transitionTimer){clearTimeout(transitionTimer);transitionTimer=null}
+ busy=false;cancelDrag();page=i;save();setProgress();setMascots(i);timeline();
+ const onOverview=i===D.length;$("workspace").hidden=onOverview;$("workspace").style.display=onOverview?"none":"";$("overview").hidden=!onOverview;
+ $("prev").disabled=i===0;$("next").disabled=onOverview;
+ $("pageLocation").textContent=onOverview?"전체 정리":(i+1)+" / "+D.length+" 문단";$("footStatus").textContent=onOverview?"완성한 의미 구조":(i+1)+"번째 문단";
+ if(onOverview)overview();else{step=getStep(i);renderReading();renderActivity()}
+}
+function playSound(){if(!S.sound)return;try{audioContext ||= new(window.AudioContext||window.webkitAudioContext)();if(audioContext.state==="suspended")audioContext.resume();const t=audioContext.currentTime;[660,880,1100].forEach((f,i)=>{let o=audioContext.createOscillator(),g=audioContext.createGain();o.type="sine";o.frequency.value=f;o.connect(g);g.connect(audioContext.destination);const a=t+i*.07;g.gain.setValueAtTime(0,a);g.gain.linearRampToValueAtTime(.075,a+.012);g.gain.exponentialRampToValueAtTime(.001,a+.16);o.start(a);o.stop(a+.17)})}catch(e){}}
+function success(el){playSound();const cheer=$("footerCheer");cheer.classList.remove("celebrating");void cheer.offsetWidth;cheer.classList.add("celebrating");setTimeout(()=>cheer.classList.remove("celebrating"),750);const r=el.getBoundingClientRect();for(let i=0;i<15;i++){const spark=E("i","spark");spark.style.left=(r.left+r.width*.65)+"px";spark.style.top=(r.top+Math.min(60,r.height*.4))+"px";spark.style.background=["#34a682","#4d9fe2","#f1ba41","#87c9b2"][i%4];const angle=(i/15)*Math.PI*2;spark.style.setProperty("--x",Math.cos(angle)*(60+Math.random()*65)+"px");spark.style.setProperty("--y",Math.sin(angle)*(40+Math.random()*65)+"px");document.body.append(spark);setTimeout(()=>spark.remove(),800)}}
+function notify(t){const n=$("notice");n.textContent=t;n.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>n.classList.remove("show"),1700)}
+function charAt(x,y){
+ const direct=document.elementFromPoint(x,y)?.closest?.("[data-i]");if(direct&&$("reading").contains(direct))return Number(direct.dataset.i);
+ // Find the nearest character when the pen crosses a line gap.
+ const nodes=$("reading").querySelectorAll(".ch");let nearest=-1,dist=Infinity;
+ for(const n of nodes){const r=n.getBoundingClientRect();if(!r.width||!r.height)continue;const dx=x<r.left?r.left-x:x>r.right?x-r.right:0;const dy=y<r.top?r.top-y:y>r.bottom?y-r.bottom:0;const score=dx*dx+dy*dy*8;if(score<dist){dist=score;nearest=Number(n.dataset.i)}}return nearest;
+}
+function paintPreview(a,b,m){const start=Math.min(a,b),end=Math.max(a,b);$("reading").querySelectorAll(".ch").forEach(n=>{n.classList.remove("preview-h","preview-u","preview-e");const i=Number(n.dataset.i);if(i>=start&&i<=end)n.classList.add(m==="highlight"?"preview-h":m==="underline"?"preview-u":"preview-e")})}
+function clearPreview(){$("reading").querySelectorAll(".preview-h,.preview-u,.preview-e").forEach(n=>n.classList.remove("preview-h","preview-u","preview-e"))}
+function cancelDrag(){drag=null;clearPreview()}
+const reader=$("reading");
+reader.addEventListener("pointerdown",e=>{if(mode==="read"||page>=D.length||e.button!==0)return;const i=charAt(e.clientX,e.clientY);if(i<0)return;e.preventDefault();drag={id:e.pointerId,start:i,end:i,mode};try{reader.setPointerCapture(e.pointerId)}catch(_){}paintPreview(i,i,mode)});
+reader.addEventListener("pointermove",e=>{if(!drag||e.pointerId!==drag.id)return;e.preventDefault();const i=charAt(e.clientX,e.clientY);if(i<0||drag.end===i)return;drag.end=i;paintPreview(drag.start,i,drag.mode)});
+reader.addEventListener("pointerup",e=>{if(!drag||e.pointerId!==drag.id)return;const p=S.pages[page],a=Math.min(drag.start,drag.end),b=Math.max(drag.start,drag.end),m=drag.mode;reader.querySelectorAll(".ch").forEach(n=>{const i=Number(n.dataset.i);if(i<a||i>b)return;let v=p.marks[i]||0;v=m==="erase"?0:m==="underline"?v|1:v|2;if(v)p.marks[i]=v;else delete p.marks[i];n.classList.remove("mark-b","mark-u","mark-h");if(v)n.classList.add(v===3?"mark-b":v===1?"mark-u":"mark-h")});cancelDrag();save();try{reader.releasePointerCapture(e.pointerId)}catch(_){}});
+reader.addEventListener("pointercancel",cancelDrag);
+document.querySelectorAll("[data-tool]").forEach(b=>b.onclick=()=>{setMode(b.dataset.tool);if(mode!=="read")notify(mode==="underline"?"밑줄을 그을 글자를 끌어 보세요.":mode==="highlight"?"강조할 글자를 끌어 보세요.":"지울 표시 위를 끌어 보세요.")});
+$("fontMinus").onclick=()=>{S.readingSize=Math.max(17,S.readingSize-1);setProgress();save()};$("fontPlus").onclick=()=>{S.readingSize=Math.min(30,S.readingSize+1);setProgress();save()};
+$("prev").onclick=()=>go(page-1);$("next").onclick=()=>go(page+1);
+$("sound").onclick=()=>{S.sound=!S.sound;setProgress();save();if(S.sound)playSound()};
+$("reset").onclick=()=>{$("resetModal").hidden=false;$("cancelReset").focus()};$("cancelReset").onclick=()=>{$("resetModal").hidden=true};$("confirmReset").onclick=()=>{S=initial();mode="read";$("resetModal").hidden=true;go(0)};document.addEventListener("keydown",e=>{if(e.key==="Escape")$("resetModal").hidden=true});
+go(page);
+})();
+
+</script>
+</body></html>
