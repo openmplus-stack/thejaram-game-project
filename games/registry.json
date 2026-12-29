@@ -313,6 +313,12 @@
       "title": "THEJARAM 지구 읽기 ㅣ 체코",
       "description": "초등학교 6학년 수준의 글과 사진, 지도, 문장 연습과 카를교와 프라하 성 색칠하기로 체코의 지리·역사·문화 정보를 찾아 정리하는 독서인지 학습 앱입니다.",
       "status": "published"
+    },
+    {
+      "slug": "earth-reading-denmark",
+      "title": "THEJARAM 지구 읽기 ㅣ 덴마크",
+      "description": "초등학교 6학년 수준의 글과 사진, 지도, 문장 연습과 뉘하운 항구의 집들 색칠하기로 덴마크의 지리·역사·문화 정보를 찾아 정리하는 독서인지 학습 앱입니다.",
+      "status": "published"
     }
   ]
 }
