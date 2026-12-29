@@ -301,6 +301,12 @@
       "title": "감자꽃 ㅣ 시 읽기와 낱말 찾기",
       "description": "감자꽃의 시구를 듣고 세 낱말 중 알맞은 낱말을 찾아 시를 완성하는 학습 앱입니다.",
       "status": "published"
+    },
+    {
+      "slug": "earth-reading-sweden",
+      "title": "THEJARAM 지구 읽기 ㅣ 스웨덴",
+      "description": "초등학교 6학년 수준의 글과 사진, 지도, 문장 연습과 스톡홀름 시청사 색칠하기로 스웨덴의 지리·역사·문화 정보를 찾아 정리하는 독서인지 학습 앱입니다.",
+      "status": "published"
     }
   ]
 }
