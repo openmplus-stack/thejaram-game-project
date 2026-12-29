@@ -1,0 +1,17 @@
+{
+  "slug": "potato-flower",
+  "title": "감자꽃 ㅣ 시 읽기와 낱말 찾기",
+  "description": "감자꽃의 시구를 듣고 세 낱말 중 알맞은 낱말을 찾아 시를 완성하는 학습 앱입니다.",
+  "status": "published",
+  "build": "20261229-153316",
+  "wordpress": {
+    "createDraft": false,
+    "excerpt": "시를 듣고 낱말을 선택하며 감자꽃의 시구를 익힙니다.",
+    "keywords": [
+      "독서인지",
+      "시읽기",
+      "동시",
+      "낱말찾기"
+    ]
+  }
+}
