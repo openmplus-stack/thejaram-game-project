@@ -325,6 +325,12 @@
       "title": "THEJARAM 지구 읽기 ㅣ 핀란드",
       "description": "초등학교 6학년 수준의 글과 사진, 지도, 문장 연습과 헬싱키 대성당 색칠하기로 핀란드의 지리·역사·문화 정보를 찾아 정리하는 독서인지 학습 앱입니다.",
       "status": "published"
+    },
+    {
+      "slug": "earth-reading-greece",
+      "title": "THEJARAM 지구 읽기 ㅣ 그리스",
+      "description": "초등학교 6학년 수준의 글과 사진, 지도, 문장 연습과 아크로폴리스 파르테논 신전 색칠하기로 그리스의 지리·역사·문화 정보를 찾아 정리하는 독서인지 학습 앱입니다.",
+      "status": "published"
     }
   ]
 }
