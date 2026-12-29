@@ -349,6 +349,12 @@
       "title": "THEJARAM 지구 읽기 ㅣ 노르웨이",
       "description": "초등학교 6학년 수준의 글과 사진, 지도, 문장 연습과 보르군드 목조 교회 색칠하기로 노르웨이의 지리·역사·문화 정보를 찾아 정리하는 독서인지 학습 앱입니다.",
       "status": "published"
+    },
+    {
+      "slug": "earth-reading-poland",
+      "title": "THEJARAM 지구 읽기 ㅣ 폴란드",
+      "description": "초등학교 6학년 수준의 글과 사진, 지도, 문장 연습과 바벨 성 색칠하기로 폴란드의 지리·역사·문화 정보를 찾아 정리하는 독서인지 학습 앱입니다.",
+      "status": "published"
     }
   ]
 }
