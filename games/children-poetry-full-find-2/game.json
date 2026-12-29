@@ -1,0 +1,17 @@
+{
+  "slug": "children-poetry-full-find-2",
+  "title": "THEJARAM 시 읽기 | 동시 전문 찾기 2권 여름밤과 가을",
+  "description": "여름밤과 가을을 주제로 한 동시 10편을 듣고 낱말을 순서대로 찾아 시 전문을 완성하는 학습 앱입니다.",
+  "status": "published",
+  "build": "20261230-000547",
+  "wordpress": {
+    "createDraft": false,
+    "excerpt": "동시를 들으며 낱말을 찾아 시 전문을 완성합니다.",
+    "keywords": [
+      "독서인지",
+      "느린학습자",
+      "동시",
+      "낱말찾기"
+    ]
+  }
+}
