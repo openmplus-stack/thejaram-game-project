@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>THEJARAM 손 모양 따라하기</title>
+<meta name="description" content="메트로놈 박자에 맞춰 0부터 5까지 손 모양을 따라 하는 학습 앱입니다. 왼손·오른손 순서 학습과 무작위 연습, 양손을 서로 다르게 움직이는 연습을 지원합니다.">
+<style>
+:root{--ink:#142c45;--muted:#60758b;--blue:#226ac4;--blue-dark:#1957a6;--green:#138378;--line:#dbe5ec;--paper:#f3f7fb}
+*{box-sizing:border-box}body{margin:0;font-family:"Pretendard","Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;color:var(--ink);background:var(--paper);min-height:100dvh;display:flex;flex-direction:column}button,input{font:inherit}button{cursor:pointer;touch-action:manipulation;font-weight:750;border:0}button:focus-visible,input:focus-visible{outline:3px solid #f5b446;outline-offset:4px}
+.app{width:min(1260px,100%);padding:20px 24px 16px;margin:auto;display:flex;flex-direction:column;gap:15px;min-height:100dvh}
+header{display:flex;justify-content:space-between;align-items:center;gap:14px}.brand{font-size:13px;letter-spacing:.16em;color:var(--blue);font-weight:900;margin-bottom:3px}h1{font-size:clamp(24px,3vw,35px);letter-spacing:-.055em;margin:0;line-height:1.15}.sound{background:white;border:1px solid var(--line);border-radius:12px;padding:11px 16px;color:var(--ink);white-space:nowrap;min-height:44px}
+.mode-area{display:grid;grid-template-columns:2fr 3fr;gap:12px}.mode-group{border:1px solid var(--line);padding:10px;border-radius:16px;background:white}.group-label{display:block;margin:0 0 7px 4px;font-size:14px;font-weight:850;color:var(--muted)}.mode-row{display:flex;gap:7px}.mode{flex:1;min-width:0;border:1px solid #dce5ee;background:#f7f9fc;color:var(--ink);border-radius:10px;padding:13px 7px;min-height:46px;font-size:clamp(13px,1.7vw,17px);line-height:1.3}.mode.selected{background:var(--blue);color:white;border-color:var(--blue);box-shadow:0 3px 6px #226ac425}.mode:hover:not(.selected){background:#e8f0fa}
+.stage{display:grid;grid-template-columns:1fr 1fr;gap:12px;flex:1;min-height:0}.hand-card{min-width:0;background:white;border:2px solid #cfe0f4;border-radius:22px;display:flex;flex-direction:column;align-items:center;overflow:hidden;position:relative;transition:border-color .1s}.hand-card.right{border-color:#cde6df}.hand-card.inactive{border-color:#e1e7ed;background:#edf2f7}.card-top{width:100%;display:flex;align-items:center;justify-content:center;gap:10px;padding:12px;background:#eaf3ff;color:#1f5ba6}.right .card-top{background:#e5f5ef;color:#116d62}.inactive .card-top{background:#e3eaf1;color:#697e91}.card-top strong{font-size:clamp(21px,3.2vw,30px);letter-spacing:-.04em}.side-mark{border-radius:8px;width:30px;height:30px;display:grid;place-items:center;background:#226ac4;color:white;font-size:16px;font-weight:900}.right .side-mark{background:var(--green)}.inactive .side-mark{background:#879bad}
+.hand-space{flex:1;width:100%;display:flex;align-items:center;justify-content:center;min-height:0;position:relative;padding:5px 12px}.sprite{width:min(100%, 45vh, 420px);aspect-ratio:1;overflow:hidden;position:relative;isolation:isolate}.sprite img{position:absolute;width:363.63636%;height:257.272727%;max-width:none;pointer-events:none;user-select:none;display:block}.inactive .sprite{display:none}.rest{display:none;text-align:center;font-size:clamp(16px,2.3vw,24px);color:#6b8092;font-weight:750;line-height:1.5}.inactive .rest{display:block}.hand-number{font-size:clamp(21px,3.2vw,32px);font-weight:900;color:#1f5ba6;margin:0 0 14px;min-height:1.2em;line-height:1.2}.right .hand-number{color:#116d62}.inactive .hand-number{visibility:hidden}.hand-card.beat:not(.inactive){border-color:#4386dc}.right.beat:not(.inactive){border-color:#2caa97}
+.controls{background:#fff;border:1px solid var(--line);border-radius:18px;padding:13px 16px 14px;display:grid;grid-template-columns:1fr auto;gap:9px 24px;align-items:center}.tempo{min-width:0}.tempo-top{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:6px}.tempo-title{font-weight:850;font-size:16px}.tempo-reading{display:flex;align-items:baseline;gap:7px;white-space:nowrap}.bpm{font-size:29px;line-height:1;font-weight:900;font-variant-numeric:tabular-nums;color:var(--blue)}.unit{font-size:12px;font-weight:750;color:var(--muted)}.seconds{font-size:13px;color:var(--muted)}.slider-area{display:flex;align-items:center;gap:10px}.slider-area span{color:var(--muted);font-weight:700;font-size:13px;white-space:nowrap}.range{width:100%;height:32px;appearance:none;background:transparent;cursor:grab;touch-action:pan-y;margin:0}.range::-webkit-slider-runnable-track{height:9px;border-radius:10px;background:linear-gradient(to right,var(--blue) 0 var(--pos),#e3ebf4 var(--pos) 100%)}.range::-moz-range-track{height:9px;border-radius:10px;background:#e3ebf4}.range::-webkit-slider-thumb{appearance:none;width:28px;height:28px;margin-top:-9.5px;border-radius:50%;background:white;border:4px solid var(--blue);box-shadow:0 2px 6px #16334c35}.range::-moz-range-thumb{width:20px;height:20px;border:4px solid var(--blue);background:white;border-radius:50%}
+.buttons{display:flex;gap:8px;align-items:center}.start{background:var(--blue);color:white;font-size:19px;border-radius:13px;min-width:170px;min-height:60px;padding:12px 18px;box-shadow:0 3px 0 var(--blue-dark)}.start.running{background:#d76b30;box-shadow:0 3px 0 #af4e20}.reset{background:#edf3f9;border:1px solid #dae5ee;color:#324f68;border-radius:12px;min-width:48px;min-height:60px;padding:10px 14px;font-size:16px}.beat-track{grid-column:1/-1;height:6px;background:#e7edf4;border-radius:6px;overflow:hidden}.beat-fill{height:100%;background:var(--blue);width:0%;border-radius:6px}.status{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;color:var(--muted);font-size:14px;font-weight:650}.status strong{color:#1c5d9c;font-variant-numeric:tabular-nums}.tag{display:flex;align-items:center;gap:7px}.dot{width:9px;height:9px;border-radius:50%;background:#9aabb9}.dot.running{background:#28ac86}
+@media(max-width:650px){.app{padding:12px 10px;gap:10px}.mode-area{grid-template-columns:1fr;gap:6px}.mode-group{padding:8px}.group-label{font-size:12px;margin-bottom:5px}.mode{padding:10px 4px}.stage{gap:7px;min-height:240px}.hand-card{border-radius:15px}.card-top{padding:9px;gap:5px}.side-mark{width:24px;height:24px;font-size:13px}.hand-space{padding:2px}.sprite{width:100%}.controls{grid-template-columns:1fr;gap:7px;padding:11px}.buttons{justify-content:stretch}.start{flex:1;min-height:48px}.reset{min-height:48px}.sound{font-size:13px;padding:8px 10px}.status{font-size:12px}.app{margin:0 auto}.hand-number{margin-bottom:8px}}
+@media(orientation:landscape) and (max-height:650px){.app{padding:9px 15px;gap:8px}.brand{font-size:10px}h1{font-size:23px}.group-label{font-size:12px;margin-bottom:4px}.mode-group{padding:6px}.mode{min-height:36px;padding:7px}.card-top{padding:6px}.card-top strong{font-size:21px}.side-mark{width:23px;height:23px}.hand-number{font-size:22px;margin-bottom:5px}.controls{padding:7px 12px;gap:5px 15px}.start,.reset{min-height:44px}.sprite{width:min(100%,36vh,420px)}.stage{min-height:155px}.status{font-size:12px}.range{height:25px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main class="app">
+<header><div><div class="brand">THEJARAM</div><h1>손 모양 따라하기</h1></div><button class="sound" id="sound" type="button" aria-pressed="true">소리 켜짐</button></header>
+<section class="mode-area" aria-label="학습 방식">
+<div class="mode-group"><span class="group-label">학습 · 순서대로</span><div class="mode-row"><button type="button" class="mode selected" data-mode="learnLeft" aria-pressed="true">왼손 학습</button><button type="button" class="mode" data-mode="learnRight" aria-pressed="false">오른손 학습</button></div></div>
+<div class="mode-group"><span class="group-label">연습 · 무작위</span><div class="mode-row"><button type="button" class="mode" data-mode="randomLeft" aria-pressed="false">왼손 랜덤</button><button type="button" class="mode" data-mode="randomRight" aria-pressed="false">오른손 랜덤</button><button type="button" class="mode" data-mode="both" aria-pressed="false">양손 다르게</button></div></div>
+</section>
+<section class="stage" aria-label="손 모양">
+<div class="hand-card left" id="leftCard"><div class="card-top"><span class="side-mark">L</span><strong>왼손</strong></div><div class="hand-space"><div class="sprite"><img id="leftImg" alt="왼손 손 모양" draggable="false"></div><div class="rest">왼손 쉬어요</div></div><div class="hand-number" id="leftNum">0</div></div>
+<div class="hand-card right inactive" id="rightCard"><div class="card-top"><span class="side-mark">R</span><strong>오른손</strong></div><div class="hand-space"><div class="sprite"><img id="rightImg" alt="오른손 손 모양" draggable="false"></div><div class="rest">오른손 쉬어요</div></div><div class="hand-number" id="rightNum">0</div></div>
+</section>
+<section class="controls" aria-label="메트로놈">
+<div class="tempo"><div class="tempo-top"><label class="tempo-title" for="tempo">메트로놈 속도</label><div class="tempo-reading"><span class="bpm" id="bpm">30</span><span class="unit">BPM</span><span class="seconds" id="seconds">2초에 한 번</span></div></div><div class="slider-area"><span>느리게</span><input id="tempo" class="range" type="range" min="10" max="120" step="5" value="30" aria-label="메트로놈 속도 BPM"><span>빠르게</span></div></div>
+<div class="buttons"><button type="button" class="start" id="start" aria-pressed="false">▶ 메트로놈 시작</button><button type="button" class="reset" id="reset">처음</button></div>
+<div class="beat-track" aria-hidden="true"><div class="beat-fill" id="beatFill"></div></div>
+<div class="status"><span class="tag"><span class="dot" id="dot"></span><span id="status">시작 버튼을 눌러 주세요.</span></span><span>따라하기 <strong id="count">0</strong>회</span></div>
+</section>
+</main>
+<script>
+"use strict";
+const LEFT="assets/g-a335ceace5777ca7.webp",RIGHT="assets/g-edb2982a405fe953.webp";
+const coordsL=[[145,128],[740,77],[1345,67],[155,730],[793,712],[1380,745]];
+const coordsR=[[145,128],[740,77],[1345,67],[155,730],[793,712],[1380,745]];
+const names=["주먹","검지 하나","두 손가락","엄지 포함 세 손가락","네 손가락","다섯 손가락"];
+const $=id=>document.getElementById(id);
+const leftImg=$("leftImg"),rightImg=$("rightImg");
+leftImg.src=LEFT;rightImg.src=RIGHT;
+let mode="learnLeft",bpm=30,playing=false,timer=null,flashTimer=null,soundOn=true,audioCtx=null,beatCount=0,sequence=0,left=0,right=1,lastBeat=0;
+const opts=[...document.querySelectorAll(".mode")];
+function show(side,num){const im=side==="left"?leftImg:rightImg;const [x,y]=(side==="left"?coordsL:coordsR)[num];im.style.left=(-x/550*100)+"%";im.style.top=(-y/550*100)+"%";im.alt=(side==="left"?"왼손":"오른손")+" "+names[num];$(side+"Num").textContent=num}
+function active(side){return mode==="both"||mode.toLowerCase().endsWith(side)}
+function draw(){for(const side of ["left","right"]){const visible=active(side);$(side+"Card").classList.toggle("inactive",!visible);$(side+"Card").querySelector(".sprite").setAttribute("aria-hidden",String(!visible));show(side,side==="left"?left:right)}$("count").textContent=beatCount}
+function choices(exclude){return [0,1,2,3,4,5].filter(x=>!exclude.includes(x))}
+function pick(exclude=[]){const v=choices(exclude);return v[Math.floor(Math.random()*v.length)]}
+function first(){sequence=0;left=0;right=0;if(mode==="randomLeft")left=pick();if(mode==="randomRight")right=pick();if(mode==="both"){left=pick();right=pick([left])}draw()}
+function advance(){if(mode.startsWith("learn")){sequence=(sequence+1)%6;if(active("left"))left=sequence;else right=sequence}else if(mode==="randomLeft")left=pick([left]);else if(mode==="randomRight")right=pick([right]);else{const previousRight=right;left=pick([left]);right=pick([previousRight,left])}}
+function wakeAudio(){if(!soundOn)return;try{const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;if(!audioCtx)audioCtx=new AC();if(audioCtx.state==="suspended")audioCtx.resume().catch(()=>{})}catch{}}
+function clickSound(){if(!soundOn||!audioCtx||audioCtx.state!=="running")return;try{const t=audioCtx.currentTime,o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type="sine";o.frequency.setValueAtTime(1050,t);o.frequency.exponentialRampToValueAtTime(620,t+.04);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.23,t+.003);g.gain.exponentialRampToValueAtTime(.0001,t+.07);o.connect(g);g.connect(audioCtx.destination);o.start(t);o.stop(t+.08)}catch{}}
+function interval(){return 60000/bpm}
+function progress(ms=interval()){const fill=$("beatFill");fill.style.transition="none";fill.style.width="0%";void fill.offsetWidth;fill.style.transition="width "+ms+"ms linear";fill.style.width="100%"}
+function schedule(ms){clearTimeout(timer);if(playing)timer=setTimeout(()=>tick(true),Math.max(10,ms))}
+function tick(next){if(!playing)return;if(next)advance();beatCount++;draw();lastBeat=performance.now();clickSound();clearTimeout(flashTimer);for(const card of document.querySelectorAll(".hand-card"))card.classList.add("beat");flashTimer=setTimeout(()=>document.querySelectorAll(".hand-card").forEach(c=>c.classList.remove("beat")),120);progress();schedule(interval())}
+function setPlaying(value){playing=value;const start=$("start");start.textContent=value?"Ⅱ 일시정지":"▶ 메트로놈 시작";start.classList.toggle("running",value);start.setAttribute("aria-pressed",String(value));$("dot").classList.toggle("running",value);$("status").textContent=value?"박자에 맞춰 손 모양을 따라 하세요.":beatCount?"일시정지 · 다시 시작할 수 있어요.":"시작 버튼을 눌러 주세요.";clearTimeout(timer);clearTimeout(flashTimer);if(!value){$("beatFill").style.transition="none";$("beatFill").style.width="0%";document.querySelectorAll(".hand-card").forEach(c=>c.classList.remove("beat"))}}
+function reset(){setPlaying(false);beatCount=0;first();$("status").textContent="시작 버튼을 눌러 주세요."}
+opts.forEach(btn=>btn.addEventListener("click",()=>{if(mode===btn.dataset.mode)return;mode=btn.dataset.mode;opts.forEach(b=>{const on=b===btn;b.classList.toggle("selected",on);b.setAttribute("aria-pressed",String(on))});reset()}));
+$("start").addEventListener("click",()=>{if(playing){setPlaying(false);return}wakeAudio();setPlaying(true);tick(beatCount>0)});
+$("reset").addEventListener("click",reset);
+$("sound").addEventListener("click",()=>{soundOn=!soundOn;$("sound").textContent=soundOn?"소리 켜짐":"소리 꺼짐";$("sound").setAttribute("aria-pressed",String(soundOn));if(soundOn)wakeAudio()});
+function tempoUpdate(){const old=interval();bpm=Number($("tempo").value);$("bpm").textContent=bpm;$("seconds").textContent=Number((60/bpm).toFixed(2))+"초에 한 번";$("tempo").style.setProperty("--pos",((bpm-10)/110*100)+"%");if(playing){const elapsed=performance.now()-lastBeat;const proportion=Math.min(1,elapsed/old);const remaining=Math.max(20,interval()*(1-proportion));lastBeat=performance.now()-interval()*proportion;const fill=$("beatFill");fill.style.transition="none";fill.style.width=(proportion*100)+"%";void fill.offsetWidth;fill.style.transition="width "+remaining+"ms linear";fill.style.width="100%";schedule(remaining)}}
+$("tempo").addEventListener("input",tempoUpdate);
+document.addEventListener("visibilitychange",()=>{if(document.hidden&&playing)setPlaying(false)});
+first();tempoUpdate();
+</script>
+</body>
+</html>
