@@ -765,6 +765,24 @@ body{
 #calcPractice input.correct{background:var(--green-bg);border-color:var(--green);color:var(--green-deep)}
 #calcPractice input.correct+.calc-answer-lines .calc-answer-line{background:var(--green)}
 #calcPractice [role=status]{font-size:inherit}
+</style><style>
+/* 하나의 입력 값은 유지하되 각 글자는 자신의 밑줄 칸에 직접 그린다. */
+#screen-2 .tanswer.slot-entry,#calcPractice .calc-answer.slot-entry{position:relative;min-width:0}
+#screen-2 .tanswer.slot-entry{min-height:60px}
+#calcPractice .calc-answer.slot-entry{min-height:54px}
+#screen-2 .tanswer.slot-entry .tin,#calcPractice .calc-answer.slot-entry input{position:absolute;inset:0;width:100%;height:100%;min-height:0;z-index:1;color:transparent!important;-webkit-text-fill-color:transparent!important;caret-color:transparent;box-sizing:border-box}
+#screen-2 .tanswer.slot-entry .answer-lines,#calcPractice .calc-answer.slot-entry .calc-answer-lines{position:relative;inset:auto;z-index:2;display:flex;flex-wrap:wrap;justify-content:flex-start;align-items:center;gap:clamp(3px,.65vw,8px);pointer-events:none;box-sizing:border-box}
+#screen-2 .tanswer.slot-entry .answer-lines{padding:5px 12px 7px;min-height:60px;font-size:clamp(17px,1.9vw,23px);font-weight:700;line-height:1.35}
+#calcPractice .calc-answer.slot-entry .calc-answer-lines{padding:4px 8px 7px;min-height:54px;gap:6px;font:inherit}
+#screen-2 .slot-entry .answer-line,#calcPractice .slot-entry .calc-answer-line{position:relative;display:flex;align-items:center;justify-content:center;flex:0 0 clamp(24px,3.1vw,42px);width:auto;min-width:0;height:40px;box-sizing:border-box;background:transparent!important;border-bottom:2px solid var(--line-strong);color:var(--ink);white-space:pre;line-height:1.35}
+#calcPractice .slot-entry .calc-answer-line{flex-basis:26px;height:36px}
+#screen-2 .trow.ok .slot-entry .answer-line,#calcPractice .slot-entry input.correct+.calc-answer-lines .calc-answer-line{border-bottom-color:var(--green);color:var(--green-deep)}
+#screen-2 .trow:not(.ok):not(.no) .slot-entry:focus-within .answer-line,#calcPractice .slot-entry:focus-within input:not(.wrong):not(.correct)+.calc-answer-lines .calc-answer-line{border-bottom-color:var(--navy)}
+#screen-2 .slot-entry .answer-line.slot-selected,#calcPractice .slot-entry .calc-answer-line.slot-selected{background:var(--highlight)!important}
+.slot-entry .slot-caret-before::before,.slot-entry .slot-caret-after::after{content:'';position:absolute;top:7px;bottom:7px;width:2px;background:var(--navy)}
+.slot-entry .slot-caret-before::before{left:2px}
+.slot-entry .slot-caret-after::after{right:2px}
+@media(max-width:760px){#screen-2 .tanswer.slot-entry .answer-lines{font-size:clamp(16px,3vw,21px)}}
 </style></head>
 <body>
 
@@ -948,6 +966,57 @@ body{
   </div>
 </div>
 
+<script>
+/* Native input for IME, paste, accessibility, keyboard and grading; visual cells are not separate inputs. */
+window.JaramLetterSlots = (function(){
+  const segmenter=typeof Intl.Segmenter==='function'?new Intl.Segmenter('ko',{granularity:'grapheme'}):null;
+  function chars(text,omitUnit){
+    const raw=String(text);
+    const segments=segmenter?Array.from(segmenter.segment(raw),x=>({text:x.segment,start:x.index,end:x.index+x.segment.length})):Array.from(raw).reduce((a,x)=>{const start=a.length?a[a.length-1].end:0;a.push({text:x,start,end:start+x.length});return a;},[]);
+    const visible=segments.filter(x=>!/[\s,]/u.test(x.text));
+    if(omitUnit&&visible.length&&visible[visible.length-1].text==='원') visible.pop();
+    return visible;
+  }
+  function attach(input,lines,expected,slotClass,omitUnit){
+    const wrapper=lines.parentElement;
+    const hintCount=Math.max(1,expected);
+    function render(){
+      const letters=chars(input.value,omitUnit);
+      const count=Math.max(hintCount,letters.length);
+      while(lines.children.length<count){const cell=document.createElement('span');cell.className=slotClass;lines.appendChild(cell);}
+      while(lines.children.length>count) lines.lastElementChild.remove();
+      const focused=document.activeElement===input&&!input.readOnly;
+      const start=input.selectionStart??input.value.length,end=input.selectionEnd??start;
+      const caret=letters.filter(x=>x.end<=start).length;
+      Array.from(lines.children).forEach((cell,i)=>{
+        const letter=letters[i];
+        cell.textContent=letter?letter.text:'';
+        cell.classList.toggle('slot-selected',!!(focused&&start!==end&&letter&&letter.start<end&&letter.end>start));
+        cell.classList.toggle('slot-caret-before',focused&&start===end&&caret<count&&i===caret);
+        cell.classList.toggle('slot-caret-after',focused&&start===end&&caret===count&&i===count-1);
+      });
+    }
+    wrapper.classList.add('slot-entry');
+    input.refreshLetterSlots=render;
+    ['input','compositionupdate','compositionend','focus','blur','keyup','select'].forEach(type=>input.addEventListener(type,render));
+    // Translate a tap on a visible cell into the corresponding native character offset.
+    input.addEventListener('click',e=>{
+      if(input.readOnly||!e.detail||input.selectionStart!==input.selectionEnd) return;
+      const cells=Array.from(lines.children);
+      const letters=chars(input.value,omitUnit);
+      const hit=cells.findIndex(cell=>{const r=cell.getBoundingClientRect();return e.clientX>=r.left&&e.clientX<=r.right&&e.clientY>=r.top&&e.clientY<=r.bottom;});
+      if(hit>=0){
+        const r=cells[hit].getBoundingClientRect(),letter=letters[hit];
+        const position=letter?(e.clientX<(r.left+r.right)/2?letter.start:letter.end):input.value.length;
+        input.setSelectionRange(position,position);
+      }
+      render();
+    });
+    render();
+  }
+  return {attach,chars};
+})();
+</script>
 <script>
 const DATA = {
   "id": "01",
@@ -1507,6 +1576,7 @@ const DATA = {
         }
         inp.setAttribute('aria-label', row.label + ' 답, 기준 ' + answerLength + '글자');
         answerBox.appendChild(inp); answerBox.appendChild(lines);
+        window.JaramLetterSlots.attach(inp, lines, answerLength, 'answer-line', false);
         main.appendChild(answerBox); main.appendChild(hb);
         const fb = document.createElement('p'); fb.className = 'tfb'; fb.setAttribute('role', 'status'); fb.setAttribute('aria-live', 'polite');
         const hint = document.createElement('p'); hint.className = 'thint'; hint.id = 'thint-' + ti; hint.hidden = true; hint.textContent = row.hint;
@@ -1543,7 +1613,7 @@ const DATA = {
     if (gradeWord(it.row.kind, raw)) {
       it.solved = true;
       row.classList.remove('no'); row.classList.add('ok');
-      inp.readOnly = true; inp.setAttribute('aria-invalid', 'false');
+      inp.readOnly = true; inp.setAttribute('aria-invalid', 'false'); if (inp.refreshLetterSlots) inp.refreshLetterSlots();
       playCorrectSound();
       fb.className = 'tfb ok'; fb.textContent = '✓ 정답이에요! 참 잘했어요.';
       updateTableProgress();
@@ -1565,7 +1635,7 @@ const DATA = {
       const row = $('.trow[data-ti="' + ti + '"]');
       const inp = $('.tin', row), fb = $('.tfb', row);
       row.classList.remove('ok', 'no');
-      inp.value = ''; inp.readOnly = false; inp.removeAttribute('aria-invalid');
+      inp.value = ''; inp.readOnly = false; inp.removeAttribute('aria-invalid'); if (inp.refreshLetterSlots) inp.refreshLetterSlots();
       fb.className = 'tfb'; fb.textContent = '';
       const hb = $('.hintToggle', row), hint = $('.thint', row);
       hint.hidden = true; hb.setAttribute('aria-expanded', 'false'); hb.textContent = '힌트 보기';
@@ -2020,6 +2090,7 @@ const DATA = {
 <script>
 document.querySelectorAll('#calcPractice form').forEach(function(f){
   var input=f.querySelector('input'),msg=f.querySelector('[role=status]'),composing=false;
+  window.JaramLetterSlots.attach(input,f.querySelector('.calc-answer-lines'),String(f.dataset.answer).length,'calc-answer-line',true);
   function check(){
     if(composing) return;
     var v=input.value.trim().replace(/[,\s]/g,'').replace(/원$/,'');
