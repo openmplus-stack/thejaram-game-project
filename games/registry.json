@@ -565,6 +565,12 @@
       "title": "THEJARAM 신문 읽기 제4호 ㅣ 새해 해맞이와 소망",
       "description": "2027년 새해 첫 해맞이 기사를 읽고 정보를 찾아 정리한 뒤, 소망 엽서를 만들어 읽은 내용을 생활에 적용하는 독서인지 학습 앱입니다.",
       "status": "published"
+    },
+    {
+      "slug": "little-prince-relationship",
+      "title": "THEJARAM 세계 고전 문학 ㅣ 어린 왕자 등장인물·사건 관계도",
+      "description": "어린 왕자의 이야기를 읽고 20개 대표 단계와 관련 문제를 해결하면서 인물 그림, 핵심 메모, 관계선과 소행성 여행 순서를 완성하는 독서인지 학습 앱입니다.",
+      "status": "published"
     }
   ]
 }
